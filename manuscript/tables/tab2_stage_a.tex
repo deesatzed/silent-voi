@@ -1,20 +1,22 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Stage-A budgeted pilot discovery across all candidate channels and 20 injected same-estimator null channels (200 stratified Neyman pilots per setting).} Breslow--Cain offsets (\texttt{bc\_offset}) cut gain-estimation RMSE by 52.5\%--95.4\% over uncorrected pilots (\texttt{no\_offset}) across every regime, outperform \texttt{ipw} at 3.7\%--4.0\% prevalence (MFASS), and candidly delineate the extreme-rarity boundary ($0.17\%$ ACMG at $n=600$) where \texttt{ipw} yields lower RMSE while \texttt{bc\_offset} retains higher Top-1 concordance. Same-estimator CV4 null FWER is strictly $\le 3.5\%$ ($\alpha=5\%$) across all six settings.}
+\caption{\textbf{Stage-A budgeted pilot discovery across all eight regimes (200 stratified Neyman pilots per setting) with Monte Carlo standard errors and 95\% Clopper--Pearson null FWER intervals.} Breslow--Cain offsets (\texttt{bc\_offset}) cut gain-estimation RMSE by 52.5\%--95.4\% over uncorrected pilots (\texttt{no\_offset}) across every cohort, including mandatory live-inference intronic indels ($-59.3\%$ to $-71.8\%$). Point null FWER estimates across 20 injected same-estimator noise channels are $\le 3.5\%$ in all eight regimes (95\% Clopper--Pearson upper bounds 2.75\%--7.08\%, consistent with nominal $\alpha=5\%$ control).}
 \label{tab:stage_a}
-\small
-\setlength{\tabcolsep}{3.8pt}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-\textbf{Cohort ($n_{\text{pilot}}$, $M$ ch.)} & \textbf{BC RMSE} & \textbf{IPW RMSE} & \textbf{Naive RMSE} & \textbf{Red. vs Naive} & \textbf{BC vs IPW $p$} & \textbf{Top-1 BC/IPW} & \textbf{Null FWER (\%)} \\
+\textbf{Cohort ($n_{\text{pilot}}$, $M$ ch.)} & \textbf{BC RMSE ($\times 10^{-4}$, $\pm$SE)} & \textbf{IPW ($\times 10^{-4}$)} & \textbf{Naive ($\times 10^{-4}$)} & \textbf{Red. vs Naive} & \textbf{Top-1 BC/IPW} & \textbf{Null FWER (\%)} & \textbf{95\% CP CI (\%)} \\
 \midrule
-P1A MFASS Syn ($n=400$, 31) & 0.00117 & 0.00119 & 0.00841 & $-86.1\%$ & 0.0007 & 86.5 / 84.5\% & 0.00 \\
-P1A MFASS Syn ($n=1{,}200$, 31) & 0.00040 & 0.00044 & 0.00883 & $-95.4\%$ & $4.2 \times 10^{-15}$ & 100.0 / 100.0\% & 0.00 \\
-P1B MFASS All ($n=400$, 27) & 0.00122 & 0.00125 & 0.00610 & $-80.1\%$ & 0.002 & 64.5 / 50.5\% & 1.00 \\
-P1B MFASS All ($n=1{,}200$, 27) & 0.00058 & 0.00063 & 0.00543 & $-89.3\%$ & $3.0 \times 10^{-20}$ & 95.5 / 92.0\% & 0.00 \\
-P2 ACMG ($n=600$, 20) & 0.00011 & 0.00009 & 0.00024 & $-52.7\%$ & $7.1 \times 10^{-26}$ & 76.5 / 74.0\% & 1.50 \\
-P2 ACMG ($n=2{,}000$, 20) & 0.00005 & 0.00005 & 0.00011 & $-52.5\%$ & 0.001 & 97.5 / 96.5\% & 3.50 \\
+P1A MFASS Syn ($n=400$, 31) & 11.73 ($\pm$0.22) & 11.93 & 84.15 & $-86.1\%$ & 86.5 / 84.5\% & 0.00 & [0.00, 1.83] \\
+P1A MFASS Syn ($n=1{,}200$, 31) & 4.02 ($\pm$0.06) & 4.44 & 88.26 & $-95.4\%$ & 100.0 / 100.0\% & 0.00 & [0.00, 1.83] \\
+P1B MFASS All ($n=400$, 27) & 12.15 ($\pm$0.20) & 12.46 & 60.96 & $-80.1\%$ & 64.5 / 50.5\% & 1.00 & [0.12, 3.57] \\
+P1B MFASS All ($n=1{,}200$, 27) & 5.80 ($\pm$0.10) & 6.28 & 54.25 & $-89.3\%$ & 95.5 / 92.0\% & 0.00 & [0.00, 1.83] \\
+\textbf{P2 Live Indels ($n=400$, 10)} & 9.34 ($\pm$0.27) & 9.89 & 22.93 & $-59.3\%$ & 87.5 / 84.0\% & 2.50 & [0.82, 5.74] \\
+\textbf{P2 Live Indels ($n=1{,}000$, 10)} & 4.26 ($\pm$0.12) & 4.76 & 15.09 & $-71.8\%$ & 100.0 / 100.0\% & 0.50 & [0.01, 2.75] \\
+P3 ACMG SNVs ($n=600$, 20) & 1.12 ($\pm$0.02) & 0.90 & 2.38 & $-52.7\%$ & 76.5 / 74.0\% & 1.50 & [0.31, 4.32] \\
+P3 ACMG SNVs ($n=2{,}000$, 20) & 0.52 ($\pm$0.01) & 0.50 & 1.09 & $-52.5\%$ & 97.5 / 96.5\% & 3.50 & [1.42, 7.08] \\
 \bottomrule
 \end{tabular}%
 }

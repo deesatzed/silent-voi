@@ -76,6 +76,11 @@ DEFAULT_CHANNEL_SPECS: dict[str, ChannelSpec] = {
     "ag_chip_tf": ChannelSpec("ag_chip_tf", "AlphaGenome_Chromatin", "AG_1Mb_Chromatin", 3, 1170.0),
     "ag_chip_histone": ChannelSpec("ag_chip_histone", "AlphaGenome_Chromatin", "AG_1Mb_Chromatin", 3, 1170.0),
     "ag_contact_maps": ChannelSpec("ag_contact_maps", "AlphaGenome_3D", "AG_1Mb_3D", 3, 1170.0),
+    # Live 1Mb AlphaGenome dna_client tracks for non-Atlas variant classes (indels, MNVs, haplotypes)
+    "ag_live_splice_sites": ChannelSpec("ag_live_splice_sites", "AlphaGenome_Splicing", "AG_1Mb_Splicing", 3, 1329.0),
+    "ag_live_splice_usage": ChannelSpec("ag_live_splice_usage", "AlphaGenome_Splicing", "AG_1Mb_Splicing", 3, 1329.0),
+    "ag_live_splice_junctions": ChannelSpec("ag_live_splice_junctions", "AlphaGenome_Splicing", "AG_1Mb_Splicing", 3, 1329.0),
+    "ag_live_rna_seq": ChannelSpec("ag_live_rna_seq", "AlphaGenome_RNA", "AG_1Mb_RNA", 3, 1329.0),
 }
 
 

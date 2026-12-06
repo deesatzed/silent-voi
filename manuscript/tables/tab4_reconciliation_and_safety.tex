@@ -1,19 +1,22 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Exact Exon-Edge ($\le 3$~bp) vs.\ Deep-Exonic ($>3$~bp) additive reconciliation and gene-cluster missed-needle safety ledger for \texttt{Cascade\_SilentVOI} at the 10\% compute budget.} Weighted stratum Net Benefits reconstruct total cohort Net Benefit to floating-point precision ($<10^{-14}$). Missed needles count frontier-caught positives skipped by Tier-3 escalation, with both skipped-set and frontier-caught gene-cluster 95\% upper bounds (UB$_{95}$, $B=10{,}000$).}
+\caption{\textbf{Exact edge ($\le 3$~bp) vs.\ deep ($>3$~bp) additive reconciliation and clinical missed-needle safety ledger for \texttt{Cascade\_SilentVOI}.} Safety columns lead with the clinically governing denominator: frontier-caught positives missed by selective escalation (\textbf{Missed / Caught}), paired with both the exact one-sided binomial 95\% upper bound (\textbf{Exact UB$_{95}$}) and the gene-cluster bootstrap 95\% upper bound (\textbf{Cluster UB$_{95}$}). Skipped-set false-omission UB$_{95}$ is shown as a secondary column. Weighted stratum Net Benefits reconstruct total cohort Net Benefit to $<10^{-14}$.}
 \label{tab:reconciliation_safety}
 \scriptsize
-\setlength{\tabcolsep}{3.4pt}
+\setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lrrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-\textbf{Cohort (10\% Cap)} & \textbf{Edge NB} & \textbf{Deep NB} & \textbf{Deep AUPRC} & \textbf{HF Deep AP} & \textbf{Recon Err} & \textbf{Missed / Caught} & \textbf{UB$_{95}$ Skip} & \textbf{UB$_{95}$ Caught} \\
+\textbf{Cohort (Budget)} & \textbf{Edge NB} & \textbf{Deep NB} & \textbf{Deep AP} & \textbf{HF Deep AP} & \textbf{Missed / Caught} & \textbf{Miss Rate} & \textbf{Exact UB$_{95}$} & \textbf{Cluster UB$_{95}$} & \textbf{Skip UB$_{95}$} \\
 \midrule
-P1A MFASS Syn & 42.81 & 18.625 & 0.219 & 0.171 & $<10^{-14}$ & 15 / 107 & 0.488\% & 19.49\% \\
-P1B MFASS All & 113.46 & 15.581 & 0.354 & 0.416 & $<10^{-14}$ & 84 / 563 & 0.618\% & 17.77\% \\
-P2A ACMG 1*+ & 68.27 & 0.340 & 0.308 & 0.352 & $<10^{-14}$ & 4 / 103 & 0.016\% & 7.87\% \\
-P2A ACMG 2*+ & 111.94 & 0.551 & 0.376 & 0.444 & $<10^{-14}$ & 3 / 79 & 0.022\% & 7.69\% \\
-P2B Post-25.07 & 75.04 & 0.620 & 0.506 & 0.520 & $<10^{-14}$ & 1 / 42 & 0.018\% & 7.14\% \\
+P1A MFASS Syn (10\%) & 42.81 & 18.625 & 0.219 & 0.171 & \textbf{15 / 107} & 14.02\% & \textbf{20.76\%} & 19.49\% & 0.488\% \\
+P1B MFASS All (10\%) & 113.46 & 15.581 & 0.354 & 0.416 & \textbf{84 / 563} & 14.92\% & \textbf{17.62\%} & 17.77\% & 0.618\% \\
+P2 Live Indels (10\%) & 296.60 & 9.288 & 0.492 & 0.590 & \textbf{9 / 73} & 12.33\% & \textbf{20.53\%} & 20.00\% & 0.499\% \\
+\textbf{P2 Live Indels (25\%)} & 307.57 & 11.167 & 0.568 & 0.590 & \textbf{2 / 73} & 2.74\% & \textbf{8.37\%} & 6.90\% & 0.176\% \\
+P3A ACMG 62.8k (10\%) & 68.27 & 0.340 & 0.308 & 0.352 & \textbf{4 / 103} & 3.88\% & \textbf{8.67\%} & 7.87\% & 0.016\% \\
+P3A No SpliceAI/BP7 (5\%) & 50.17 & 0.097 & 0.186 & 0.102 & \textbf{0 / 26} & 0.00\% & \textbf{10.88\%} & 0.00\% & 0.000\% \\
+P3A Pre-2019 (10\%) & 144.59 & 1.047 & 0.256 & 0.552 & \textbf{3 / 53} & 5.66\% & \textbf{13.98\%} & 10.77\% & 0.057\% \\
+P3B \texttt{LastEval} (15.9\% act.) & 75.04 & 0.620 & 0.506 & 0.520 & \textbf{1 / 42} & 2.38\% & \textbf{10.80\%} & 7.14\% & 0.018\% \\
 \bottomrule
 \end{tabular}%
 }

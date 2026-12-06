@@ -1,0 +1,85 @@
+{
+  "n_total": 3598,
+  "n_plp": 90,
+  "prevalence": 0.02501,
+  "n_genes": 81,
+  "n_deep_ge6bp": 3297,
+  "n_deep_ge6bp_plp": 39,
+  "n_no_insilico": 3180,
+  "n_no_insilico_plp": 59,
+  "atlas_coverage_pct": 0.0,
+  "live_1mb_ms_per_indel": 1324.5,
+  "atlas_single_snv_lookup_ms": 66.5,
+  "univariate_signals": {
+    "vienna_abs_dmfe": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.0555,
+      "all_auroc": 0.6219,
+      "deep_ge6bp_auprc": 0.0271,
+      "deep_ge6bp_auroc": 0.6313
+    },
+    "vienna_signed_dmfe": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.0605,
+      "all_auroc": 0.6048,
+      "deep_ge6bp_auprc": 0.0328,
+      "deep_ge6bp_auroc": 0.6229
+    },
+    "vienna_bp_diff": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.0495,
+      "all_auroc": 0.673,
+      "deep_ge6bp_auprc": 0.0297,
+      "deep_ge6bp_auroc": 0.727
+    },
+    "openspliceai_80nt": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.242,
+      "all_auroc": 0.7358,
+      "deep_ge6bp_auprc": 0.0533,
+      "deep_ge6bp_auroc": 0.5786
+    },
+    "openspliceai_400nt": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.6183,
+      "all_auroc": 0.8514,
+      "deep_ge6bp_auprc": 0.2272,
+      "deep_ge6bp_auroc": 0.7069
+    },
+    "ag_merged_splicing": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.6582,
+      "all_auroc": 0.885,
+      "deep_ge6bp_auprc": 0.3481,
+      "deep_ge6bp_auroc": 0.7498
+    },
+    "ag_live_splice_sites": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.7094,
+      "all_auroc": 0.8836,
+      "deep_ge6bp_auprc": 0.388,
+      "deep_ge6bp_auroc": 0.7514
+    },
+    "ag_live_splice_usage": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.7123,
+      "all_auroc": 0.8675,
+      "deep_ge6bp_auprc": 0.4071,
+      "deep_ge6bp_auroc": 0.7046
+    },
+    "ag_live_splice_junctions": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.6582,
+      "all_auroc": 0.885,
+      "deep_ge6bp_auprc": 0.3481,
+      "deep_ge6bp_auroc": 0.7499
+    },
+    "ag_live_rna_seq": {
+      "coverage_pct": 100.0,
+      "all_auprc": 0.1174,
+      "all_auroc": 0.6671,
+      "deep_ge6bp_auprc": 0.1161,
+      "deep_ge6bp_auroc": 0.6735
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "synonymous_snvs": [
+    {
+      "gene": "LMNA",
+      "variant": "chr1:156136110:C>T",
+      "mane_select": "NM_170707.4",
+      "hgvsc": "ENST00000368300.9:c.1146C>T",
+      "hgvsp": "ENSP00000357283.4:p.Gly382=",
+      "consequence": [
+        "synonymous_variant"
+      ]
+    },
+    {
+      "gene": "MSH6",
+      "variant": "chr2:47803664:C>T",
+      "mane_select": "NM_000179.3",
+      "hgvsc": "ENST00000234420.11:c.3417C>T",
+      "hgvsp": "ENSP00000234420.5:p.Gly1139=",
+      "consequence": [
+        "synonymous_variant"
+      ]
+    },
+    {
+      "gene": "LDLR",
+      "variant": "chr19:11116966:C>T",
+      "mane_select": "NM_000527.5",
+      "hgvsc": "ENST00000558518.6:c.1813C>T",
+      "hgvsp": "ENSP00000454071.1:p.Leu605=",
+      "consequence": [
+        "synonymous_variant"
+      ]
+    },
+    {
+      "gene": "TSC2",
+      "variant": "chr16:2084371:C>T",
+      "mane_select": "NM_000548.5",
+      "hgvsc": "ENST00000219476.9:c.4149C>T",
+      "hgvsp": "ENSP00000219476.3:p.Ser1383=",
+      "consequence": [
+        "synonymous_variant"
+      ]
+    },
+    {
+      "gene": "FBN1",
+      "variant": "chr15:48437004:G>A",
+      "mane_select": "NM_000138.5",
+      "hgvsc": "ENST00000316623.10:c.6453C>T",
+      "hgvsp": "ENSP00000325527.5:p.Cys2151=",
+      "consequence": [
+        "synonymous_variant"
+      ]
+    }
+  ],
+  "intronic_indels": [
+    {
+      "gene": "MSH6",
+      "variant": "chr2:47806767:T>TTAATTTTAAG",
+      "clinvar_hgvs": "NM_000179.3(MSH6):c.4002-11_4002-10insAATTTTAAGT",
+      "mane_select": "NM_000179.3",
+      "hgvsc": "ENST00000234420.11:c.4002-11_4002-10insAATTTTAAGT",
+      "consequence": [
+        "splice_polypyrimidine_tract_variant",
+        "intron_variant"
+      ],
+      "dist_bp": 12,
+      "ag_live_splice_sites": 0.9058,
+      "ag_live_splice_usage": 0.8632,
+      "openspliceai_400nt": 0.0154,
+      "cites_rna_assay": true,
+      "min_eval_date": "2026-09-22"
+    },
+    {
+      "gene": "BRCA1",
+      "variant": "chr17:43099892:GGTAAAGAACA>G",
+      "clinvar_hgvs": "NM_007294.4(BRCA1):c.442-22_442-13del",
+      "mane_select": "NM_007294.4",
+      "hgvsc": "ENST00000357654.9:c.442-22_442-13del",
+      "consequence": [
+        "splice_polypyrimidine_tract_variant",
+        "intron_variant"
+      ],
+      "dist_bp": 12,
+      "ag_live_splice_sites": 0.9226,
+      "ag_live_splice_usage": 0.7849,
+      "openspliceai_400nt": 0.037,
+      "cites_rna_assay": true,
+      "min_eval_date": "2018-10-31"
+    },
+    {
+      "gene": "TSC2",
+      "variant": "chr16:2088187:GCCACCTGATAGTGAGCTCACCC>G",
+      "clinvar_hgvs": "NM_000548.5(TSC2):c.5161-37_5161-16del",
+      "mane_select": "NM_000548.5",
+      "hgvsc": "ENST00000219476.9:c.5161-37_5161-16del",
+      "consequence": [
+        "intron_variant"
+      ],
+      "dist_bp": 18,
+      "ag_live_splice_sites": 0.3594,
+      "ag_live_splice_usage": 0.9121,
+      "openspliceai_400nt": 0.1956,
+      "cites_rna_assay": true,
+      "min_eval_date": "2024-11-22"
+    },
+    {
+      "gene": "MLH1",
+      "variant": "chr3:37014414:GAATCTCTTTTCT>G",
+      "clinvar_hgvs": "NM_000249.4(MLH1):c.678-14_678-3del",
+      "mane_select": "NM_000249.4",
+      "hgvsc": "ENST00000231790.8:c.678-14_678-3del",
+      "consequence": [
+        "splice_region_variant",
+        "splice_polypyrimidine_tract_variant",
+        "intron_variant"
+      ],
+      "dist_bp": 6,
+      "ag_live_splice_sites": 0.9872,
+      "ag_live_splice_usage": 0.9414,
+      "openspliceai_400nt": 0.5658,
+      "cites_rna_assay": true,
+      "min_eval_date": "2025-10-03"
+    },
+    {
+      "gene": "BTD",
+      "variant": "chr3:15641892:AT>A",
+      "clinvar_hgvs": "NM_001370658.1(BTD):c.250-15del",
+      "mane_select": "NM_001370658.1",
+      "hgvsc": "ENST00000643237.3:c.250-15del",
+      "consequence": [
+        "splice_polypyrimidine_tract_variant",
+        "intron_variant"
+      ],
+      "dist_bp": 15,
+      "ag_live_splice_sites": 0.373,
+      "ag_live_splice_usage": 0.8027,
+      "openspliceai_400nt": 0.4604,
+      "cites_rna_assay": true,
+      "min_eval_date": "2018-05-29"
+    }
+  ]
+}

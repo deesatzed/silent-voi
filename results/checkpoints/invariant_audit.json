@@ -1,6 +1,6 @@
 {
-  "n_checks": 9,
-  "n_passed": 9,
+  "n_checks": 11,
+  "n_passed": 11,
   "n_failed": 0,
   "checks": [
     {
@@ -11,42 +11,52 @@
     {
       "name": "G-02_zero_forbidden_channels",
       "passed": true,
-      "detail": "verified 31 unique channels clean (no AVI_SCORE/gnomAD)"
+      "detail": "verified 35 unique channels clean (no AVI_SCORE/gnomAD)"
     },
     {
       "name": "G-04_measured_compute_ladder",
       "passed": true,
-      "detail": "S1=0.0235 < OS80=3.805 < OS400=6.74 < CFM80=10.409 < VR=12.332 < CFM600=62.47 < CFM1B=100.468 < AG1Mb=1170.0 ms"
+      "detail": "S1=0.0235 < OS80=3.805 < OS400=6.74 < CFM80=10.409 < VR=12.332 < CFM600=62.47 < AtlasSNV=66.5 < CFM1B=100.468 < AG1Mb_SNV=1170.0 < AG1Mb_Indel=1324.5 ms"
+    },
+    {
+      "name": "F1_live_indel_cohort_invariants",
+      "passed": true,
+      "detail": "N=3598 (90 P/LP), Atlas coverage=0.0%, AG_usage AUPRC=0.7123 > OS400=0.6183"
     },
     {
       "name": "G-06_stage_a_same_estimator_null_fwer",
       "passed": true,
-      "detail": "max FWER across 6 runs = 3.50% <= 5.0%"
+      "detail": "max FWER across 8 runs = 3.50% <= 5.0%, MC SE & CP95 verified"
     },
     {
       "name": "G-06_stage_a_bc_vs_naive_rmse",
       "passed": true,
-      "detail": "min reduction=52.5%, max p=3.43e-33"
+      "detail": "min RMSE reduction across 8 runs = 52.5%"
     },
     {
       "name": "G-08_exact_edge_deep_reconciliation",
       "passed": true,
-      "detail": "max 1-step err=3.55e-15, max cascade err=3.55e-15"
+      "detail": "max 1-step err=3.55e-15, max cascade err=3.55e-15 across 11 cohorts"
     },
     {
       "name": "G-07_cascade_budget_feasibility_cv",
       "passed": true,
-      "detail": "max overshoot=+1.98pp (p1b_mfass_all/50pct: actual=51.98% vs target=50.0%)"
+      "detail": "max overshoot=+2.21pp across 10 CV cohorts (live_indels_no_insilico/25pct: actual=27.21% vs target=25.0%)"
     },
     {
       "name": "G-08_zero_cost_reversal",
       "passed": true,
-      "detail": "HeavyFrontier_100 > Stage1_Only at 0.0x compute cost across all 5 cohorts"
+      "detail": "HeavyFrontier_100 > Stage1_Only at 0.0x compute cost across all 11 cohorts"
     },
     {
-      "name": "G-09_cluster_ub95_monotonicity",
+      "name": "G-09_ub95_monotonicity",
       "passed": true,
-      "detail": "cluster_ub95 >= point across all 40 missed-needle ledgers"
+      "detail": "cluster_ub95 & exact_ub95 >= point across all 164 missed-needle ledgers"
+    },
+    {
+      "name": "F5_vep_case_study_verification",
+      "passed": true,
+      "detail": "LMNA verified as ENST00000368300.9:c.1146C>T (ENSP00000357283.4:p.Gly382=); 5 intronic indels VEP-verified"
     }
   ]
 }

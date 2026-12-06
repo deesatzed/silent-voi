@@ -20,5 +20,11 @@
   "codonfm_1b": 100.468,
   "codonfm_1b_cdwt": 98.902,
   "openspliceai_80nt": 3.805,
-  "openspliceai_400nt": 6.74
+  "openspliceai_400nt": 6.74,
+  "ag_atlas_snv_lookup_ms": 66.5,
+  "ag_live_indel_1mb_ms": 1324.5,
+  "ag_live_splice_sites": 1324.5,
+  "ag_live_splice_usage": 1324.5,
+  "ag_live_splice_junctions": 1324.5,
+  "ag_live_rna_seq": 1324.5
 }

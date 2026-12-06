@@ -1,0 +1,57 @@
+[
+  {
+    "gene": "MSH6",
+    "variant": "chr2:47806767:T>TTAATTTTAAG",
+    "hgvs": "NM_000179.3(MSH6):c.4002-11_4002-10insAATTTTAAGT",
+    "dist_bp": 12,
+    "ag_live_splice_sites": 0.9058,
+    "ag_live_splice_usage": 0.8632,
+    "openspliceai_400nt": 0.0154,
+    "cites_rna_assay": true,
+    "min_eval_date": "2026-09-22"
+  },
+  {
+    "gene": "BRCA1",
+    "variant": "chr17:43099892:GGTAAAGAACA>G",
+    "hgvs": "NM_007294.4(BRCA1):c.442-22_442-13del",
+    "dist_bp": 12,
+    "ag_live_splice_sites": 0.9226,
+    "ag_live_splice_usage": 0.7849,
+    "openspliceai_400nt": 0.037,
+    "cites_rna_assay": true,
+    "min_eval_date": "2018-10-31"
+  },
+  {
+    "gene": "TSC2",
+    "variant": "chr16:2088187:GCCACCTGATAGTGAGCTCACCC>G",
+    "hgvs": "NM_000548.5(TSC2):c.5161-37_5161-16del",
+    "dist_bp": 18,
+    "ag_live_splice_sites": 0.3594,
+    "ag_live_splice_usage": 0.9121,
+    "openspliceai_400nt": 0.1956,
+    "cites_rna_assay": true,
+    "min_eval_date": "2024-11-22"
+  },
+  {
+    "gene": "MLH1",
+    "variant": "chr3:37014414:GAATCTCTTTTCT>G",
+    "hgvs": "NM_000249.4(MLH1):c.678-14_678-3del",
+    "dist_bp": 6,
+    "ag_live_splice_sites": 0.9872,
+    "ag_live_splice_usage": 0.9414,
+    "openspliceai_400nt": 0.5658,
+    "cites_rna_assay": true,
+    "min_eval_date": "2025-10-03"
+  },
+  {
+    "gene": "BTD",
+    "variant": "chr3:15641892:AT>A",
+    "hgvs": "NM_001370658.1(BTD):c.250-15del",
+    "dist_bp": 15,
+    "ag_live_splice_sites": 0.373,
+    "ag_live_splice_usage": 0.8027,
+    "openspliceai_400nt": 0.4604,
+    "cites_rna_assay": true,
+    "min_eval_date": "2018-05-29"
+  }
+]

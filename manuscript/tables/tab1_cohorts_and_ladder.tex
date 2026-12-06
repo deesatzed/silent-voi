@@ -1,32 +1,36 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Benchmark cohorts and real measured wall-clock compute ladder.} All non-protein-altering cohorts exclude missense, nonsense, frameshift, and canonical protein-truncating consequences (0 variant overlap with prior missense benchmarks). Per-variant latencies were benchmarked directly on Apple Silicon (\texttt{arm64}, MPS) and the live 1~Mb AlphaGenome API.}
+\caption{\textbf{Benchmark cohorts and measured wall-clock compute ladder across precomputed SNV lookup and mandatory live 1~Mb indel inference.} All cohorts exclude missense, nonsense, frameshift, and canonical $\pm 1$/$\pm 2$ splice-site consequences (0 overlap with prior missense benchmarks). Local models were benchmarked on Apple Silicon (\texttt{arm64}, MPS); AlphaGenome was benchmarked separately as precomputed Atlas single-SNV lookup (66.5~ms; SNVs only) and live 1~Mb API inference (\texttt{dna\_client}, 1,170~ms/SNV; 1,325~ms/indel). For Pillar~3A ($N=62{,}814$: 1,120 edge + 61,694 deep), 62,231 variants (99.07\%: 1,111 edge + 61,120 deep) matched Atlas; for Pillar~3B ($N=20{,}352$), 20,134 matched Atlas (42/43 P/LP).}
 \label{tab:cohorts_ladder}
-\small
-\setlength{\tabcolsep}{4.5pt}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lrrrrl@{}}
+\begin{tabular}{@{}lrrrrrl@{}}
 \toprule
-\textbf{Cohort / Evaluation Regime} & \textbf{Variants ($N$)} & \textbf{Positives} & \textbf{Prev. (\%)} & \textbf{Genes} & \textbf{Deep-Exonic ($>3$~bp)} \\
+\textbf{Cohort / Evaluation Regime} & \textbf{Variants ($N$)} & \textbf{Positives} & \textbf{Prev. (\%)} & \textbf{Genes} & \textbf{Atlas Cov.} & \textbf{Non-Edge / Circularity Note} \\
 \midrule
-Pillar 1A: MFASS Pure Synonymous & 4,775 & 178 & 3.73 & 1,271 & 93.2\% \\
-Pillar 1B: MFASS Non-Protein-Altering & 18,337 & 735 & 4.01 & 1,591 & 93.9\% (syn + intronic) \\
-Pillar 2A: ACMG SF v3.2 (1-star+) & 62,814 & 107 & 0.170 & 81 & 98.22\% (30 P/LP) \\
-Pillar 2A Sens.: ACMG SF v3.2 (2-star+) & 31,253 & 82 & 0.262 & 81 & 98.22\% \\
-Pillar 2B: Post-July-2025 Holdout & 20,352 & 43 & 0.211 & 81 & 98.2\% (15 deep P/LP) \\
+Pillar 1A: MFASS Pure Synonymous & 4,775 & 178 & 3.73 & 1,271 & 99.9\% & 93.2\% deep ($>3$~bp); unbiased assay \\
+Pillar 1B: MFASS Non-Protein-Altering & 18,337 & 735 & 4.01 & 1,591 & 99.9\% & 93.9\% $>3$~bp; unbiased Sort-seq \\
+\textbf{Pillar 2: ACMG Intronic Indels (Live)} & \textbf{3,598} & \textbf{90} & \textbf{2.50} & \textbf{81} & \textbf{0.0\%} & \textbf{97.3\% $>3$~bp (3,297 $\ge 6$~bp); live 1~Mb} \\
+Pillar 3A: ACMG Synonymous (1-star+) & 62,814 & 107 & 0.170 & 81 & 99.1\% & 98.22\% deep (30 P/LP); externally defined genes \\
+Pillar 3A-Clean: No SpliceAI/BP7/In-Silico & 28,532 & 32 & 0.112 & 81 & 99.1\% & Zero in-silico/BP7/SpliceAI citations \\
+Pillar 3A-Clean: Pre-2019 Pre-SpliceAI & 12,466 & 57 & 0.457 & 81 & 99.1\% & First evaluated before SpliceAI (2019) \\
+Pillar 3B: \texttt{LastEvaluated} $\ge$ 2025-07-01 & 20,352 & 43 & 0.211 & 81 & 98.9\% & Era split (first-eval: $N=5{,}556$, 6 P/LP) \\
 \midrule
-\textbf{Compute Tier \& Representative Model} & \textbf{Modality} & \textbf{ms / var} & \textbf{Rel. Cost} & \textbf{P1A AUPRC} & \textbf{P2A AUPRC} \\
+\textbf{Compute Tier \& Model (Resource)} & \textbf{Modality} & \textbf{ms / var} & \textbf{Rel. Cost$^\dagger$} & \textbf{P1A AP} & \textbf{P2 Indel AP} & \textbf{P3A SNV AP} \\
 \midrule
-Tier 0: Stage-1 Genomic / Motifs (26 feat.) & Sequence/Exon & 0.024 & 0.002\% & 0.137 (OOF) & 0.540 (OOF) \\
-Tier 1: Cactus-241 / PhastCons-470 & Evolutionary & 0.200 & 0.017\% & 0.110 & 0.035 \\
-Tier 2: OpenSpliceAI-80nt (MPS) & Dilated CNN & 3.81 & 0.33\% & 0.123 & 0.122 \\
-Tier 2: OpenSpliceAI-400nt (MPS) & Dilated CNN & 6.74 & 0.58\% & 0.174 & 0.470 \\
-Tier 2: CodonFM-80M (MPS, CDS-only) & Codon LM & 10.41 & 0.89\% & 0.042 & 0.002 \\
-Tier 1: ViennaRNA v2.8.0 (120 nt) & RNA MFE & 12.33 & 1.05\% & 0.059 & 0.002 \\
-Tier 2: HAL / SPANR & Splicing & 18.0 / 35.0 & 1.5--3.0\% & 0.312 / 0.085 & --- \\
-Tier 2: CodonFM-600M / 1B / 1B-CDWT & Codon LM & 62.5--100.5 & 5.3--8.6\% & 0.042--0.042 & --- \\
-Tier 3: AlphaGenome 1~Mb Splicing & 1~Mb Seq-to-Func & 1170 & 100.0\% & 0.226 & 0.736 \\
+Tier 0: Stage-1 Features (Local CPU) & Sequence/Exon & 0.024 & 0.002\% & 0.137 (OOF) & 0.456 (OOF) & 0.540 (OOF) \\
+Tier 1: Cactus-241 (Local lookup) & Evolutionary & 0.200 & 0.015\% & 0.110 & --- & 0.035 \\
+Tier 2: OpenSpliceAI-80nt (Local MPS) & Dilated CNN & 3.81 & 0.29\% & 0.123 & 0.242 & 0.122 \\
+Tier 2: OpenSpliceAI-400nt (Local MPS) & Dilated CNN & 6.74 & 0.51\% & 0.174 & 0.618 & 0.470 \\
+Tier 2: CodonFM-80M (Local MPS, CDS) & Codon LM & 10.41 & 0.79\% & 0.042 & --- & 0.002 \\
+Tier 1: ViennaRNA v2.8.0 (Local CPU) & RNA MFE & 12.33 & 0.93\% & 0.059 & 0.056 & 0.002 \\
+Tier 2: HAL / SPANR (Local) & Splicing & 18.0 / 35.0 & 1.4--2.6\% & 0.312 / 0.085 & --- & --- \\
+Tier 0.5: AlphaGenome Atlas Lookup (API) & Precomp. SNV & 66.5 & 5.0\% (SNVs) & 0.226 & N/A (0\% cov.) & 0.736 \\
+Tier 2: CodonFM-600M / 1B (Local MPS) & Codon LM & 62.5--100.5 & 4.7--7.6\% & 0.042--0.042 & --- & --- \\
+Tier 3: AlphaGenome 1~Mb Live (API) & 1~Mb Seq-to-Func & 1170 / 1324 & 100.0\% & 0.226 & 0.712 & 0.736 \\
 \bottomrule
+\multicolumn{7}{@{}l@{}}{\scriptsize $^\dagger$Relative cost expressed vs.\ mandatory live 1~Mb indel inference (1,324.5~ms/var; local MPS vs.\ remote API wall-clock latencies represent distinct compute resources).}
 \end{tabular}%
 }
 \end{table}
