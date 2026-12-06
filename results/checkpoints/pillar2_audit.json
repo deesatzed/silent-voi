@@ -1,0 +1,137 @@
+{
+  "n_1star_total": 62814,
+  "n_1star_plp": 107,
+  "prevalence_1star": 0.001703,
+  "n_2star_total": 31253,
+  "n_2star_plp": 82,
+  "n_post_2025_07_total": 20352,
+  "n_post_2025_07_plp": 43,
+  "n_genes": 81,
+  "deep_exonic_gt3bp_pct": 98.22,
+  "deep_exonic_plp": 30,
+  "exon_edge_le3bp_plp": 77,
+  "ref_base_match_pct": 99.85,
+  "exact_cds_syn_match_pct": 99.76,
+  "ag_exact_match_pct": 99.07,
+  "unique_codon_positions": 51100,
+  "g01_paper4_overlap": {
+    "paper4_parquets_checked": [
+      "pillar2_proteingym_clinical.parquet",
+      "pillar1_proteingym_human_dms.parquet",
+      "pillar3a_detox_dms_struct.parquet",
+      "pillar3b_detox_clinvar_vus.parquet"
+    ],
+    "overlap_count": 0
+  },
+  "univariate_acmg_signal": {
+    "phastcons_470": {
+      "coverage_pct": 99.05,
+      "raw_auroc": 0.7752,
+      "oriented_auroc": 0.7752,
+      "oriented_auprc": 0.0044
+    },
+    "cactus_241": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.8781,
+      "oriented_auroc": 0.8781,
+      "oriented_auprc": 0.0352
+    },
+    "vienna_abs_dmfe": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.5057,
+      "oriented_auroc": 0.5057,
+      "oriented_auprc": 0.0017
+    },
+    "vienna_signed_dmfe": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.5592,
+      "oriented_auroc": 0.5592,
+      "oriented_auprc": 0.0021
+    },
+    "vienna_bp_diff": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.5496,
+      "oriented_auroc": 0.5496,
+      "oriented_auprc": 0.0023
+    },
+    "codonfm_80m": {
+      "coverage_pct": 99.76,
+      "raw_auroc": 0.4445,
+      "oriented_auroc": 0.5555,
+      "oriented_auprc": 0.0023
+    },
+    "ag_merged_splicing": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.9898,
+      "oriented_auroc": 0.9898,
+      "oriented_auprc": 0.7357
+    },
+    "ag_splice_donor": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.9705,
+      "oriented_auroc": 0.9705,
+      "oriented_auprc": 0.554
+    },
+    "ag_splice_acceptor": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.8325,
+      "oriented_auroc": 0.8325,
+      "oriented_auprc": 0.0628
+    },
+    "ag_rna_seq": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.8682,
+      "oriented_auroc": 0.8682,
+      "oriented_auprc": 0.0194
+    },
+    "ag_polyadenylation": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.6903,
+      "oriented_auroc": 0.6903,
+      "oriented_auprc": 0.0192
+    },
+    "ag_cage": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.9214,
+      "oriented_auroc": 0.9214,
+      "oriented_auprc": 0.1052
+    },
+    "ag_procap": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.7779,
+      "oriented_auroc": 0.7779,
+      "oriented_auprc": 0.0051
+    },
+    "ag_atac": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.6691,
+      "oriented_auroc": 0.6691,
+      "oriented_auprc": 0.0028
+    },
+    "ag_dnase": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.6137,
+      "oriented_auroc": 0.6137,
+      "oriented_auprc": 0.0024
+    },
+    "ag_chip_tf": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.5826,
+      "oriented_auroc": 0.5826,
+      "oriented_auprc": 0.0021
+    },
+    "ag_chip_histone": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.7283,
+      "oriented_auroc": 0.7283,
+      "oriented_auprc": 0.004
+    },
+    "ag_contact_maps": {
+      "coverage_pct": 99.07,
+      "raw_auroc": 0.9123,
+      "oriented_auroc": 0.9123,
+      "oriented_auprc": 0.0209
+    }
+  },
+  "build_wall_sec": 277.4
+}

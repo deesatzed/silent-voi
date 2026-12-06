@@ -168,6 +168,8 @@ def _fit_channel_p2_and_sigma(
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Strictly inductive inner-OOF calibrated Stage-2 posterior p2 and pre-purchase dispersion sigma(X_1)."""
     X_tr_s, X_te_s = _standardize_inductive(X_tr, X_te)
+    avail_tr = np.isfinite(z_tr_raw).astype(np.float64)
+    avail_te = np.isfinite(z_te_raw).astype(np.float64)
     z_tr_s, z_te_s = _standardize_inductive(z_tr_raw.reshape(-1, 1), z_te_raw.reshape(-1, 1))
     z_tr_c = z_tr_s[:, 0]
     z_te_c = z_te_s[:, 0]
@@ -176,8 +178,8 @@ def _fit_channel_p2_and_sigma(
     p2_oof = np.zeros(n_tr, dtype=np.float64)
     k_in = min(3, max(2, len(np.unique(g_tr))))
     gkf = GroupKFold(n_splits=k_in)
-    X_tr_aug = np.column_stack([X_tr_s, l1_tr, z_tr_c, z_tr_c**2, l1_tr * z_tr_c])
-    X_te_aug = np.column_stack([X_te_s, l1_te, z_te_c, z_te_c**2, l1_te * z_te_c])
+    X_tr_aug = np.column_stack([X_tr_s, l1_tr, z_tr_c, z_tr_c**2, l1_tr * z_tr_c, avail_tr])
+    X_te_aug = np.column_stack([X_te_s, l1_te, z_te_c, z_te_c**2, l1_te * z_te_c, avail_te])
 
     for itr, iva in gkf.split(X_tr_aug, y_tr, g_tr):
         clf = LGBMClassifier(
@@ -395,9 +397,13 @@ def run_stage_b_triage(
         portfolio, best_single, heavy_frontier, fold_gains = _select_inner_oof_portfolio(
             l1_tr, p1_tr, y_tr, g_tr, Z_tr, channel_names, catalog, tau=tau, B_slots=4
         )
-        # Also include best Tier-1 & Tier-2 cost-optimal singles so comparator menu is 100% fair!
-        tier12 = [c for c in channel_names if catalog[c].tier <= 2]
-        cheap_candidates = sorted(tier12, key=lambda c: -fold_gains[c])[:2]
+        # Include top-2 Tier-1 and top-2 Tier-2 cost-optimal singles so comparator menu spans the full 3-tier ladder!
+        tier1 = [c for c in channel_names if catalog[c].tier == 1]
+        tier2 = [c for c in channel_names if catalog[c].tier == 2]
+        cheap_candidates = (
+            sorted(tier1, key=lambda c: -fold_gains[c])[:2]
+            + sorted(tier2, key=lambda c: -fold_gains[c])[:2]
+        )
         eval_channels = list(dict.fromkeys(portfolio + [best_single, heavy_frontier] + cheap_candidates))
 
         fold_portfolios.append(

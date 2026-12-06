@@ -13,6 +13,9 @@ import time
 from dataclasses import dataclass
 from itertools import product
 
+# MUST be set BEFORE importing huggingface_hub so hf_xet does not hang on macOS!
+os.environ["HF_HUB_DISABLE_XET"] = "1"
+
 import numpy as np
 import torch
 import torch.nn as nn

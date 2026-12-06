@@ -55,6 +55,8 @@ DEFAULT_CHANNEL_SPECS: dict[str, ChannelSpec] = {
     "vienna_signed_dmfe": ChannelSpec("vienna_signed_dmfe", "ViennaRNA", "RNA_Structure", 1, 12.0),
     "vienna_bp_diff": ChannelSpec("vienna_bp_diff", "ViennaRNA", "RNA_Structure", 1, 12.0),
     # Tier 2: Mid-cost splicing models & NVIDIA CodonFM MPS foundation models (15 - 250 ms/var)
+    "openspliceai_80nt": ChannelSpec("openspliceai_80nt", "OpenSpliceAI", "Splicing_CNN", 2, 1.5),
+    "openspliceai_400nt": ChannelSpec("openspliceai_400nt", "OpenSpliceAI", "Splicing_CNN", 2, 5.0),
     "hal_pred": ChannelSpec("hal_pred", "HAL_Splicing", "Splicing_Linear", 2, 18.0),
     "spanr_pred": ChannelSpec("spanr_pred", "SPANR_Splicing", "Splicing_NN", 2, 35.0),
     "codonfm_80m": ChannelSpec("codonfm_80m", "CodonFM", "Codon_LM", 2, 15.0),

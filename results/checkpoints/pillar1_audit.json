@@ -1,0 +1,211 @@
+{
+  "n_total_non_protein_altering": 18337,
+  "n_pure_synonymous": 4775,
+  "n_pure_synonymous_sdv": 178,
+  "pure_synonymous_prevalence": 0.03728,
+  "pure_synonymous_deep_exonic_gt3bp_pct": 93.15,
+  "n_intronic_only": 13562,
+  "n_intronic_sdv": 557,
+  "n_genes": 1591,
+  "ag_exact_match_pct": 99.68,
+  "codonfm_exact_frame_aligned_pct": 93.17,
+  "measured_timings_ms": {
+    "stage1_ms_per_var": 0.0235,
+    "vienna_abs_dmfe": 12.332,
+    "vienna_signed_dmfe": 12.332,
+    "vienna_bp_diff": 12.332,
+    "ag_merged_splicing": 1170.0,
+    "ag_splice_donor": 1170.0,
+    "ag_splice_acceptor": 1170.0,
+    "ag_rna_seq": 1170.0,
+    "ag_polyadenylation": 1170.0,
+    "ag_cage": 1170.0,
+    "ag_procap": 1170.0,
+    "ag_atac": 1170.0,
+    "ag_dnase": 1170.0,
+    "ag_chip_tf": 1170.0,
+    "ag_chip_histone": 1170.0,
+    "ag_contact_maps": 1170.0,
+    "codonfm_80m": 10.409,
+    "codonfm_600m": 62.47,
+    "codonfm_1b": 100.468,
+    "codonfm_1b_cdwt": 98.902
+  },
+  "univariate_pure_synonymous_signal": {
+    "phylop_mfass": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.6203,
+      "oriented_auroc": 0.6203,
+      "oriented_auprc": 0.0761
+    },
+    "phastcons_470": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.597,
+      "oriented_auroc": 0.597,
+      "oriented_auprc": 0.0513
+    },
+    "cactus_241": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.6439,
+      "oriented_auroc": 0.6439,
+      "oriented_auprc": 0.1099
+    },
+    "fitcons": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.49,
+      "oriented_auroc": 0.51,
+      "oriented_auprc": 0.038
+    },
+    "linsight": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.4999,
+      "oriented_auroc": 0.5001,
+      "oriented_auprc": 0.0373
+    },
+    "cadd_phred": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.5891,
+      "oriented_auroc": 0.5891,
+      "oriented_auprc": 0.0507
+    },
+    "dann_score": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.5981,
+      "oriented_auroc": 0.5981,
+      "oriented_auprc": 0.0581
+    },
+    "fathmm_score": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.6161,
+      "oriented_auroc": 0.6161,
+      "oriented_auprc": 0.073
+    },
+    "vienna_abs_dmfe": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.5282,
+      "oriented_auroc": 0.5282,
+      "oriented_auprc": 0.0591
+    },
+    "vienna_signed_dmfe": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.4703,
+      "oriented_auroc": 0.5297,
+      "oriented_auprc": 0.0602
+    },
+    "vienna_bp_diff": {
+      "coverage_pct": 100.0,
+      "raw_auroc": 0.4948,
+      "oriented_auroc": 0.5052,
+      "oriented_auprc": 0.0369
+    },
+    "hal_pred": {
+      "coverage_pct": 99.81,
+      "raw_auroc": 0.8288,
+      "oriented_auroc": 0.8288,
+      "oriented_auprc": 0.3116
+    },
+    "spanr_pred": {
+      "coverage_pct": 99.81,
+      "raw_auroc": 0.6902,
+      "oriented_auroc": 0.6902,
+      "oriented_auprc": 0.0853
+    },
+    "codonfm_80m": {
+      "coverage_pct": 93.17,
+      "raw_auroc": 0.4829,
+      "oriented_auroc": 0.5171,
+      "oriented_auprc": 0.0415
+    },
+    "codonfm_600m": {
+      "coverage_pct": 93.17,
+      "raw_auroc": 0.49,
+      "oriented_auroc": 0.51,
+      "oriented_auprc": 0.0419
+    },
+    "codonfm_1b": {
+      "coverage_pct": 93.17,
+      "raw_auroc": 0.5021,
+      "oriented_auroc": 0.5021,
+      "oriented_auprc": 0.042
+    },
+    "codonfm_1b_cdwt": {
+      "coverage_pct": 93.17,
+      "raw_auroc": 0.491,
+      "oriented_auroc": 0.509,
+      "oriented_auprc": 0.0411
+    },
+    "ag_merged_splicing": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.796,
+      "oriented_auroc": 0.796,
+      "oriented_auprc": 0.226
+    },
+    "ag_splice_donor": {
+      "coverage_pct": 99.54,
+      "raw_auroc": 0.6677,
+      "oriented_auroc": 0.6677,
+      "oriented_auprc": 0.1639
+    },
+    "ag_splice_acceptor": {
+      "coverage_pct": 99.54,
+      "raw_auroc": 0.6744,
+      "oriented_auroc": 0.6744,
+      "oriented_auprc": 0.0906
+    },
+    "ag_rna_seq": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.6764,
+      "oriented_auroc": 0.6764,
+      "oriented_auprc": 0.0951
+    },
+    "ag_polyadenylation": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.5483,
+      "oriented_auroc": 0.5483,
+      "oriented_auprc": 0.0626
+    },
+    "ag_cage": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.6218,
+      "oriented_auroc": 0.6218,
+      "oriented_auprc": 0.1001
+    },
+    "ag_procap": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.5525,
+      "oriented_auroc": 0.5525,
+      "oriented_auprc": 0.0445
+    },
+    "ag_atac": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.5206,
+      "oriented_auroc": 0.5206,
+      "oriented_auprc": 0.0408
+    },
+    "ag_dnase": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.518,
+      "oriented_auroc": 0.518,
+      "oriented_auprc": 0.0377
+    },
+    "ag_chip_tf": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.5321,
+      "oriented_auroc": 0.5321,
+      "oriented_auprc": 0.0392
+    },
+    "ag_chip_histone": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.5709,
+      "oriented_auroc": 0.5709,
+      "oriented_auprc": 0.0466
+    },
+    "ag_contact_maps": {
+      "coverage_pct": 99.58,
+      "raw_auroc": 0.6964,
+      "oriented_auroc": 0.6964,
+      "oriented_auprc": 0.0982
+    }
+  },
+  "build_wall_sec": 1303.4
+}
