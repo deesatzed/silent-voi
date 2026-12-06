@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silent-voi"
+version = "1.0.0"
+description = "Budgeted Two-Phase Foundation-Model Discovery and Value-of-Information Triage for Rare Functional Synonymous & Non-Protein-Altering RNA Variants"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "pyarrow",
+    "scikit-learn",
+    "lightgbm",
+    "matplotlib",
+    "torch",
+    "safetensors",
+    "huggingface_hub",
+    "ViennaRNA",
+    "alphagenome",
+    "python-dotenv",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,4 @@
+NCBI ClinVar Terms Notification
+Recorded: 2026-12-06
+Source: https://www.ncbi.nlm.nih.gov/clinvar/
+User notified to review NCBI ClinVar data usage and citation terms prior to bulk analysis.

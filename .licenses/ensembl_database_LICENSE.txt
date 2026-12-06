@@ -1,0 +1,4 @@
+Ensembl REST API Terms Notification
+Recorded: 2026-12-06
+Source: https://useast.ensembl.org/index.html and https://github.com/Ensembl/ensembl-rest/wiki
+User notified to review Ensembl REST API terms and rate limits prior to transcript/sequence retrieval.
