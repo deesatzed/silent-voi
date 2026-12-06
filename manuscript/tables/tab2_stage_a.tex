@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Stage-A budgeted pilot discovery across all candidate channels and 20 injected same-estimator null channels (200 stratified Neyman pilots per setting).} Breslow--Cain offsets (\texttt{bc\_offset}) cut gain-estimation RMSE by 52.5\%--95.4\% over uncorrected pilots (\texttt{no\_offset}) across every regime, outperform \texttt{ipw} at 3.7\%--4.0\% prevalence (MFASS), and candidly delineate the extreme-rarity boundary ($0.17\%$ ACMG at $n=600$) where \texttt{ipw} yields lower RMSE while \texttt{bc\_offset} retains higher Top-1 concordance. Same-estimator CV4 null FWER is strictly $\le 3.5\%$ ($\alpha=5\%$) across all six settings.}
+\label{tab:stage_a}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Cohort ($n_{\text{pilot}}$, $M$ ch.)} & \textbf{BC RMSE} & \textbf{IPW RMSE} & \textbf{Naive RMSE} & \textbf{Red. vs Naive} & \textbf{BC vs IPW $p$} & \textbf{Top-1 BC/IPW} & \textbf{Null FWER (\%)} \\
+\midrule
+P1A MFASS Syn ($n=400$, 31) & 0.00117 & 0.00119 & 0.00841 & $-86.1\%$ & 0.0007 & 86.5 / 84.5\% & 0.00 \\
+P1A MFASS Syn ($n=1{,}200$, 31) & 0.00040 & 0.00044 & 0.00883 & $-95.4\%$ & $4.2 \times 10^{-15}$ & 100.0 / 100.0\% & 0.00 \\
+P1B MFASS All ($n=400$, 27) & 0.00122 & 0.00125 & 0.00610 & $-80.1\%$ & 0.002 & 64.5 / 50.5\% & 1.00 \\
+P1B MFASS All ($n=1{,}200$, 27) & 0.00058 & 0.00063 & 0.00543 & $-89.3\%$ & $3.0 \times 10^{-20}$ & 95.5 / 92.0\% & 0.00 \\
+P2 ACMG ($n=600$, 20) & 0.00011 & 0.00009 & 0.00024 & $-52.7\%$ & $7.1 \times 10^{-26}$ & 76.5 / 74.0\% & 1.50 \\
+P2 ACMG ($n=2{,}000$, 20) & 0.00005 & 0.00005 & 0.00011 & $-52.5\%$ & 0.001 & 97.5 / 96.5\% & 3.50 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

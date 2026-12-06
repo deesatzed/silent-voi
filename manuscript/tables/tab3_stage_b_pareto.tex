@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Stage-B strictly inductive Compute-Constrained Pareto Frontier at tight clinical budgets (5\% and 10\% of AlphaGenome 1~Mb compute).} All metrics are out-of-fold by gene (\texttt{GroupKFold}) or strictly prospective (\texttt{LastEvaluated} $\ge$ 2025-07-01). Net Benefit (NB) is reported per 1,000 variants unpenalized at matched compute; $p$-values are two-sided paired gene-cluster ratio bootstraps ($B=10{,}000$).}
+\label{tab:stage_b_pareto}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrrrrrrrr@{}}
+\toprule
+\textbf{Cohort} & \textbf{Cap} & \textbf{S1} & \textbf{CO$_{100}$} & \textbf{BU$_{\text{HF}}$} & \textbf{CascBU} & \textbf{CascSV} & \textbf{HF$_{100}$} & \textbf{Comp.\%} & \textbf{EF Ret.} & \textbf{$\Delta$ vs BU$_{\text{HF}}$ ($p$)} & \textbf{$\Delta$ vs CO$_{100}$ ($p$)} \\
+\midrule
+P1A MFASS Syn & 5\% & 7.64 & 19.10 & 8.72 & 19.55 & \textbf{19.93} & 14.12 & 5.1\% & 111.7\% & +11.210 (0.0002) & +0.827 (0.183) \\
+P1A MFASS Syn & 10\% & 7.64 & 19.10 & 10.01 & 20.14 & \textbf{20.28} & 14.12 & 9.9\% & 111.7\% & +10.273 (0.0002) & +1.179 (0.118) \\
+\midrule
+P1B MFASS All & 5\% & 17.59 & 19.58 & 18.30 & 20.53 & \textbf{20.54} & 24.44 & 4.5\% & 89.1\% & +2.239 (0.0004) & +0.964 (0.0002) \\
+P1B MFASS All & 10\% & 17.59 & 19.58 & 18.96 & 21.54 & \textbf{21.58} & 24.44 & 10.0\% & 91.9\% & +2.615 (0.0002) & +1.998 (0.0002) \\
+\midrule
+P2A ACMG 1*+ & 5\% & 1.27 & 1.43 & 1.45 & 1.56 & \textbf{1.52} & 1.61 & 4.4\% & 95.1\% & +0.074 (0.0002) & +0.092 (0.0002) \\
+P2A ACMG 1*+ & 10\% & 1.27 & 1.43 & 1.47 & 1.57 & \textbf{1.55} & 1.61 & 8.4\% & 97.1\% & +0.083 (0.0002) & +0.123 (0.0002) \\
+\midrule
+P2A ACMG 2*+ & 5\% & 1.96 & 2.23 & 2.09 & 2.31 & \textbf{2.32} & 2.47 & 4.1\% & 91.0\% & +0.227 (0.0002) & +0.087 (0.0002) \\
+P2A ACMG 2*+ & 10\% & 1.96 & 2.23 & 2.24 & 2.42 & \textbf{2.42} & 2.47 & 9.0\% & 97.4\% & +0.177 (0.0002) & +0.187 (0.0002) \\
+\midrule
+P2B Post-25.07 & 5\% & 1.47 & 1.69 & 1.72 & 1.87 & \textbf{1.92} & 2.02 & 6.5\% & 95.1\% & +0.201 (0.002) & +0.235 (0.0002) \\
+P2B Post-25.07 & 10\% & 1.47 & 1.69 & 1.93 & 1.97 & \textbf{1.97} & 2.02 & 15.9\% & 100.0\% & +0.045 (0.636) & +0.283 (0.0002) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

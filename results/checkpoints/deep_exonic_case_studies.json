@@ -1,0 +1,52 @@
+[
+  {
+    "gene": "LMNA",
+    "variant": "chr1:156136110:C>T",
+    "dist_to_edge_bp": 12,
+    "last_evaluated": "2026-03-04",
+    "ag_merged_splicing": 3.7699,
+    "openspliceai_400nt": 0.9992,
+    "codonfm_80m": 0.6191,
+    "atlas_url": "https://deepmind.google.com/science/alphagenome/atlas/variant/chr1_156136110_C_T"
+  },
+  {
+    "gene": "MSH6",
+    "variant": "chr2:47803664:C>T",
+    "dist_to_edge_bp": 22,
+    "last_evaluated": "2026-01-19",
+    "ag_merged_splicing": 3.7135,
+    "openspliceai_400nt": 0.901,
+    "codonfm_80m": 1.3115,
+    "atlas_url": "https://deepmind.google.com/science/alphagenome/atlas/variant/chr2_47803664_C_T"
+  },
+  {
+    "gene": "LDLR",
+    "variant": "chr19:11116966:C>T",
+    "dist_to_edge_bp": 33,
+    "last_evaluated": "2026-10-06",
+    "ag_merged_splicing": 3.2256,
+    "openspliceai_400nt": 0.9457,
+    "codonfm_80m": 1.5298,
+    "atlas_url": "https://deepmind.google.com/science/alphagenome/atlas/variant/chr19_11116966_C_T"
+  },
+  {
+    "gene": "TSC2",
+    "variant": "chr16:2084371:C>T",
+    "dist_to_edge_bp": 144,
+    "last_evaluated": "2026-03-10",
+    "ag_merged_splicing": 3.1593,
+    "openspliceai_400nt": 0.0684,
+    "codonfm_80m": 2.8369,
+    "atlas_url": "https://deepmind.google.com/science/alphagenome/atlas/variant/chr16_2084371_C_T"
+  },
+  {
+    "gene": "PALB2",
+    "variant": "chr16:23641140:C>A",
+    "dist_to_edge_bp": 31,
+    "last_evaluated": "2025-11-24",
+    "ag_merged_splicing": 2.831,
+    "openspliceai_400nt": 0.6727,
+    "codonfm_80m": 2.4854,
+    "atlas_url": "https://deepmind.google.com/science/alphagenome/atlas/variant/chr16_23641140_C_A"
+  }
+]

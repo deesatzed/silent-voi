@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Exact Exon-Edge ($\le 3$~bp) vs.\ Deep-Exonic ($>3$~bp) additive reconciliation and gene-cluster missed-needle safety ledger for \texttt{Cascade\_SilentVOI} at the 10\% compute budget.} Weighted stratum Net Benefits reconstruct total cohort Net Benefit to floating-point precision ($<10^{-14}$). Missed needles count frontier-caught positives skipped by Tier-3 escalation, with both skipped-set and frontier-caught gene-cluster 95\% upper bounds (UB$_{95}$, $B=10{,}000$).}
+\label{tab:reconciliation_safety}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Cohort (10\% Cap)} & \textbf{Edge NB} & \textbf{Deep NB} & \textbf{Deep AUPRC} & \textbf{HF Deep AP} & \textbf{Recon Err} & \textbf{Missed / Caught} & \textbf{UB$_{95}$ Skip} & \textbf{UB$_{95}$ Caught} \\
+\midrule
+P1A MFASS Syn & 42.81 & 18.625 & 0.219 & 0.171 & $<10^{-14}$ & 15 / 107 & 0.488\% & 19.49\% \\
+P1B MFASS All & 113.46 & 15.581 & 0.354 & 0.416 & $<10^{-14}$ & 84 / 563 & 0.618\% & 17.77\% \\
+P2A ACMG 1*+ & 68.27 & 0.340 & 0.308 & 0.352 & $<10^{-14}$ & 4 / 103 & 0.016\% & 7.87\% \\
+P2A ACMG 2*+ & 111.94 & 0.551 & 0.376 & 0.444 & $<10^{-14}$ & 3 / 79 & 0.022\% & 7.69\% \\
+P2B Post-25.07 & 75.04 & 0.620 & 0.506 & 0.520 & $<10^{-14}$ & 1 / 42 & 0.018\% & 7.14\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
