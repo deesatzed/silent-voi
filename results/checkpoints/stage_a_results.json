@@ -1,0 +1,1634 @@
+{
+  "p1a_mfass_syn_n400": {
+    "n_cohort": 4775,
+    "n_positives_cohort": 178,
+    "prevalence": 0.037277486910994764,
+    "n_pilot": 400,
+    "pilot_frac": 0.08376963350785341,
+    "n_pilots": 200,
+    "tau": 0.05,
+    "kappa": 20.0,
+    "n_channels_audited": 31,
+    "oracle_ranking": [
+      {
+        "channel": "hal_pred",
+        "family": "HAL_Splicing",
+        "modality": "Splicing_Linear",
+        "tier": 2,
+        "ms_per_variant": 18.0,
+        "oracle_beta_gain": 0.007981429275156634
+      },
+      {
+        "channel": "ag_merged_splicing",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.004684063089102576
+      },
+      {
+        "channel": "openspliceai_400nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 5.0,
+        "oracle_beta_gain": 0.0015181579779021575
+      },
+      {
+        "channel": "ag_contact_maps",
+        "family": "AlphaGenome_3D",
+        "modality": "AG_1Mb_3D",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0014188817652549515
+      },
+      {
+        "channel": "ag_splice_donor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0011254746585518337
+      },
+      {
+        "channel": "ag_splice_acceptor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0009221133086190166
+      },
+      {
+        "channel": "spanr_pred",
+        "family": "SPANR_Splicing",
+        "modality": "Splicing_NN",
+        "tier": 2,
+        "ms_per_variant": 35.0,
+        "oracle_beta_gain": 0.0007682255792086665
+      },
+      {
+        "channel": "openspliceai_80nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.0006954283369619785
+      },
+      {
+        "channel": "ag_rna_seq",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0006582067415942293
+      },
+      {
+        "channel": "vienna_signed_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 0.0004046171009574379
+      },
+      {
+        "channel": "cactus_241",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.0003561675276384575
+      },
+      {
+        "channel": "phylop_mfass",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.00033290504557417967
+      },
+      {
+        "channel": "phastcons_470",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.00028775682434958725
+      },
+      {
+        "channel": "ag_cage",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00022681551942310333
+      },
+      {
+        "channel": "fathmm_score",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.00015579070858287133
+      },
+      {
+        "channel": "dann_score",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 5.388551967673089e-05
+      },
+      {
+        "channel": "vienna_abs_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 3.191764026820219e-05
+      },
+      {
+        "channel": "ag_polyadenylation",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -3.4242703665593785e-05
+      },
+      {
+        "channel": "cadd_phred",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": -0.00010387228358763536
+      },
+      {
+        "channel": "ag_procap",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0002038853681157782
+      },
+      {
+        "channel": "ag_chip_histone",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0002483139786604586
+      },
+      {
+        "channel": "linsight",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.3,
+        "oracle_beta_gain": -0.00025454199161971717
+      },
+      {
+        "channel": "fitcons",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.3,
+        "oracle_beta_gain": -0.0002856495968660676
+      },
+      {
+        "channel": "codonfm_80m",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 15.0,
+        "oracle_beta_gain": -0.00037482069472380495
+      },
+      {
+        "channel": "ag_atac",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0003820696292579959
+      },
+      {
+        "channel": "codonfm_1b_cdwt",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 110.0,
+        "oracle_beta_gain": -0.00038693950445967064
+      },
+      {
+        "channel": "ag_chip_tf",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0004064996900198695
+      },
+      {
+        "channel": "ag_dnase",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0004363244705543988
+      },
+      {
+        "channel": "codonfm_600m",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 55.0,
+        "oracle_beta_gain": -0.00044162092072780616
+      },
+      {
+        "channel": "codonfm_1b",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 110.0,
+        "oracle_beta_gain": -0.0004715157191112589
+      },
+      {
+        "channel": "vienna_bp_diff",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": -0.0006360992290143513
+      }
+    ],
+    "bc_offset": {
+      "rmse_mean": 0.001172807856664777,
+      "rmse_sd": 0.00030735828131853155,
+      "rel_reduction_vs_naive_pct": 86.0622555953028,
+      "top1_conc_pct": 86.5,
+      "top3_overlap2_pct": 95.0,
+      "kendall_tau_mean": 0.4276989247311828
+    },
+    "ipw": {
+      "rmse_mean": 0.0011934327517030261,
+      "rmse_sd": 0.0003011008495948532,
+      "rel_reduction_vs_naive_pct": 85.81714765730321,
+      "top1_conc_pct": 84.5,
+      "top3_overlap2_pct": 92.0,
+      "kendall_tau_mean": 0.4286236559139786
+    },
+    "no_offset": {
+      "rmse_mean": 0.008414617334132813,
+      "rmse_sd": 0.0005744606735240905,
+      "rel_reduction_vs_naive_pct": 0.0,
+      "top1_conc_pct": 85.5,
+      "top3_overlap2_pct": 100.0,
+      "kendall_tau_mean": 0.49696774193548393
+    },
+    "wilcoxon_two_sided_bc_vs_naive": 1.436146412761353e-34,
+    "wilcoxon_two_sided_bc_vs_ipw": 0.0006875066321625573,
+    "bc_beats_ipw_rmse_frac": 0.61,
+    "twin_audit": {
+      "n_portfolio_pilots": 100,
+      "B3": {
+        "oneshot_twin_waste_pct": 3.666666666666666,
+        "seq_corr_twin_waste_pct": 4.333333333333333,
+        "oneshot_unique_families_mean": 2.89,
+        "seq_corr_unique_families_mean": 2.87
+      },
+      "B5": {
+        "oneshot_twin_waste_pct": 12.0,
+        "seq_corr_twin_waste_pct": 11.399999999999999,
+        "oneshot_unique_families_mean": 4.4,
+        "seq_corr_unique_families_mean": 4.43
+      }
+    },
+    "null_fwer": {
+      "n_null_channels": 20,
+      "same_estimator_cv4_hits": 0,
+      "same_estimator_cv4_rate_pct": 0.0,
+      "same_estimator_cv4_cp95_pct": [
+        0.0,
+        1.827534035513624
+      ]
+    }
+  },
+  "p1a_mfass_syn_n1200": {
+    "n_cohort": 4775,
+    "n_positives_cohort": 178,
+    "prevalence": 0.037277486910994764,
+    "n_pilot": 1200,
+    "pilot_frac": 0.2513089005235602,
+    "n_pilots": 200,
+    "tau": 0.05,
+    "kappa": 20.0,
+    "n_channels_audited": 31,
+    "oracle_ranking": [
+      {
+        "channel": "hal_pred",
+        "family": "HAL_Splicing",
+        "modality": "Splicing_Linear",
+        "tier": 2,
+        "ms_per_variant": 18.0,
+        "oracle_beta_gain": 0.007981429275156634
+      },
+      {
+        "channel": "ag_merged_splicing",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.004684063089102576
+      },
+      {
+        "channel": "openspliceai_400nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 5.0,
+        "oracle_beta_gain": 0.0015181579779021575
+      },
+      {
+        "channel": "ag_contact_maps",
+        "family": "AlphaGenome_3D",
+        "modality": "AG_1Mb_3D",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0014188817652549515
+      },
+      {
+        "channel": "ag_splice_donor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0011254746585518337
+      },
+      {
+        "channel": "ag_splice_acceptor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0009221133086190166
+      },
+      {
+        "channel": "spanr_pred",
+        "family": "SPANR_Splicing",
+        "modality": "Splicing_NN",
+        "tier": 2,
+        "ms_per_variant": 35.0,
+        "oracle_beta_gain": 0.0007682255792086665
+      },
+      {
+        "channel": "openspliceai_80nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.0006954283369619785
+      },
+      {
+        "channel": "ag_rna_seq",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0006582067415942293
+      },
+      {
+        "channel": "vienna_signed_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 0.0004046171009574379
+      },
+      {
+        "channel": "cactus_241",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.0003561675276384575
+      },
+      {
+        "channel": "phylop_mfass",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.00033290504557417967
+      },
+      {
+        "channel": "phastcons_470",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.00028775682434958725
+      },
+      {
+        "channel": "ag_cage",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00022681551942310333
+      },
+      {
+        "channel": "fathmm_score",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.00015579070858287133
+      },
+      {
+        "channel": "dann_score",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 5.388551967673089e-05
+      },
+      {
+        "channel": "vienna_abs_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 3.191764026820219e-05
+      },
+      {
+        "channel": "ag_polyadenylation",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -3.4242703665593785e-05
+      },
+      {
+        "channel": "cadd_phred",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": -0.00010387228358763536
+      },
+      {
+        "channel": "ag_procap",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0002038853681157782
+      },
+      {
+        "channel": "ag_chip_histone",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0002483139786604586
+      },
+      {
+        "channel": "linsight",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.3,
+        "oracle_beta_gain": -0.00025454199161971717
+      },
+      {
+        "channel": "fitcons",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.3,
+        "oracle_beta_gain": -0.0002856495968660676
+      },
+      {
+        "channel": "codonfm_80m",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 15.0,
+        "oracle_beta_gain": -0.00037482069472380495
+      },
+      {
+        "channel": "ag_atac",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0003820696292579959
+      },
+      {
+        "channel": "codonfm_1b_cdwt",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 110.0,
+        "oracle_beta_gain": -0.00038693950445967064
+      },
+      {
+        "channel": "ag_chip_tf",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0004064996900198695
+      },
+      {
+        "channel": "ag_dnase",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -0.0004363244705543988
+      },
+      {
+        "channel": "codonfm_600m",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 55.0,
+        "oracle_beta_gain": -0.00044162092072780616
+      },
+      {
+        "channel": "codonfm_1b",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 110.0,
+        "oracle_beta_gain": -0.0004715157191112589
+      },
+      {
+        "channel": "vienna_bp_diff",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": -0.0006360992290143513
+      }
+    ],
+    "bc_offset": {
+      "rmse_mean": 0.0004020714947578001,
+      "rmse_sd": 8.197936123133973e-05,
+      "rel_reduction_vs_naive_pct": 95.44441175788567,
+      "top1_conc_pct": 100.0,
+      "top3_overlap2_pct": 100.0,
+      "kendall_tau_mean": 0.7152258064516129
+    },
+    "ipw": {
+      "rmse_mean": 0.0004443584891796559,
+      "rmse_sd": 0.00010121158542418739,
+      "rel_reduction_vs_naive_pct": 94.96528767897377,
+      "top1_conc_pct": 100.0,
+      "top3_overlap2_pct": 100.0,
+      "kendall_tau_mean": 0.7129677419354838
+    },
+    "no_offset": {
+      "rmse_mean": 0.008825896314351519,
+      "rmse_sd": 0.000252784907244308,
+      "rel_reduction_vs_naive_pct": 0.0,
+      "top1_conc_pct": 99.5,
+      "top3_overlap2_pct": 100.0,
+      "kendall_tau_mean": 0.7511827956989248
+    },
+    "wilcoxon_two_sided_bc_vs_naive": 1.436146412761353e-34,
+    "wilcoxon_two_sided_bc_vs_ipw": 4.1818306352681e-15,
+    "bc_beats_ipw_rmse_frac": 0.75,
+    "twin_audit": {
+      "n_portfolio_pilots": 100,
+      "B3": {
+        "oneshot_twin_waste_pct": 2.6666666666666665,
+        "seq_corr_twin_waste_pct": 5.333333333333332,
+        "oneshot_unique_families_mean": 2.92,
+        "seq_corr_unique_families_mean": 2.84
+      },
+      "B5": {
+        "oneshot_twin_waste_pct": 16.599999999999998,
+        "seq_corr_twin_waste_pct": 12.799999999999997,
+        "oneshot_unique_families_mean": 4.17,
+        "seq_corr_unique_families_mean": 4.36
+      }
+    },
+    "null_fwer": {
+      "n_null_channels": 20,
+      "same_estimator_cv4_hits": 0,
+      "same_estimator_cv4_rate_pct": 0.0,
+      "same_estimator_cv4_cp95_pct": [
+        0.0,
+        1.827534035513624
+      ]
+    }
+  },
+  "p1b_mfass_all_n400": {
+    "n_cohort": 18337,
+    "n_positives_cohort": 735,
+    "prevalence": 0.04008289251240661,
+    "n_pilot": 400,
+    "pilot_frac": 0.021813819054370943,
+    "n_pilots": 200,
+    "tau": 0.05,
+    "kappa": 20.0,
+    "n_channels_audited": 27,
+    "oracle_ranking": [
+      {
+        "channel": "ag_merged_splicing",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00447559339509536
+      },
+      {
+        "channel": "ag_contact_maps",
+        "family": "AlphaGenome_3D",
+        "modality": "AG_1Mb_3D",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0024850217921463967
+      },
+      {
+        "channel": "openspliceai_80nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.002303182471736432
+      },
+      {
+        "channel": "hal_pred",
+        "family": "HAL_Splicing",
+        "modality": "Splicing_Linear",
+        "tier": 2,
+        "ms_per_variant": 18.0,
+        "oracle_beta_gain": 0.0021666042378421847
+      },
+      {
+        "channel": "spanr_pred",
+        "family": "SPANR_Splicing",
+        "modality": "Splicing_NN",
+        "tier": 2,
+        "ms_per_variant": 35.0,
+        "oracle_beta_gain": 0.00196253642615304
+      },
+      {
+        "channel": "ag_rna_seq",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0019284938423736648
+      },
+      {
+        "channel": "ag_splice_acceptor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0019241014487042514
+      },
+      {
+        "channel": "ag_cage",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0016587676760434098
+      },
+      {
+        "channel": "ag_splice_donor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0016080821963442757
+      },
+      {
+        "channel": "phylop_mfass",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.0014483720166865415
+      },
+      {
+        "channel": "cactus_241",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.0014237174383544054
+      },
+      {
+        "channel": "fathmm_score",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.0013009909409183698
+      },
+      {
+        "channel": "openspliceai_400nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 5.0,
+        "oracle_beta_gain": 0.0011601777488498214
+      },
+      {
+        "channel": "linsight",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.3,
+        "oracle_beta_gain": 0.0009868432679025574
+      },
+      {
+        "channel": "phastcons_470",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.000970634257583387
+      },
+      {
+        "channel": "dann_score",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.000728393140959608
+      },
+      {
+        "channel": "vienna_signed_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 0.0005893369080282701
+      },
+      {
+        "channel": "ag_polyadenylation",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0005035647848583357
+      },
+      {
+        "channel": "ag_chip_histone",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0004950531021190454
+      },
+      {
+        "channel": "cadd_phred",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.0004316157760988704
+      },
+      {
+        "channel": "ag_procap",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0004052044022393533
+      },
+      {
+        "channel": "vienna_abs_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 0.0002475006533643927
+      },
+      {
+        "channel": "ag_atac",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00014110554642071262
+      },
+      {
+        "channel": "fitcons",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.3,
+        "oracle_beta_gain": 0.00012984210949112848
+      },
+      {
+        "channel": "ag_dnase",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00011958828063313164
+      },
+      {
+        "channel": "vienna_bp_diff",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 3.568284077176755e-05
+      },
+      {
+        "channel": "ag_chip_tf",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 2.940971561000492e-05
+      }
+    ],
+    "bc_offset": {
+      "rmse_mean": 0.0012152354472431297,
+      "rmse_sd": 0.0002814862532363484,
+      "rel_reduction_vs_naive_pct": 80.06361779465998,
+      "top1_conc_pct": 64.5,
+      "top3_overlap2_pct": 52.5,
+      "kendall_tau_mean": 0.49056980056980065
+    },
+    "ipw": {
+      "rmse_mean": 0.0012458108609604206,
+      "rmse_sd": 0.00027907555294122383,
+      "rel_reduction_vs_naive_pct": 79.5620169441111,
+      "top1_conc_pct": 50.5,
+      "top3_overlap2_pct": 49.0,
+      "kendall_tau_mean": 0.4581766381766383
+    },
+    "no_offset": {
+      "rmse_mean": 0.006095566561307319,
+      "rmse_sd": 0.0007663676328074042,
+      "rel_reduction_vs_naive_pct": 0.0,
+      "top1_conc_pct": 77.0,
+      "top3_overlap2_pct": 56.49999999999999,
+      "kendall_tau_mean": 0.5635612535612536
+    },
+    "wilcoxon_two_sided_bc_vs_naive": 1.436146412761353e-34,
+    "wilcoxon_two_sided_bc_vs_ipw": 0.0022210187437869252,
+    "bc_beats_ipw_rmse_frac": 0.585,
+    "twin_audit": {
+      "n_portfolio_pilots": 100,
+      "B3": {
+        "oneshot_twin_waste_pct": 7.999999999999999,
+        "seq_corr_twin_waste_pct": 3.6666666666666665,
+        "oneshot_unique_families_mean": 2.76,
+        "seq_corr_unique_families_mean": 2.89
+      },
+      "B5": {
+        "oneshot_twin_waste_pct": 14.799999999999999,
+        "seq_corr_twin_waste_pct": 12.999999999999998,
+        "oneshot_unique_families_mean": 4.26,
+        "seq_corr_unique_families_mean": 4.35
+      }
+    },
+    "null_fwer": {
+      "n_null_channels": 20,
+      "same_estimator_cv4_hits": 2,
+      "same_estimator_cv4_rate_pct": 1.0,
+      "same_estimator_cv4_cp95_pct": [
+        0.12133490137360303,
+        3.5654668397239777
+      ]
+    }
+  },
+  "p1b_mfass_all_n1200": {
+    "n_cohort": 18337,
+    "n_positives_cohort": 735,
+    "prevalence": 0.04008289251240661,
+    "n_pilot": 1200,
+    "pilot_frac": 0.06544145716311284,
+    "n_pilots": 200,
+    "tau": 0.05,
+    "kappa": 20.0,
+    "n_channels_audited": 27,
+    "oracle_ranking": [
+      {
+        "channel": "ag_merged_splicing",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00447559339509536
+      },
+      {
+        "channel": "ag_contact_maps",
+        "family": "AlphaGenome_3D",
+        "modality": "AG_1Mb_3D",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0024850217921463967
+      },
+      {
+        "channel": "openspliceai_80nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.002303182471736432
+      },
+      {
+        "channel": "hal_pred",
+        "family": "HAL_Splicing",
+        "modality": "Splicing_Linear",
+        "tier": 2,
+        "ms_per_variant": 18.0,
+        "oracle_beta_gain": 0.0021666042378421847
+      },
+      {
+        "channel": "spanr_pred",
+        "family": "SPANR_Splicing",
+        "modality": "Splicing_NN",
+        "tier": 2,
+        "ms_per_variant": 35.0,
+        "oracle_beta_gain": 0.00196253642615304
+      },
+      {
+        "channel": "ag_rna_seq",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0019284938423736648
+      },
+      {
+        "channel": "ag_splice_acceptor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0019241014487042514
+      },
+      {
+        "channel": "ag_cage",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0016587676760434098
+      },
+      {
+        "channel": "ag_splice_donor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0016080821963442757
+      },
+      {
+        "channel": "phylop_mfass",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.0014483720166865415
+      },
+      {
+        "channel": "cactus_241",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.0014237174383544054
+      },
+      {
+        "channel": "fathmm_score",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.0013009909409183698
+      },
+      {
+        "channel": "openspliceai_400nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 5.0,
+        "oracle_beta_gain": 0.0011601777488498214
+      },
+      {
+        "channel": "linsight",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.3,
+        "oracle_beta_gain": 0.0009868432679025574
+      },
+      {
+        "channel": "phastcons_470",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 0.000970634257583387
+      },
+      {
+        "channel": "dann_score",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.000728393140959608
+      },
+      {
+        "channel": "vienna_signed_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 0.0005893369080282701
+      },
+      {
+        "channel": "ag_polyadenylation",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0005035647848583357
+      },
+      {
+        "channel": "ag_chip_histone",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0004950531021190454
+      },
+      {
+        "channel": "cadd_phred",
+        "family": "Classical_VEP",
+        "modality": "Genome_Meta",
+        "tier": 1,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 0.0004316157760988704
+      },
+      {
+        "channel": "ag_procap",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0004052044022393533
+      },
+      {
+        "channel": "vienna_abs_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 0.0002475006533643927
+      },
+      {
+        "channel": "ag_atac",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00014110554642071262
+      },
+      {
+        "channel": "fitcons",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.3,
+        "oracle_beta_gain": 0.00012984210949112848
+      },
+      {
+        "channel": "ag_dnase",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00011958828063313164
+      },
+      {
+        "channel": "vienna_bp_diff",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": 3.568284077176755e-05
+      },
+      {
+        "channel": "ag_chip_tf",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 2.940971561000492e-05
+      }
+    ],
+    "bc_offset": {
+      "rmse_mean": 0.0005800574895933317,
+      "rmse_sd": 0.00013651007789047673,
+      "rel_reduction_vs_naive_pct": 89.30798396196356,
+      "top1_conc_pct": 95.5,
+      "top3_overlap2_pct": 78.5,
+      "kendall_tau_mean": 0.7162678062678063
+    },
+    "ipw": {
+      "rmse_mean": 0.000628097726062257,
+      "rmse_sd": 0.0001433178623838279,
+      "rel_reduction_vs_naive_pct": 88.42247349444607,
+      "top1_conc_pct": 92.0,
+      "top3_overlap2_pct": 82.5,
+      "kendall_tau_mean": 0.6926495726495727
+    },
+    "no_offset": {
+      "rmse_mean": 0.005425146085918677,
+      "rmse_sd": 0.00039446228625448224,
+      "rel_reduction_vs_naive_pct": 0.0,
+      "top1_conc_pct": 99.0,
+      "top3_overlap2_pct": 83.0,
+      "kendall_tau_mean": 0.7613960113960115
+    },
+    "wilcoxon_two_sided_bc_vs_naive": 1.436146412761353e-34,
+    "wilcoxon_two_sided_bc_vs_ipw": 3.016064332757857e-20,
+    "bc_beats_ipw_rmse_frac": 0.78,
+    "twin_audit": {
+      "n_portfolio_pilots": 100,
+      "B3": {
+        "oneshot_twin_waste_pct": 5.333333333333333,
+        "seq_corr_twin_waste_pct": 3.6666666666666665,
+        "oneshot_unique_families_mean": 2.84,
+        "seq_corr_unique_families_mean": 2.89
+      },
+      "B5": {
+        "oneshot_twin_waste_pct": 9.6,
+        "seq_corr_twin_waste_pct": 8.399999999999999,
+        "oneshot_unique_families_mean": 4.52,
+        "seq_corr_unique_families_mean": 4.58
+      }
+    },
+    "null_fwer": {
+      "n_null_channels": 20,
+      "same_estimator_cv4_hits": 0,
+      "same_estimator_cv4_rate_pct": 0.0,
+      "same_estimator_cv4_cp95_pct": [
+        0.0,
+        1.827534035513624
+      ]
+    }
+  },
+  "p2_acmg_syn_n600": {
+    "n_cohort": 62814,
+    "n_positives_cohort": 107,
+    "prevalence": 0.0017034419078549368,
+    "n_pilot": 600,
+    "pilot_frac": 0.009552010698251982,
+    "n_pilots": 200,
+    "tau": 0.005,
+    "kappa": 20.0,
+    "n_channels_audited": 20,
+    "oracle_ranking": [
+      {
+        "channel": "ag_merged_splicing",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00039218794865949
+      },
+      {
+        "channel": "ag_splice_donor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0002780667172058678
+      },
+      {
+        "channel": "openspliceai_400nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 5.0,
+        "oracle_beta_gain": 0.00022989605972876026
+      },
+      {
+        "channel": "ag_cage",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00017051863608001706
+      },
+      {
+        "channel": "ag_splice_acceptor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 7.850612828534534e-05
+      },
+      {
+        "channel": "openspliceai_80nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 7.716591743581423e-05
+      },
+      {
+        "channel": "cactus_241",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 4.370443123909384e-05
+      },
+      {
+        "channel": "ag_contact_maps",
+        "family": "AlphaGenome_3D",
+        "modality": "AG_1Mb_3D",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 3.846745604321813e-05
+      },
+      {
+        "channel": "ag_rna_seq",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 2.0270490987875795e-05
+      },
+      {
+        "channel": "phastcons_470",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 1.0431012454590684e-05
+      },
+      {
+        "channel": "ag_procap",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 4.215748911493908e-06
+      },
+      {
+        "channel": "ag_chip_histone",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 1.7075914415031157e-06
+      },
+      {
+        "channel": "ag_polyadenylation",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -7.240051822923684e-06
+      },
+      {
+        "channel": "ag_dnase",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -7.3532409745373195e-06
+      },
+      {
+        "channel": "ag_atac",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -1.0417748335378264e-05
+      },
+      {
+        "channel": "vienna_abs_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": -1.1580139182036967e-05
+      },
+      {
+        "channel": "ag_chip_tf",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -1.5330182876591848e-05
+      },
+      {
+        "channel": "vienna_bp_diff",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": -1.6323464323799786e-05
+      },
+      {
+        "channel": "vienna_signed_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": -1.7847013578173352e-05
+      },
+      {
+        "channel": "codonfm_80m",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 15.0,
+        "oracle_beta_gain": -1.8108493360035134e-05
+      }
+    ],
+    "bc_offset": {
+      "rmse_mean": 0.00011237160220830236,
+      "rmse_sd": 3.393227675377311e-05,
+      "rel_reduction_vs_naive_pct": 52.733336593481695,
+      "top1_conc_pct": 76.5,
+      "top3_overlap2_pct": 86.5,
+      "kendall_tau_mean": 0.3081052631578947
+    },
+    "ipw": {
+      "rmse_mean": 9.026727024154451e-05,
+      "rmse_sd": 3.0304290450410054e-05,
+      "rel_reduction_vs_naive_pct": 62.03104169304905,
+      "top1_conc_pct": 74.0,
+      "top3_overlap2_pct": 84.5,
+      "kendall_tau_mean": 0.3194736842105263
+    },
+    "no_offset": {
+      "rmse_mean": 0.00023773965435606732,
+      "rmse_sd": 5.6317503788684e-05,
+      "rel_reduction_vs_naive_pct": 0.0,
+      "top1_conc_pct": 84.0,
+      "top3_overlap2_pct": 93.0,
+      "kendall_tau_mean": 0.3133684210526316
+    },
+    "wilcoxon_two_sided_bc_vs_naive": 1.6947629657907836e-34,
+    "wilcoxon_two_sided_bc_vs_ipw": 7.055381457254137e-26,
+    "bc_beats_ipw_rmse_frac": 0.17,
+    "twin_audit": {
+      "n_portfolio_pilots": 100,
+      "B3": {
+        "oneshot_twin_waste_pct": 24.0,
+        "seq_corr_twin_waste_pct": 21.333333333333332,
+        "oneshot_unique_families_mean": 2.28,
+        "seq_corr_unique_families_mean": 2.36
+      },
+      "B5": {
+        "oneshot_twin_waste_pct": 30.599999999999998,
+        "seq_corr_twin_waste_pct": 30.799999999999994,
+        "oneshot_unique_families_mean": 3.47,
+        "seq_corr_unique_families_mean": 3.46
+      }
+    },
+    "null_fwer": {
+      "n_null_channels": 20,
+      "same_estimator_cv4_hits": 3,
+      "same_estimator_cv4_rate_pct": 1.5,
+      "same_estimator_cv4_cp95_pct": [
+        0.3104107621553509,
+        4.32082819177126
+      ]
+    }
+  },
+  "p2_acmg_syn_n2000": {
+    "n_cohort": 62814,
+    "n_positives_cohort": 107,
+    "prevalence": 0.0017034419078549368,
+    "n_pilot": 2000,
+    "pilot_frac": 0.03184003566083994,
+    "n_pilots": 200,
+    "tau": 0.005,
+    "kappa": 20.0,
+    "n_channels_audited": 20,
+    "oracle_ranking": [
+      {
+        "channel": "ag_merged_splicing",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00039218794865949
+      },
+      {
+        "channel": "ag_splice_donor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.0002780667172058678
+      },
+      {
+        "channel": "openspliceai_400nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 5.0,
+        "oracle_beta_gain": 0.00022989605972876026
+      },
+      {
+        "channel": "ag_cage",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.00017051863608001706
+      },
+      {
+        "channel": "ag_splice_acceptor",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 7.850612828534534e-05
+      },
+      {
+        "channel": "openspliceai_80nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 1.5,
+        "oracle_beta_gain": 7.716591743581423e-05
+      },
+      {
+        "channel": "cactus_241",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 4.370443123909384e-05
+      },
+      {
+        "channel": "ag_contact_maps",
+        "family": "AlphaGenome_3D",
+        "modality": "AG_1Mb_3D",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 3.846745604321813e-05
+      },
+      {
+        "channel": "ag_rna_seq",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 2.0270490987875795e-05
+      },
+      {
+        "channel": "phastcons_470",
+        "family": "Conservation",
+        "modality": "Evolutionary",
+        "tier": 1,
+        "ms_per_variant": 0.2,
+        "oracle_beta_gain": 1.0431012454590684e-05
+      },
+      {
+        "channel": "ag_procap",
+        "family": "AlphaGenome_Reg",
+        "modality": "AG_1Mb_Reg",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 4.215748911493908e-06
+      },
+      {
+        "channel": "ag_chip_histone",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 1.7075914415031157e-06
+      },
+      {
+        "channel": "ag_polyadenylation",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -7.240051822923684e-06
+      },
+      {
+        "channel": "ag_dnase",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -7.3532409745373195e-06
+      },
+      {
+        "channel": "ag_atac",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -1.0417748335378264e-05
+      },
+      {
+        "channel": "vienna_abs_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": -1.1580139182036967e-05
+      },
+      {
+        "channel": "ag_chip_tf",
+        "family": "AlphaGenome_Chromatin",
+        "modality": "AG_1Mb_Chromatin",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": -1.5330182876591848e-05
+      },
+      {
+        "channel": "vienna_bp_diff",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": -1.6323464323799786e-05
+      },
+      {
+        "channel": "vienna_signed_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.0,
+        "oracle_beta_gain": -1.7847013578173352e-05
+      },
+      {
+        "channel": "codonfm_80m",
+        "family": "CodonFM",
+        "modality": "Codon_LM",
+        "tier": 2,
+        "ms_per_variant": 15.0,
+        "oracle_beta_gain": -1.8108493360035134e-05
+      }
+    ],
+    "bc_offset": {
+      "rmse_mean": 5.1707664644104515e-05,
+      "rmse_sd": 1.704084324853392e-05,
+      "rel_reduction_vs_naive_pct": 52.50316628304274,
+      "top1_conc_pct": 97.5,
+      "top3_overlap2_pct": 99.5,
+      "kendall_tau_mean": 0.6295263157894737
+    },
+    "ipw": {
+      "rmse_mean": 4.9649223505661866e-05,
+      "rmse_sd": 1.676801627674605e-05,
+      "rel_reduction_vs_naive_pct": 54.39397758039461,
+      "top1_conc_pct": 96.5,
+      "top3_overlap2_pct": 100.0,
+      "kendall_tau_mean": 0.6180526315789474
+    },
+    "no_offset": {
+      "rmse_mean": 0.00010886549817665826,
+      "rmse_sd": 2.888533688223581e-05,
+      "rel_reduction_vs_naive_pct": 0.0,
+      "top1_conc_pct": 98.0,
+      "top3_overlap2_pct": 100.0,
+      "kendall_tau_mean": 0.4843157894736842
+    },
+    "wilcoxon_two_sided_bc_vs_naive": 3.4341789970846814e-33,
+    "wilcoxon_two_sided_bc_vs_ipw": 0.0010477632819411204,
+    "bc_beats_ipw_rmse_frac": 0.405,
+    "twin_audit": {
+      "n_portfolio_pilots": 100,
+      "B3": {
+        "oneshot_twin_waste_pct": 31.33333333333333,
+        "seq_corr_twin_waste_pct": 23.999999999999996,
+        "oneshot_unique_families_mean": 2.06,
+        "seq_corr_unique_families_mean": 2.28
+      },
+      "B5": {
+        "oneshot_twin_waste_pct": 35.39999999999999,
+        "seq_corr_twin_waste_pct": 34.8,
+        "oneshot_unique_families_mean": 3.23,
+        "seq_corr_unique_families_mean": 3.26
+      }
+    },
+    "null_fwer": {
+      "n_null_channels": 20,
+      "same_estimator_cv4_hits": 7,
+      "same_estimator_cv4_rate_pct": 3.5,
+      "same_estimator_cv4_cp95_pct": [
+        1.4185525898419244,
+        7.078099835097721
+      ]
+    }
+  }
+}

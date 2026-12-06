@@ -47,8 +47,8 @@ def _standardize_inductive(X_tr: np.ndarray, X_te: np.ndarray) -> tuple[np.ndarr
     mu = np.where(np.isfinite(mu), mu, 0.0)
     sd = np.nanstd(X_tr, axis=0)
     sd = np.where(np.isfinite(sd) & (sd > 1e-8), sd, 1.0)
-    tr_s = np.clip((np.where(np.isfinite(X_tr), X_tr, mu) - mu) / sd, -8.0, 8.0)
-    te_s = np.clip((np.where(np.isfinite(X_te), X_te, mu) - mu) / sd, -8.0, 8.0)
+    tr_s = np.clip((np.where(np.isfinite(X_tr), X_tr, mu) - mu) / sd, -30.0, 30.0)
+    te_s = np.clip((np.where(np.isfinite(X_te), X_te, mu) - mu) / sd, -30.0, 30.0)
     return tr_s, te_s
 
 
@@ -70,7 +70,7 @@ def _fit_stage1_oof_and_pred(
             n_estimators=70,
             learning_rate=0.05,
             num_leaves=15,
-            min_child_samples=max(20, len(itr) // 100),
+            min_child_samples=20,
             subsample=0.8,
             colsample_bytree=0.8,
             reg_lambda=5.0,
@@ -89,7 +89,7 @@ def _fit_stage1_oof_and_pred(
         n_estimators=70,
         learning_rate=0.05,
         num_leaves=15,
-        min_child_samples=max(20, len(y_tr) // 100),
+        min_child_samples=20,
         subsample=0.8,
         colsample_bytree=0.8,
         reg_lambda=5.0,
@@ -178,16 +178,16 @@ def _fit_channel_p2_and_sigma(
     p2_oof = np.zeros(n_tr, dtype=np.float64)
     k_in = min(3, max(2, len(np.unique(g_tr))))
     gkf = GroupKFold(n_splits=k_in)
-    X_tr_aug = np.column_stack([X_tr_s, l1_tr, z_tr_c, z_tr_c**2, l1_tr * z_tr_c, avail_tr])
-    X_te_aug = np.column_stack([X_te_s, l1_te, z_te_c, z_te_c**2, l1_te * z_te_c, avail_te])
+    X_tr_aug = np.column_stack([X_tr_s, l1_tr, z_tr_c, np.arcsinh(z_tr_c), z_tr_c**2, l1_tr * z_tr_c, avail_tr])
+    X_te_aug = np.column_stack([X_te_s, l1_te, z_te_c, np.arcsinh(z_te_c), z_te_c**2, l1_te * z_te_c, avail_te])
 
     for itr, iva in gkf.split(X_tr_aug, y_tr, g_tr):
         clf = LGBMClassifier(
-            n_estimators=55,
+            n_estimators=65,
             learning_rate=0.06,
-            num_leaves=11,
-            min_child_samples=max(20, len(itr) // 100),
-            reg_lambda=6.0,
+            num_leaves=15,
+            min_child_samples=15,
+            reg_lambda=5.0,
             random_state=seed,
             n_jobs=1,
             verbose=-1,
@@ -201,11 +201,11 @@ def _fit_channel_p2_and_sigma(
     p2_oof_cal = clip_prob(platt2.predict_proba(logit(p2_oof).reshape(-1, 1))[:, 1])
 
     clf_full = LGBMClassifier(
-        n_estimators=55,
+        n_estimators=65,
         learning_rate=0.06,
-        num_leaves=11,
-        min_child_samples=max(20, n_tr // 100),
-        reg_lambda=6.0,
+        num_leaves=15,
+        min_child_samples=15,
+        reg_lambda=5.0,
         random_state=seed,
         n_jobs=1,
         verbose=-1,
@@ -225,7 +225,7 @@ def _fit_channel_p2_and_sigma(
             n_estimators=45,
             learning_rate=0.06,
             num_leaves=11,
-            min_child_samples=max(25, len(itr) // 100),
+            min_child_samples=25,
             reg_lambda=6.0,
             random_state=seed,
             n_jobs=1,
@@ -243,7 +243,7 @@ def _fit_channel_p2_and_sigma(
         n_estimators=45,
         learning_rate=0.06,
         num_leaves=11,
-        min_child_samples=max(25, n_tr // 100),
+        min_child_samples=25,
         reg_lambda=6.0,
         random_state=seed,
         n_jobs=1,
@@ -367,6 +367,8 @@ def run_stage_b_triage(
         "BU_Frontier",
         "BinVOI_Frontier",
         "SilentVOI",
+        "Cascade_BU",
+        "Cascade_SilentVOI",
         "Hybrid_Ensemble",
         "HeavyFrontier_100",
     ]
@@ -443,8 +445,13 @@ def run_stage_b_triage(
         sig_ens_te = np.clip(sig_e_base_te * e_scale, 0.05, 5.0)
         ens_ms = float(catalog[ens_pair[0]].ms_per_variant + catalog[ens_pair[1]].ms_per_variant)
 
-        # Precompute gross VOI matrices for full portfolio menu (including cheap tiers so VOI has real multi-tier choices)
-        voi_menu = list(dict.fromkeys(portfolio + cheap_candidates + [heavy_frontier]))
+        # Build Pareto non-dominated VOI menu: never route to a strictly weaker same-or-higher-cost sibling!
+        raw_menu = list(dict.fromkeys(portfolio + cheap_candidates + [heavy_frontier]))
+        voi_menu = []
+        for cand in sorted(raw_menu, key=lambda c: (catalog[c].ms_per_variant, -fold_gains[c])):
+            # Keep if strictly higher training gain than all cheaper-or-equal channels already kept (or if it is heavy_frontier)
+            if not voi_menu or cand == heavy_frontier or fold_gains[cand] > max(fold_gains[k] for k in voi_menu):
+                voi_menu.append(cand)
         ms_menu = np.array([catalog[c].ms_per_variant for c in voi_menu], dtype=np.float64)
         gross_tr_menu = np.column_stack([coherent_gh_voi(p1_tr, sig_tr_map[c], tau=tau)[0] for c in voi_menu])
         gross_te_menu = np.column_stack([coherent_gh_voi(p1_te, sig_te_map[c], tau=tau)[0] for c in voi_menu])
@@ -454,6 +461,25 @@ def run_stage_b_triage(
         gross_hf_tr, _ = coherent_gh_voi(p1_tr, sig_tr_map[heavy_frontier], tau=tau)
         gross_hf_te, _ = coherent_gh_voi(p1_te, sig_te_map[heavy_frontier], tau=tau)
         hf_ms = float(catalog[heavy_frontier].ms_per_variant)
+
+        # Sequential Two-Stage Cascade (Tier-1/2 cheap screen -> updated belief -> VOI-gated HeavyFrontier)
+        fast_screens = [c for c in eval_channels if catalog[c].ms_per_variant <= 0.04 * hf_ms]
+        screen_ch = max(fast_screens, key=lambda c: fold_gains[c]) if fast_screens else min(eval_channels, key=lambda c: catalog[c].ms_per_variant)
+        screen_ms = float(catalog[screen_ch].ms_per_variant)
+        p_scr_tr = p2_tr_map[screen_ch]
+        p_scr_te = p2_te_map[screen_ch]
+        l_scr_tr, l_scr_te = logit(p_scr_tr), logit(p_scr_te)
+        s_idx = channel_names.index(screen_ch)
+        hf_idx = channel_names.index(heavy_frontier)
+        X_mid_tr = np.column_stack([X_tr, np.where(np.isfinite(Z_tr[:, s_idx]), Z_tr[:, s_idx], 0.0)])
+        X_mid_te = np.column_stack([X_te, np.where(np.isfinite(Z_te[:, s_idx]), Z_te[:, s_idx], 0.0)])
+        _, p_casc_te, sig_casc_tr, sig_casc_te = _fit_channel_p2_and_sigma(
+            X_mid_tr, l_scr_tr, Z_tr[:, hf_idx], y_tr, g_tr, X_mid_te, l_scr_te, Z_te[:, hf_idx], seed=seed + f_idx * 307
+        )
+        gross_casc_tr, _ = coherent_gh_voi(p_scr_tr, sig_casc_tr, tau=tau)
+        gross_casc_te, _ = coherent_gh_voi(p_scr_te, sig_casc_te, tau=tau)
+        prox_scr_tr = -np.abs(l_scr_tr - logit(tau))
+        prox_scr_te = -np.abs(l_scr_te - logit(tau))
 
         gross_ens_tr, _ = coherent_gh_voi(p1_tr, sig_ens_tr, tau=tau)
         gross_ens_te, _ = coherent_gh_voi(p1_te, sig_ens_te, tau=tau)
@@ -518,19 +544,42 @@ def run_stage_b_triage(
 
             # 6. BinVOI_Frontier: coherent 7-node GH VOI on {SKIP, HeavyFrontier} at exact budget B_ms
             thr_bvoi = float(np.quantile(gross_hf_tr, 1.0 - min(1.0, bf)))
-            esc_bvoi = gross_hf_te >= thr_bvoi
+            esc_bvoi = gross_hf_te >= max(thr_bvoi, 1e-12)
             pfinal_b[bf]["BinVOI_Frontier"][te] = np.where(esc_bvoi, p2_te_map[heavy_frontier], p1_te)
             ms_b[bf]["BinVOI_Frontier"][te] = np.where(esc_bvoi, hf_ms, 0.0)
             esc_b[bf]["BinVOI_Frontier"][te] = esc_bvoi.astype(np.int8)
 
-            # 7. SilentVOI: multi-tier coherent 7-node GH VOI across full portfolio at exact budget B_ms
+            # 7. SilentVOI: one-step multi-tier coherent 7-node GH VOI across non-dominated frontier at exact budget B_ms
             lam_sv = _solve_budget_lagrange_policy(gross_tr_menu, ms_menu, B_ms)
             pf_sv, ms_sv, esc_sv = _apply_lagrange_policy(gross_te_menu, p2_te_menu, p1_te, ms_menu, lam_sv)
             pfinal_b[bf]["SilentVOI"][te] = pf_sv
             ms_b[bf]["SilentVOI"][te] = ms_sv
             esc_b[bf]["SilentVOI"][te] = esc_sv
 
-            # 8. Hybrid_Ensemble: multi-tier coherent GH VOI + 2-channel consensus action at exact budget B_ms
+            # 8. Cascade_BU & Cascade_SilentVOI: sequential Tier-1/2 screen -> updated belief -> Tier-3 HeavyFrontier
+            rem_ms = max(0.0, B_ms - screen_ms)
+            frac_rem = min(1.0, rem_ms / max(hf_ms, 1e-6))
+            if B_ms >= screen_ms and frac_rem > 0.0:
+                thr_cbu = float(np.quantile(prox_scr_tr, 1.0 - frac_rem)) if frac_rem < 1.0 else -1e9
+                esc_cbu = prox_scr_te >= thr_cbu
+                pfinal_b[bf]["Cascade_BU"][te] = np.where(esc_cbu, p_casc_te, p_scr_te)
+                ms_b[bf]["Cascade_BU"][te] = screen_ms + np.where(esc_cbu, hf_ms, 0.0)
+                esc_b[bf]["Cascade_BU"][te] = esc_cbu.astype(np.int8)
+
+                thr_csv = float(np.quantile(gross_casc_tr, 1.0 - frac_rem)) if frac_rem < 1.0 else 0.0
+                esc_csv = gross_casc_te >= max(thr_csv, 1e-12)
+                pfinal_b[bf]["Cascade_SilentVOI"][te] = np.where(esc_csv, p_casc_te, p_scr_te)
+                ms_b[bf]["Cascade_SilentVOI"][te] = screen_ms + np.where(esc_csv, hf_ms, 0.0)
+                esc_b[bf]["Cascade_SilentVOI"][te] = esc_csv.astype(np.int8)
+            else:
+                pfinal_b[bf]["Cascade_BU"][te] = pfinal_b[bf]["BU_CostOptimal"][te]
+                ms_b[bf]["Cascade_BU"][te] = ms_b[bf]["BU_CostOptimal"][te]
+                esc_b[bf]["Cascade_BU"][te] = esc_b[bf]["BU_CostOptimal"][te]
+                pfinal_b[bf]["Cascade_SilentVOI"][te] = pf_sv
+                ms_b[bf]["Cascade_SilentVOI"][te] = ms_sv
+                esc_b[bf]["Cascade_SilentVOI"][te] = esc_sv
+
+            # 9. Hybrid_Ensemble: multi-tier coherent GH VOI + 2-channel consensus action at exact budget B_ms
             g_hyb_tr = np.column_stack([gross_tr_menu, gross_ens_tr])
             g_hyb_te = np.column_stack([gross_te_menu, gross_ens_te])
             p2_hyb_te = np.column_stack([p2_te_menu, p2_ens_te])
@@ -585,6 +634,11 @@ def run_stage_b_triage(
             "SilentVOI_vs_BinVOI_Frontier": cluster_ratio_bootstrap(row_nbs["SilentVOI"], row_nbs["BinVOI_Frontier"], g_ev, seed=40261210),
             "SilentVOI_vs_HeavyFrontier_100": cluster_ratio_bootstrap(row_nbs["SilentVOI"], row_nbs["HeavyFrontier_100"], g_ev, seed=40261211),
             "Hybrid_vs_SilentVOI": cluster_ratio_bootstrap(row_nbs["Hybrid_Ensemble"], row_nbs["SilentVOI"], g_ev, seed=40261212),
+            "CascadeSV_vs_BU_Frontier": cluster_ratio_bootstrap(row_nbs["Cascade_SilentVOI"], row_nbs["BU_Frontier"], g_ev, seed=40261213),
+            "CascadeSV_vs_CostOptimal_100": cluster_ratio_bootstrap(row_nbs["Cascade_SilentVOI"], row_nbs["CostOptimal_Single_100"], g_ev, seed=40261214),
+            "CascadeSV_vs_CascadeBU": cluster_ratio_bootstrap(row_nbs["Cascade_SilentVOI"], row_nbs["Cascade_BU"], g_ev, seed=40261215),
+            "CascadeSV_vs_SilentVOI": cluster_ratio_bootstrap(row_nbs["Cascade_SilentVOI"], row_nbs["SilentVOI"], g_ev, seed=40261216),
+            "CascadeSV_vs_HeavyFrontier_100": cluster_ratio_bootstrap(row_nbs["Cascade_SilentVOI"], row_nbs["HeavyFrontier_100"], g_ev, seed=40261217),
         }
 
         # Gene-cluster bootstrap 95% UB on Missed Needles (BOTH % of skipped rows AND % of frontier-caught needles missed!)
@@ -594,18 +648,27 @@ def run_stage_b_triage(
         ub_of_skipped = cluster_rate_ub95(missed, skipped, g_ev, B=10000, seed=45261206)
         ub_of_caught = cluster_rate_ub95(missed, hf_catches, g_ev, B=10000, seed=45261207)
 
+        c_skipped = esc_b[bf]["Cascade_SilentVOI"][eval_mask] == 0
+        csv_catches = (pfinal_b[bf]["Cascade_SilentVOI"][eval_mask] >= tau) & (y_ev == 1)
+        c_missed = c_skipped & hf_catches & (~csv_catches)
+        cub_of_skipped = cluster_rate_ub95(c_missed, c_skipped, g_ev, B=10000, seed=45261208)
+        cub_of_caught = cluster_rate_ub95(c_missed, hf_catches, g_ev, B=10000, seed=45261209)
+
         # Exact Exon-Edge (<= 3 bp) vs Deep-Exonic (> 3 bp) Additive Reconciliation
         recon = {}
         w_sum = 0.0
+        w_sum_casc = 0.0
         for s_name, mask_s in [("Exon_Edge_le3bp", edge_ev), ("Deep_Exonic_gt3bp", ~edge_ev)]:
             if not np.any(mask_s):
                 continue
             w_s = float(np.mean(mask_s))
             nb_sv = float(np.mean(row_nbs["SilentVOI"][mask_s]))
+            nb_csv = float(np.mean(row_nbs["Cascade_SilentVOI"][mask_s]))
             nb_bu = float(np.mean(row_nbs["BU_Frontier"][mask_s]))
             nb_hf = float(np.mean(row_nbs["HeavyFrontier_100"][mask_s]))
             nb_s1 = float(np.mean(row_nbs["Stage1_Only"][mask_s]))
             w_sum += w_s * nb_sv
+            w_sum_casc += w_s * nb_csv
             recon[s_name] = {
                 "n_variants": int(np.sum(mask_s)),
                 "n_positives": int(np.sum(y_ev[mask_s])),
@@ -614,8 +677,10 @@ def run_stage_b_triage(
                 "Stage1_Only_nb": nb_s1,
                 "BU_Frontier_nb": nb_bu,
                 "SilentVOI_nb": nb_sv,
+                "Cascade_SilentVOI_nb": nb_csv,
                 "HeavyFrontier_100_nb": nb_hf,
                 "SilentVOI_auprc": calibration_metrics(y_ev[mask_s], pfinal_b[bf]["SilentVOI"][eval_mask][mask_s])["auprc"],
+                "Cascade_SilentVOI_auprc": calibration_metrics(y_ev[mask_s], pfinal_b[bf]["Cascade_SilentVOI"][eval_mask][mask_s])["auprc"],
                 "HeavyFrontier_auprc": calibration_metrics(y_ev[mask_s], pfinal_b[bf]["HeavyFrontier_100"][eval_mask][mask_s])["auprc"],
             }
 
@@ -631,8 +696,16 @@ def run_stage_b_triage(
                 "missed_of_skipped": ub_of_skipped,
                 "missed_of_frontier_caught": ub_of_caught,
             },
+            "cascade_missed_needle_ledger": {
+                "skip_tier3_frac": float(np.mean(c_skipped)),
+                "missed_n": int(np.sum(c_missed)),
+                "frontier_caught_n": int(np.sum(hf_catches)),
+                "missed_of_skipped": cub_of_skipped,
+                "missed_of_frontier_caught": cub_of_caught,
+            },
             "edge_deep_reconciliation": recon,
             "reconciliation_abs_err": float(abs(w_sum - msum["SilentVOI"]["nb_per_1000"])),
+            "cascade_reconciliation_abs_err": float(abs(w_sum_casc - msum["Cascade_SilentVOI"]["nb_per_1000"])),
         }
 
     # Cost-multiplier sweep (0.0x free-compute reversal -> 3.0x) anchored to 10%-budget shadow price scale
