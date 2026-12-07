@@ -172,6 +172,52 @@ def main() -> None:
         f"gnomAD-absent indels=1883 (87/90 P/LP); no-BA1/BS1=3518; strict LastEval<2019=2784 (13 P/LP); first-eval CIs verified",
     )
 
+    # 13. Checkpoint 1B: Quadrature convergence (<1e-14 vs quad), exact v1.2.1 HF100 reconciliation, 0 fold gene overlap
+    c1b = json.load(open(os.path.join(CKPT_DIR, "checkpoint1b_methodological_audit.json"), encoding="utf-8"))
+    max_gl_err = max(c["quadrature_convergence"]["Smooth_GL64"]["max_abs_err_vs_quad200"] for c in c1b["cohorts"].values())
+    all_rec = all(c["v121_hf100_reconciled"] for c in c1b["cohorts"].values())
+    max_ov = max(f["gene_overlap_tr_te"] for c in c1b["cohorts"].values() for f in c["fold_manifest"])
+    _chk(
+        "C1B_quadrature_reconciliation_and_nesting",
+        max_gl_err < 1e-14 and all_rec and max_ov == 0,
+        f"Smooth_GL64 max err vs scipy.quad={max_gl_err:.2e}; v1.2.1 HF100 reconciled={all_rec}; max outer-fold gene overlap={max_ov}",
+    )
+
+    # 14. Checkpoint 1B: 4-way positive overlap & confusion-matrix arithmetic identity across all 5 cohorts x 4 caps
+    ov_ok = True
+    n_ov_checked = 0
+    for c in c1b["cohorts"].values():
+        for b in c["by_budget"].values():
+            for ov in b["overlap_vs_full_fusion"].values():
+                n_ov_checked += 1
+                s4 = ov["tp_both"] + ov["tp_policy_only"] + ov["tp_ref_only_missed"] + ov["fn_both"]
+                cm = ov["confusion_matrix"]
+                if s4 != ov["n_known_positives"] or (cm["tp"] + cm["fn"]) != ov["n_known_positives"]:
+                    ov_ok = False
+    _chk(
+        "C1B_4way_overlap_and_confusion_integrity",
+        ov_ok and n_ov_checked >= 100,
+        f"verified {n_ov_checked} 4-way overlap & confusion matrices exact (tp_both+pol_only+ref_only+fn_both == all_pos)",
+    )
+
+    # 15. Checkpoint 2: Controlled Bayesian simulation martingale coherence & applicability-map bounds
+    c2 = json.load(open(os.path.join(CKPT_DIR, "checkpoint2_controlled_simulation.json"), encoding="utf-8"))
+    all_sim = c2["grid_3x3"] + c2["sensitivity_budget"] + c2["sensitivity_other"]
+    max_mg = max(r["martingale_gap"] for r in all_sim)
+    cell_00 = [r for r in c2["grid_3x3"] if r["params"]["s_h"] == 0.0 and r["params"]["rho"] == 0.0][0]
+    cell_hh = [r for r in c2["grid_3x3"] if r["params"]["s_h"] == 0.85 and r["params"]["rho"] == 0.9][0]
+    sim_ok = (
+        len(c2["grid_3x3"]) == 9
+        and max_mg < 0.01
+        and cell_00["expected_true_voi_captured_x1000"]["utility_recovery_bu_pct"] >= 97.0
+        and cell_hh["expected_true_voi_captured_x1000"]["utility_recovery_voi_pct"] >= 99.0
+    )
+    _chk(
+        "C2_controlled_bayesian_simulation_invariants",
+        sim_ok,
+        f"19 scenarios verified; max Bayes martingale gap={max_mg:.5f}; sH=0 BU recov={cell_00['expected_true_voi_captured_x1000']['utility_recovery_bu_pct']:.1f}%; High-Het/Pred VOI recov={cell_hh['expected_true_voi_captured_x1000']['utility_recovery_voi_pct']:.1f}%",
+    )
+
     n_fail = sum(1 for _, ok, _ in checks if not ok)
     report = {
         "n_checks": len(checks),

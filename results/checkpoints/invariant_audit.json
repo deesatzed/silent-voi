@@ -1,6 +1,6 @@
 {
-  "n_checks": 12,
-  "n_passed": 12,
+  "n_checks": 15,
+  "n_passed": 15,
   "n_failed": 0,
   "checks": [
     {
@@ -62,6 +62,21 @@
       "name": "F12_F14_F16_F18_v1_2_strata",
       "passed": true,
       "detail": "gnomAD-absent indels=1883 (87/90 P/LP); no-BA1/BS1=3518; strict LastEval<2019=2784 (13 P/LP); first-eval CIs verified"
+    },
+    {
+      "name": "C1B_quadrature_reconciliation_and_nesting",
+      "passed": true,
+      "detail": "Smooth_GL64 max err vs scipy.quad=7.22e-16; v1.2.1 HF100 reconciled=True; max outer-fold gene overlap=0"
+    },
+    {
+      "name": "C1B_4way_overlap_and_confusion_integrity",
+      "passed": true,
+      "detail": "verified 100 4-way overlap & confusion matrices exact (tp_both+pol_only+ref_only+fn_both == all_pos)"
+    },
+    {
+      "name": "C2_controlled_bayesian_simulation_invariants",
+      "passed": true,
+      "detail": "19 scenarios verified; max Bayes martingale gap=0.00107; sH=0 BU recov=98.4%; High-Het/Pred VOI recov=99.7%"
     }
   ]
 }

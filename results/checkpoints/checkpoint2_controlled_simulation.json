@@ -1,0 +1,1680 @@
+{
+  "grid_3x3": [
+    {
+      "label": "grid_sH0.0_rho0.0",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.0,
+        "rho": 0.0,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.01,
+      "obs_flip_rate_pct": 17.72,
+      "acq_to_flip_ratio_R": 0.5643340857787811,
+      "martingale_gap": 0.0010165986244760755,
+      "nb_per_1000": {
+        "Screen_Only": 17.56578947368421,
+        "Full_Bayes": 27.93421052631579,
+        "Random": 18.57763157894737,
+        "Risk": 19.173684210526314,
+        "BU": 20.571052631578947,
+        "VOI_ConstSigma": 20.505263157894735,
+        "VOI_PermSigma": 20.504605263157895,
+        "VOI_Learned": 20.58421052631579,
+        "DirectGain_RB": 20.342105263157894,
+        "DirectGain_Raw": 19.763157894736842,
+        "True_VOI_Star": 20.410526315789475
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.5925901904547657,
+        "VOI_ConstSigma": 2.633123641888733,
+        "VOI_Learned": 2.6133543522456475,
+        "DirectGain_RB": 2.2839395546749675,
+        "True_VOI_Star": 2.634590524419616,
+        "regret_bu_vs_true": 0.042000333964850256,
+        "regret_voi_vs_true": 0.02123617217396845,
+        "regret_const_vs_true": 0.0014668825308827849,
+        "regret_dgrb_vs_true": 0.3506509697446485,
+        "utility_recovery_bu_pct": 98.40581169728064,
+        "utility_recovery_voi_pct": 99.19394790282841,
+        "utility_recovery_const_pct": 99.94432218148184
+      },
+      "flip_coverage_pct": {
+        "BU": 25.564334085778782,
+        "VOI_Const": 33.04176072234763,
+        "VOI_Learned": 32.533860045146724,
+        "DG_RB": 25.59255079006772,
+        "True_VOI_Star": 31.743792325056432
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.013157894736842207,
+          "se": 0.2358957778463197,
+          "ci95_lo": -0.4491978298419444,
+          "ci95_hi": 0.4755136193156288
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.07894736842105261,
+          "se": 0.14751196264944175,
+          "ci95_lo": -0.2101760783718532,
+          "ci95_hi": 0.3680708152139584
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 0.07960526315789496,
+          "se": 0.11574725535053922,
+          "ci95_lo": -0.1472593573291619,
+          "ci95_hi": 0.3064698836449518
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.2421052631578948,
+          "se": 0.2745951591470804,
+          "ci95_lo": -0.2961012487703827,
+          "ci95_hi": 0.7803117750861723
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": -0.16052631578947366,
+          "se": 0.23418405986616245,
+          "ci95_lo": -0.619527073127152,
+          "ci95_hi": 0.2984744415482047
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.06578947368421048,
+          "se": 0.24567455501572522,
+          "ci95_lo": -0.5473116015150319,
+          "ci95_hi": 0.415732654146611
+        }
+      }
+    },
+    {
+      "label": "grid_sH0.0_rho0.5",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.0,
+        "rho": 0.5,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.3,
+      "obs_flip_rate_pct": 17.32,
+      "acq_to_flip_ratio_R": 0.5773672055427252,
+      "martingale_gap": 0.0007832187428613926,
+      "nb_per_1000": {
+        "Screen_Only": 21.44210526315789,
+        "Full_Bayes": 29.34736842105263,
+        "Random": 22.17894736842105,
+        "Risk": 22.331578947368417,
+        "BU": 24.21842105263158,
+        "VOI_ConstSigma": 24.028947368421054,
+        "VOI_PermSigma": 24.130657894736842,
+        "VOI_Learned": 24.08157894736842,
+        "DirectGain_RB": 23.818421052631578,
+        "DirectGain_Raw": 23.58157894736842,
+        "True_VOI_Star": 24.047368421052628
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.5862403426367506,
+        "VOI_ConstSigma": 2.628078566027111,
+        "VOI_Learned": 2.6115618855605423,
+        "DirectGain_RB": 2.3166302921296547,
+        "True_VOI_Star": 2.62915049833274,
+        "regret_bu_vs_true": 0.04291015569598944,
+        "regret_voi_vs_true": 0.01758861277219781,
+        "regret_const_vs_true": 0.0010719323056291863,
+        "regret_dgrb_vs_true": 0.3125202062030854,
+        "utility_recovery_bu_pct": 98.36790797167372,
+        "utility_recovery_voi_pct": 99.33101536852487,
+        "utility_recovery_const_pct": 99.95922894842614
+      },
+      "flip_coverage_pct": {
+        "BU": 26.29907621247113,
+        "VOI_Const": 33.16974595842956,
+        "VOI_Learned": 32.30369515011547,
+        "DG_RB": 25.779445727482678,
+        "True_VOI_Star": 32.274826789838336
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": -0.1368421052631578,
+          "se": 0.24608150710245752,
+          "ci95_lo": -0.6191618591839745,
+          "ci95_hi": 0.34547764865765895
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.05263157894736839,
+          "se": 0.11792528986209688,
+          "ci95_lo": -0.1785019891823415,
+          "ci95_hi": 0.2837651470770783
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": -0.04907894736842092,
+          "se": 0.12063946044923257,
+          "ci95_lo": -0.28553228984891676,
+          "ci95_hi": 0.18737439511207493
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.26315789473684215,
+          "se": 0.303056487838523,
+          "ci95_lo": -0.3308328214266629,
+          "ci95_hi": 0.8571486109003472
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": -0.17105263157894732,
+          "se": 0.24510756459377403,
+          "ci95_lo": -0.6514634581827444,
+          "ci95_hi": 0.30935819502484974
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.18947368421052627,
+          "se": 0.26062240667529496,
+          "ci95_lo": -0.7002936012941043,
+          "ci95_hi": 0.32134623287305186
+        }
+      }
+    },
+    {
+      "label": "grid_sH0.0_rho0.9",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.0,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.275,
+      "obs_flip_rate_pct": 17.349999999999998,
+      "acq_to_flip_ratio_R": 0.5763688760806918,
+      "martingale_gap": 0.00015229171030501504,
+      "nb_per_1000": {
+        "Screen_Only": 21.223684210526315,
+        "Full_Bayes": 29.281578947368416,
+        "Random": 22.121973684210527,
+        "Risk": 22.184210526315788,
+        "BU": 23.818421052631578,
+        "VOI_ConstSigma": 23.55789473684211,
+        "VOI_PermSigma": 23.633289473684208,
+        "VOI_Learned": 23.686842105263157,
+        "DirectGain_RB": 23.505263157894735,
+        "DirectGain_Raw": 23.5078947368421,
+        "True_VOI_Star": 23.839473684210525
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.5869494580289905,
+        "VOI_ConstSigma": 2.6291784462807457,
+        "VOI_Learned": 2.6170917981134214,
+        "DirectGain_RB": 2.3879615851081115,
+        "True_VOI_Star": 2.6306242647906437,
+        "regret_bu_vs_true": 0.04367480676165325,
+        "regret_voi_vs_true": 0.013532466677222299,
+        "regret_const_vs_true": 0.0014458185098980003,
+        "regret_dgrb_vs_true": 0.2426626796825322,
+        "utility_recovery_bu_pct": 98.33975504042083,
+        "utility_recovery_voi_pct": 99.4855796451684,
+        "utility_recovery_const_pct": 99.94503895789113
+      },
+      "flip_coverage_pct": {
+        "BU": 25.47550432276657,
+        "VOI_Const": 32.76657060518732,
+        "VOI_Learned": 32.44956772334294,
+        "DG_RB": 26.59942363112392,
+        "True_VOI_Star": 31.354466858789625
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": -0.13157894736842105,
+          "se": 0.25106876970785613,
+          "ci95_lo": -0.6236737359958191,
+          "ci95_hi": 0.36051584125897695
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.1289473684210526,
+          "se": 0.15346979460678592,
+          "ci95_lo": -0.1718534290082478,
+          "ci95_hi": 0.42974816585035297
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 0.0535526315789476,
+          "se": 0.1282018043131264,
+          "ci95_lo": -0.19772290487478014,
+          "ci95_hi": 0.3048281680326753
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.18157894736842103,
+          "se": 0.28044940459065876,
+          "ci95_lo": -0.36810188562927004,
+          "ci95_hi": 0.7312597803661122
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 0.021052631578947385,
+          "se": 0.21777550794937833,
+          "ci95_lo": -0.4057873640018341,
+          "ci95_hi": 0.4478926271597289
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.26052631578947366,
+          "se": 0.2652680920711214,
+          "ci95_lo": -0.7804517762488716,
+          "ci95_hi": 0.25939914466992425
+        }
+      }
+    },
+    {
+      "label": "grid_sH0.45_rho0.0",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.45,
+        "rho": 0.0,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.095,
+      "obs_flip_rate_pct": 17.275,
+      "acq_to_flip_ratio_R": 0.5788712011577425,
+      "martingale_gap": 0.0002890936385573917,
+      "nb_per_1000": {
+        "Screen_Only": 18.83157894736842,
+        "Full_Bayes": 26.244736842105258,
+        "Random": 19.566842105263156,
+        "Risk": 19.636842105263156,
+        "BU": 21.16315789473684,
+        "VOI_ConstSigma": 21.421052631578945,
+        "VOI_PermSigma": 21.36263157894737,
+        "VOI_Learned": 21.39736842105263,
+        "DirectGain_RB": 21.136842105263156,
+        "DirectGain_Raw": 21.068421052631578,
+        "True_VOI_Star": 21.405263157894737
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.398897687234624,
+        "VOI_ConstSigma": 2.455048537172866,
+        "VOI_Learned": 2.435684474726507,
+        "DirectGain_RB": 2.3010093526633693,
+        "True_VOI_Star": 2.455058472555633,
+        "regret_bu_vs_true": 0.05616078532100888,
+        "regret_voi_vs_true": 0.019373997829125855,
+        "regret_const_vs_true": 9.935382767167766e-06,
+        "regret_dgrb_vs_true": 0.15404911989226378,
+        "utility_recovery_bu_pct": 97.71244612098597,
+        "utility_recovery_voi_pct": 99.2108539146541,
+        "utility_recovery_const_pct": 99.99959530972976
+      },
+      "flip_coverage_pct": {
+        "BU": 27.72793053545586,
+        "VOI_Const": 33.86396526772793,
+        "VOI_Learned": 33.0246020260492,
+        "DG_RB": 32.64833574529667,
+        "True_VOI_Star": 33.806078147612155
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.2342105263157895,
+          "se": 0.2009481592505795,
+          "ci95_lo": -0.15964786581534626,
+          "ci95_hi": 0.6280689184469253
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": -0.023684210526315815,
+          "se": 0.10731807075203618,
+          "ci95_lo": -0.23402762920030673,
+          "ci95_hi": 0.18665920814767512
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 0.03473684210526337,
+          "se": 0.0972144772273689,
+          "ci95_lo": -0.15580353326037966,
+          "ci95_hi": 0.2252772174709064
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.26052631578947366,
+          "se": 0.22945935032647674,
+          "ci95_lo": -0.18921401085042072,
+          "ci95_hi": 0.710266642429368
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 0.24210526315789485,
+          "se": 0.21301009162917828,
+          "ci95_lo": -0.17539451643529455,
+          "ci95_hi": 0.6596050427510842
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": 0.25789473684210534,
+          "se": 0.21310668150833417,
+          "ci95_lo": -0.1597943589142296,
+          "ci95_hi": 0.6755838325984402
+        }
+      }
+    },
+    {
+      "label": "grid_sH0.45_rho0.5",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.45,
+        "rho": 0.5,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.25,
+      "obs_flip_rate_pct": 16.25,
+      "acq_to_flip_ratio_R": 0.6153846153846154,
+      "martingale_gap": 0.0004411740253380189,
+      "nb_per_1000": {
+        "Screen_Only": 20.96315789473684,
+        "Full_Bayes": 28.289473684210527,
+        "Random": 21.69815789473684,
+        "Risk": 22.084210526315786,
+        "BU": 23.155263157894737,
+        "VOI_ConstSigma": 22.9,
+        "VOI_PermSigma": 23.105131578947365,
+        "VOI_Learned": 23.878947368421052,
+        "DirectGain_RB": 23.33421052631579,
+        "DirectGain_Raw": 23.226315789473684,
+        "True_VOI_Star": 23.86052631578947
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.3944570295695597,
+        "VOI_ConstSigma": 2.4306383196519405,
+        "VOI_Learned": 2.985044803914309,
+        "DirectGain_RB": 2.6752664114987357,
+        "True_VOI_Star": 2.996350378763065,
+        "regret_bu_vs_true": 0.6018933491935052,
+        "regret_voi_vs_true": 0.011305574848755828,
+        "regret_const_vs_true": 0.5657120591111244,
+        "regret_dgrb_vs_true": 0.3210839672643293,
+        "utility_recovery_bu_pct": 79.9124510451286,
+        "utility_recovery_voi_pct": 99.62268849034193,
+        "utility_recovery_const_pct": 81.11996303500867
+      },
+      "flip_coverage_pct": {
+        "BU": 27.23076923076923,
+        "VOI_Const": 34.276923076923076,
+        "VOI_Learned": 33.53846153846154,
+        "DG_RB": 33.44615384615385,
+        "True_VOI_Star": 33.93846153846154
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.7236842105263158,
+          "se": 0.32693055894280404,
+          "ci95_lo": 0.08290031499841988,
+          "ci95_hi": 1.3644681060542116
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.9789473684210527,
+          "se": 0.3261018886419219,
+          "ci95_lo": 0.33978766668288574,
+          "ci95_hi": 1.6181070701592195
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 0.7738157894736847,
+          "se": 0.26177523596785895,
+          "ci95_lo": 0.26073632697668114,
+          "ci95_hi": 1.2868952519706882
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.5447368421052631,
+          "se": 0.2869682499377616,
+          "ci95_lo": -0.017720927772749695,
+          "ci95_hi": 1.1071946119832758
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 0.7052631578947368,
+          "se": 0.31125147548752796,
+          "ci95_lo": 0.09521026593918203,
+          "ci95_hi": 1.3153160498502916
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.25526315789473675,
+          "se": 0.2702089155688149,
+          "ci95_lo": -0.7848726324096139,
+          "ci95_hi": 0.2743463166201404
+        }
+      }
+    },
+    {
+      "label": "grid_sH0.45_rho0.9",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.45,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 3.9849999999999994,
+      "obs_flip_rate_pct": 15.765,
+      "acq_to_flip_ratio_R": 0.6343165239454488,
+      "martingale_gap": 0.0004515800511218915,
+      "nb_per_1000": {
+        "Screen_Only": 19.405263157894737,
+        "Full_Bayes": 26.702631578947372,
+        "Random": 20.208684210526314,
+        "Risk": 20.426315789473687,
+        "BU": 21.552631578947366,
+        "VOI_ConstSigma": 21.992105263157892,
+        "VOI_PermSigma": 21.499342105263157,
+        "VOI_Learned": 22.21842105263158,
+        "DirectGain_RB": 22.260526315789473,
+        "DirectGain_Raw": 22.026315789473685,
+        "True_VOI_Star": 22.26578947368421
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.4181250193392976,
+        "VOI_ConstSigma": 2.50800680840259,
+        "VOI_Learned": 3.3163685504248956,
+        "DirectGain_RB": 3.024007888667138,
+        "True_VOI_Star": 3.3237060891388697,
+        "regret_bu_vs_true": 0.9055810697995721,
+        "regret_voi_vs_true": 0.007337538713974023,
+        "regret_const_vs_true": 0.8156992807362795,
+        "regret_dgrb_vs_true": 0.29969820047173146,
+        "utility_recovery_bu_pct": 72.75387638038126,
+        "utility_recovery_voi_pct": 99.77923623457707,
+        "utility_recovery_const_pct": 75.45814043540724
+      },
+      "flip_coverage_pct": {
+        "BU": 27.085315572470662,
+        "VOI_Const": 35.93403108150967,
+        "VOI_Learned": 35.87059942911513,
+        "DG_RB": 34.03108150967333,
+        "True_VOI_Star": 36.31462099587694
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.6657894736842105,
+          "se": 0.28277386486112943,
+          "ci95_lo": 0.11155269855639682,
+          "ci95_hi": 1.2200262488120241
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.2263157894736841,
+          "se": 0.23850354245766517,
+          "ci95_lo": -0.2411511537433396,
+          "ci95_hi": 0.6937827326907078
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 0.7190789473684217,
+          "se": 0.21159207981629852,
+          "ci95_lo": 0.3043584709284766,
+          "ci95_hi": 1.1337994238083668
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": -0.04210526315789473,
+          "se": 0.2115159341802042,
+          "ci95_lo": -0.4566764941510949,
+          "ci95_hi": 0.3724659678353055
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 0.7131578947368421,
+          "se": 0.2830129036597034,
+          "ci95_lo": 0.1584526035638235,
+          "ci95_hi": 1.2678631859098606
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": 0.43947368421052635,
+          "se": 0.21421015205648056,
+          "ci95_lo": 0.019621786179824463,
+          "ci95_hi": 0.8593255822412282
+        }
+      }
+    },
+    {
+      "label": "grid_sH0.85_rho0.0",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.0,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.49,
+      "obs_flip_rate_pct": 16.34,
+      "acq_to_flip_ratio_R": 0.6119951040391678,
+      "martingale_gap": 0.00020035784596057066,
+      "nb_per_1000": {
+        "Screen_Only": 22.49736842105263,
+        "Full_Bayes": 30.134210526315787,
+        "Random": 23.199342105263156,
+        "Risk": 23.102631578947367,
+        "BU": 24.702631578947365,
+        "VOI_ConstSigma": 24.889473684210525,
+        "VOI_PermSigma": 24.73065789473684,
+        "VOI_Learned": 24.77105263157895,
+        "DirectGain_RB": 24.739473684210527,
+        "DirectGain_Raw": 24.318421052631578,
+        "True_VOI_Star": 24.852631578947367
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.262629935900619,
+        "VOI_ConstSigma": 2.3138623372684504,
+        "VOI_Learned": 2.2959129078025273,
+        "DirectGain_RB": 2.115762834679868,
+        "True_VOI_Star": 2.313950401271358,
+        "regret_bu_vs_true": 0.05132046537073931,
+        "regret_voi_vs_true": 0.018037493468830768,
+        "regret_const_vs_true": 8.806400290772842e-05,
+        "regret_dgrb_vs_true": 0.19818756659149006,
+        "utility_recovery_bu_pct": 97.78212768335301,
+        "utility_recovery_voi_pct": 99.22048919203625,
+        "utility_recovery_const_pct": 99.99619421389242
+      },
+      "flip_coverage_pct": {
+        "BU": 27.29498164014688,
+        "VOI_Const": 32.71113831089351,
+        "VOI_Learned": 32.06854345165239,
+        "DG_RB": 31.0281517747858,
+        "True_VOI_Star": 32.58873929008568
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.06842105263157897,
+          "se": 0.2062774100592852,
+          "ci95_lo": -0.33588267108462,
+          "ci95_hi": 0.472724776347778
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": -0.11842105263157895,
+          "se": 0.13747412755228158,
+          "ci95_lo": -0.38787034263405085,
+          "ci95_hi": 0.15102823737089296
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 0.040394736842105414,
+          "se": 0.11948857438410487,
+          "ci95_lo": -0.19380286895074011,
+          "ci95_hi": 0.27459234263495097
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.03157894736842109,
+          "se": 0.30127439536866557,
+          "ci95_lo": -0.5589188675541634,
+          "ci95_hi": 0.6220767622910055
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 0.15000000000000005,
+          "se": 0.19967295639897617,
+          "ci95_lo": -0.24135899454199325,
+          "ci95_hi": 0.5413589945419933
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": 0.18684210526315792,
+          "se": 0.19991404839065482,
+          "ci95_lo": -0.20498942958252553,
+          "ci95_hi": 0.5786736401088414
+        }
+      }
+    },
+    {
+      "label": "grid_sH0.85_rho0.5",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.5,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.17,
+      "obs_flip_rate_pct": 15.329999999999998,
+      "acq_to_flip_ratio_R": 0.6523157208088716,
+      "martingale_gap": 0.00021644924023402068,
+      "nb_per_1000": {
+        "Screen_Only": 18.61052631578947,
+        "Full_Bayes": 28.136842105263156,
+        "Random": 19.503026315789473,
+        "Risk": 19.905263157894737,
+        "BU": 21.105263157894736,
+        "VOI_ConstSigma": 21.094736842105263,
+        "VOI_PermSigma": 20.720921052631578,
+        "VOI_Learned": 22.03157894736842,
+        "DirectGain_RB": 21.605263157894736,
+        "DirectGain_Raw": 21.41842105263158,
+        "True_VOI_Star": 22.03157894736842
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.317045394226566,
+        "VOI_ConstSigma": 2.36780120584138,
+        "VOI_Learned": 3.2882234124055514,
+        "DirectGain_RB": 2.9684576398681815,
+        "True_VOI_Star": 3.2940476789720705,
+        "regret_bu_vs_true": 0.9770022847455047,
+        "regret_voi_vs_true": 0.005824266566519132,
+        "regret_const_vs_true": 0.9262464731306905,
+        "regret_dgrb_vs_true": 0.32559003910388906,
+        "utility_recovery_bu_pct": 70.34037209047366,
+        "utility_recovery_voi_pct": 99.82318815226328,
+        "utility_recovery_const_pct": 71.881206242293
+      },
+      "flip_coverage_pct": {
+        "BU": 28.767123287671232,
+        "VOI_Const": 37.37769080234834,
+        "VOI_Learned": 37.573385518590996,
+        "DG_RB": 38.68232224396608,
+        "True_VOI_Star": 37.89954337899543
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.926315789473684,
+          "se": 0.35363866145635103,
+          "ci95_lo": 0.23318401301923597,
+          "ci95_hi": 1.619447565928132
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.9368421052631578,
+          "se": 0.3601380893781225,
+          "ci95_lo": 0.2309714500820378,
+          "ci95_hi": 1.6427127604442777
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 1.3106578947368428,
+          "se": 0.25813476885755915,
+          "ci95_lo": 0.8047137477760269,
+          "ci95_hi": 1.8166020416976587
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.42631578947368415,
+          "se": 0.27380095007024774,
+          "ci95_lo": -0.11033407266400136,
+          "ci95_hi": 0.9629656516113696
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 0.9263157894736842,
+          "se": 0.3429812078704342,
+          "ci95_lo": 0.25407262204763326,
+          "ci95_hi": 1.5985589568997352
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.010526315789473642,
+          "se": 0.25126349721537866,
+          "ci95_lo": -0.5030027703316158,
+          "ci95_hi": 0.4819501387526685
+        }
+      }
+    },
+    {
+      "label": "grid_sH0.85_rho0.9",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.15,
+      "obs_flip_rate_pct": 14.365,
+      "acq_to_flip_ratio_R": 0.6961364427427776,
+      "martingale_gap": 0.0010697869612082411,
+      "nb_per_1000": {
+        "Screen_Only": 19.17631578947368,
+        "Full_Bayes": 28.83157894736842,
+        "Random": 20.113684210526316,
+        "Risk": 20.510526315789473,
+        "BU": 21.992105263157892,
+        "VOI_ConstSigma": 21.934210526315788,
+        "VOI_PermSigma": 21.580921052631577,
+        "VOI_Learned": 23.094736842105263,
+        "DirectGain_RB": 22.655263157894737,
+        "DirectGain_Raw": 22.276315789473685,
+        "True_VOI_Star": 23.25
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.317872574674024,
+        "VOI_ConstSigma": 2.3419380669000005,
+        "VOI_Learned": 3.7734216345918035,
+        "DirectGain_RB": 3.2666702004991466,
+        "True_VOI_Star": 3.786083083404374,
+        "regret_bu_vs_true": 1.4682105087303503,
+        "regret_voi_vs_true": 0.012661448812570697,
+        "regret_const_vs_true": 1.4441450165043737,
+        "regret_dgrb_vs_true": 0.5194128829052276,
+        "utility_recovery_bu_pct": 61.2208586978455,
+        "utility_recovery_voi_pct": 99.66557921383,
+        "utility_recovery_const_pct": 61.856489023325246
+      },
+      "flip_coverage_pct": {
+        "BU": 28.193525931082494,
+        "VOI_Const": 37.660981552384264,
+        "VOI_Learned": 41.59415245388096,
+        "DG_RB": 40.23668639053255,
+        "True_VOI_Star": 42.53393665158371
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 1.1026315789473684,
+          "se": 0.30852285453287254,
+          "ci95_lo": 0.4979267840629382,
+          "ci95_hi": 1.7073363738317986
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 1.1605263157894736,
+          "se": 0.3032366930554125,
+          "ci95_lo": 0.5661823974008651,
+          "ci95_hi": 1.7548702341780822
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 1.5138157894736848,
+          "se": 0.22705203196717502,
+          "ci95_lo": 1.0687938068180216,
+          "ci95_hi": 1.958837772129348
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.43947368421052624,
+          "se": 0.28252646603519993,
+          "ci95_lo": -0.11427818921846566,
+          "ci95_hi": 0.9932255576395181
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.2578947368421052,
+          "se": 0.31316103342293977,
+          "ci95_lo": 0.6440991113331432,
+          "ci95_hi": 1.871690362351067
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.05789473684210516,
+          "se": 0.25620350023998983,
+          "ci95_lo": -0.5600535973124852,
+          "ci95_hi": 0.4442641236282749
+        }
+      }
+    }
+  ],
+  "sensitivity_budget": [
+    {
+      "label": "sens_budget_5pct",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.05,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.234999999999999,
+      "obs_flip_rate_pct": 14.545,
+      "acq_to_flip_ratio_R": 0.3437607425232039,
+      "martingale_gap": 0.00028385867335462694,
+      "nb_per_1000": {
+        "Screen_Only": 20.749999999999996,
+        "Full_Bayes": 29.457894736842107,
+        "Random": 21.14565789473684,
+        "Risk": 21.444736842105264,
+        "BU": 22.021052631578947,
+        "VOI_ConstSigma": 22.007894736842108,
+        "VOI_PermSigma": 21.83302631578947,
+        "VOI_Learned": 22.921052631578945,
+        "DirectGain_RB": 22.486842105263158,
+        "DirectGain_Raw": 22.45263157894737,
+        "True_VOI_Star": 22.910526315789475
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 1.21127452412474,
+        "VOI_ConstSigma": 1.22095290236053,
+        "VOI_Learned": 2.113217907849695,
+        "DirectGain_RB": 1.8540592689235815,
+        "True_VOI_Star": 2.136496043585332,
+        "regret_bu_vs_true": 0.925221519460592,
+        "regret_voi_vs_true": 0.023278135735636862,
+        "regret_const_vs_true": 0.9155431412248021,
+        "regret_dgrb_vs_true": 0.28243677466175043,
+        "utility_recovery_bu_pct": 56.69444264881746,
+        "utility_recovery_voi_pct": 98.91045266357841,
+        "utility_recovery_const_pct": 57.147445043315145
+      },
+      "flip_coverage_pct": {
+        "BU": 15.503609487796494,
+        "VOI_Const": 20.488140254382948,
+        "VOI_Learned": 24.09762805087659,
+        "DG_RB": 19.7318666208319,
+        "True_VOI_Star": 24.716397387418358
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.9,
+          "se": 0.2253424360299437,
+          "ci95_lo": 0.45832882538131037,
+          "ci95_hi": 1.3416711746186896
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.913157894736842,
+          "se": 0.2249860724721564,
+          "ci95_lo": 0.4721851926914154,
+          "ci95_hi": 1.3541305967822685
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 1.088026315789474,
+          "se": 0.15507301199777454,
+          "ci95_lo": 0.7840832122738359,
+          "ci95_hi": 1.3919694193051122
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.4342105263157895,
+          "se": 0.20031015505016478,
+          "ci95_lo": 0.04160262241746654,
+          "ci95_hi": 0.8268184302141124
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 0.8894736842105263,
+          "se": 0.23708603863125813,
+          "ci95_lo": 0.4247850484932604,
+          "ci95_hi": 1.3541623199277923
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.01315789473684207,
+          "se": 0.19185752795608177,
+          "ci95_lo": -0.38919864953076233,
+          "ci95_hi": 0.36288286005707815
+        }
+      }
+    },
+    {
+      "label": "sens_budget_10pct",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.495,
+      "obs_flip_rate_pct": 14.594999999999999,
+      "acq_to_flip_ratio_R": 0.6851661527920522,
+      "martingale_gap": 0.0006390550644912521,
+      "nb_per_1000": {
+        "Screen_Only": 21.80789473684211,
+        "Full_Bayes": 31.542105263157893,
+        "Random": 22.715131578947364,
+        "Risk": 23.07894736842105,
+        "BU": 24.107894736842105,
+        "VOI_ConstSigma": 24.328947368421055,
+        "VOI_PermSigma": 23.971184210526314,
+        "VOI_Learned": 26.076315789473682,
+        "DirectGain_RB": 25.81578947368421,
+        "DirectGain_Raw": 25.192105263157895,
+        "True_VOI_Star": 26.047368421052628
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.366036860785925,
+        "VOI_ConstSigma": 2.424388340826865,
+        "VOI_Learned": 3.8304911188122746,
+        "DirectGain_RB": 3.5692837189025854,
+        "True_VOI_Star": 3.847624385680456,
+        "regret_bu_vs_true": 1.4815875248945312,
+        "regret_voi_vs_true": 0.017133266868181618,
+        "regret_const_vs_true": 1.4232360448535912,
+        "regret_dgrb_vs_true": 0.2783406667778707,
+        "utility_recovery_bu_pct": 61.493446958895106,
+        "utility_recovery_voi_pct": 99.55470531552025,
+        "utility_recovery_const_pct": 63.01000559850931
+      },
+      "flip_coverage_pct": {
+        "BU": 28.365878725590957,
+        "VOI_Const": 38.30078794107571,
+        "VOI_Learned": 42.00068516615279,
+        "DG_RB": 40.39054470709147,
+        "True_VOI_Star": 43.06269270298047
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 1.968421052631579,
+          "se": 0.28336380365737485,
+          "ci95_lo": 1.4130279974631244,
+          "ci95_hi": 2.5238141078000336
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 1.7473684210526312,
+          "se": 0.31900435844955327,
+          "ci95_lo": 1.1221198784915067,
+          "ci95_hi": 2.3726169636137557
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 2.1051315789473692,
+          "se": 0.24786232978862083,
+          "ci95_lo": 1.6193214125616724,
+          "ci95_hi": 2.590941745333066
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.26052631578947366,
+          "se": 0.25860526181412086,
+          "ci95_lo": -0.2463399973662032,
+          "ci95_hi": 0.7673926289451505
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.9394736842105262,
+          "se": 0.27050749817429093,
+          "ci95_lo": 1.409278987788916,
+          "ci95_hi": 2.4696683806321365
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": 0.22105263157894742,
+          "se": 0.23631594189597893,
+          "ci95_lo": -0.2421266145371713,
+          "ci95_hi": 0.6842318776950661
+        }
+      }
+    },
+    {
+      "label": "sens_budget_25pct",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.25,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.125,
+      "obs_flip_rate_pct": 14.21,
+      "acq_to_flip_ratio_R": 1.7593244194229416,
+      "martingale_gap": 0.0007841938694471071,
+      "nb_per_1000": {
+        "Screen_Only": 19.492105263157892,
+        "Full_Bayes": 28.49736842105263,
+        "Random": 21.86855263157895,
+        "Risk": 24.28421052631579,
+        "BU": 24.523684210526316,
+        "VOI_ConstSigma": 24.94210526315789,
+        "VOI_PermSigma": 23.745263157894737,
+        "VOI_Learned": 25.994736842105258,
+        "DirectGain_RB": 25.926315789473687,
+        "DirectGain_Raw": 25.805263157894736,
+        "True_VOI_Star": 26.14736842105263
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 4.921774412656667,
+        "VOI_ConstSigma": 5.240888143953781,
+        "VOI_Learned": 6.937052203102326,
+        "DirectGain_RB": 6.6220563273733895,
+        "True_VOI_Star": 6.959433404412488,
+        "regret_bu_vs_true": 2.037658991755821,
+        "regret_voi_vs_true": 0.022381201310162524,
+        "regret_const_vs_true": 1.7185452604587068,
+        "regret_dgrb_vs_true": 0.3373770770390987,
+        "utility_recovery_bu_pct": 70.7209068131339,
+        "utility_recovery_voi_pct": 99.67840483542852,
+        "utility_recovery_const_pct": 75.30624749754631
+      },
+      "flip_coverage_pct": {
+        "BU": 57.353976073187894,
+        "VOI_Const": 73.926812104152,
+        "VOI_Learned": 70.54890921885996,
+        "DG_RB": 73.01196340605208,
+        "True_VOI_Star": 72.94159042927515
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 1.4710526315789474,
+          "se": 0.3167977385774435,
+          "ci95_lo": 0.8501290639671581,
+          "ci95_hi": 2.0919761991907366
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 1.0526315789473684,
+          "se": 0.35728393744118775,
+          "ci95_lo": 0.3523550615626404,
+          "ci95_hi": 1.7529080963320962
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 2.2494736842105265,
+          "se": 0.2753030068821629,
+          "ci95_lo": 1.7098797907214873,
+          "ci95_hi": 2.7890675776995657
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.06842105263157897,
+          "se": 0.24202500270693247,
+          "ci95_lo": -0.4059479526740086,
+          "ci95_hi": 0.5427900579371666
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.6236842105263156,
+          "se": 0.3003301136293611,
+          "ci95_lo": 1.035037187812768,
+          "ci95_hi": 2.2123312332398632
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": 0.418421052631579,
+          "se": 0.26366054445079695,
+          "ci95_lo": -0.09835361449198299,
+          "ci95_hi": 0.935195719755141
+        }
+      }
+    },
+    {
+      "label": "sens_budget_50pct",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.5,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.365,
+      "obs_flip_rate_pct": 13.96,
+      "acq_to_flip_ratio_R": 3.5816618911174785,
+      "martingale_gap": 0.0008116408870943448,
+      "nb_per_1000": {
+        "Screen_Only": 21.907894736842103,
+        "Full_Bayes": 30.55,
+        "Random": 26.191710526315788,
+        "Risk": 29.11052631578947,
+        "BU": 28.6,
+        "VOI_ConstSigma": 29.089473684210528,
+        "VOI_PermSigma": 27.81236842105263,
+        "VOI_Learned": 30.0421052631579,
+        "DirectGain_RB": 29.607894736842102,
+        "DirectGain_Raw": 28.436842105263157,
+        "True_VOI_Star": 30.202631578947372
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 7.629746718682274,
+        "VOI_ConstSigma": 7.958345006192101,
+        "VOI_Learned": 8.788864000051916,
+        "DirectGain_RB": 8.32948222858248,
+        "True_VOI_Star": 8.802724896403044,
+        "regret_bu_vs_true": 1.1729781777207702,
+        "regret_voi_vs_true": 0.01386089635112775,
+        "regret_const_vs_true": 0.8443798902109432,
+        "regret_dgrb_vs_true": 0.4732426678205641,
+        "utility_recovery_bu_pct": 86.67482862948414,
+        "utility_recovery_voi_pct": 99.84253857170077,
+        "utility_recovery_const_pct": 90.40774419116549
+      },
+      "flip_coverage_pct": {
+        "BU": 85.85243553008596,
+        "VOI_Const": 94.59169054441261,
+        "VOI_Learned": 92.44269340974212,
+        "DG_RB": 95.12893982808023,
+        "True_VOI_Star": 93.62464183381088
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 1.4421052631578946,
+          "se": 0.26600428623668126,
+          "ci95_lo": 0.9207368621339993,
+          "ci95_hi": 1.9634736641817898
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.9526315789473685,
+          "se": 0.2810991768686877,
+          "ci95_lo": 0.40167719228474064,
+          "ci95_hi": 1.5035859656099964
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 2.2297368421052632,
+          "se": 0.2221453323799772,
+          "ci95_lo": 1.794331990640508,
+          "ci95_hi": 2.6651416935700185
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.4342105263157895,
+          "se": 0.2150174338842113,
+          "ci95_lo": 0.012776355902735348,
+          "ci95_hi": 0.8556446967288436
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.6026315789473684,
+          "se": 0.26084439908829393,
+          "ci95_lo": 1.0913765567343123,
+          "ci95_hi": 2.1138866011604245
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": 0.48947368421052634,
+          "se": 0.1306385717325258,
+          "ci95_lo": 0.2334220836147758,
+          "ci95_hi": 0.7455252848062769
+        }
+      }
+    }
+  ],
+  "sensitivity_other": [
+    {
+      "label": "sens_strength_weak",
+      "params": {
+        "mu_h": 0.4,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.115,
+      "obs_flip_rate_pct": 10.975,
+      "acq_to_flip_ratio_R": 0.9111617312072894,
+      "martingale_gap": 0.00025424178302431433,
+      "nb_per_1000": {
+        "Screen_Only": 20.018421052631577,
+        "Full_Bayes": 24.978947368421053,
+        "Random": 20.509342105263155,
+        "Risk": 21.084210526315786,
+        "BU": 21.034210526315785,
+        "VOI_ConstSigma": 21.144736842105264,
+        "VOI_PermSigma": 21.114736842105263,
+        "VOI_Learned": 22.83947368421052,
+        "DirectGain_RB": 22.342105263157894,
+        "DirectGain_Raw": 22.20263157894737,
+        "True_VOI_Star": 22.773684210526316
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 1.615663946608096,
+        "VOI_ConstSigma": 1.6234147604707787,
+        "VOI_Learned": 3.1901307997654453,
+        "DirectGain_RB": 2.816085257360875,
+        "True_VOI_Star": 3.1995407517877057,
+        "regret_bu_vs_true": 1.5838768051796097,
+        "regret_voi_vs_true": 0.00940995202226036,
+        "regret_const_vs_true": 1.576125991316927,
+        "regret_dgrb_vs_true": 0.3834554944268307,
+        "utility_recovery_bu_pct": 50.49674537526559,
+        "utility_recovery_voi_pct": 99.70589679106283,
+        "utility_recovery_const_pct": 50.73899307466907
+      },
+      "flip_coverage_pct": {
+        "BU": 31.252847380410024,
+        "VOI_Const": 37.722095671981776,
+        "VOI_Learned": 44.829157175398635,
+        "DG_RB": 40.31890660592255,
+        "True_VOI_Star": 45.69476082004556
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 1.8052631578947367,
+          "se": 0.34528212165655675,
+          "ci95_lo": 1.1285101994478854,
+          "ci95_hi": 2.4820161163415877
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 1.6947368421052629,
+          "se": 0.3405846845062014,
+          "ci95_lo": 1.0271908604731081,
+          "ci95_hi": 2.3622828237374174
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 1.7247368421052633,
+          "se": 0.249882082529144,
+          "ci95_lo": 1.2349679603481412,
+          "ci95_hi": 2.2145057238623855
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.4973684210526315,
+          "se": 0.24295674255617664,
+          "ci95_lo": 0.02117320564252534,
+          "ci95_hi": 0.9735636364627377
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.7394736842105263,
+          "se": 0.3267179678470013,
+          "ci95_lo": 1.0991064672304036,
+          "ci95_hi": 2.379840901190649
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": 0.11052631578947371,
+          "se": 0.19941394241372754,
+          "ci95_lo": -0.2803250113414323,
+          "ci95_hi": 0.5013776429203797
+        }
+      }
+    },
+    {
+      "label": "sens_strength_strong",
+      "params": {
+        "mu_h": 1.2,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.26,
+      "obs_flip_rate_pct": 17.150000000000002,
+      "acq_to_flip_ratio_R": 0.5830903790087464,
+      "martingale_gap": 0.0007267233829162736,
+      "nb_per_1000": {
+        "Screen_Only": 19.689473684210526,
+        "Full_Bayes": 33.16315789473684,
+        "Random": 21.048552631578943,
+        "Risk": 21.765789473684208,
+        "BU": 23.255263157894735,
+        "VOI_ConstSigma": 23.21578947368421,
+        "VOI_PermSigma": 22.914736842105263,
+        "VOI_Learned": 24.44210526315789,
+        "DirectGain_RB": 24.076315789473686,
+        "DirectGain_Raw": 23.494736842105265,
+        "True_VOI_Star": 24.44210526315789
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.986658008212571,
+        "VOI_ConstSigma": 3.120485925546759,
+        "VOI_Learned": 4.231371765805563,
+        "DirectGain_RB": 3.820489722045099,
+        "True_VOI_Star": 4.254983311424524,
+        "regret_bu_vs_true": 1.2683253032119528,
+        "regret_voi_vs_true": 0.023611545618960506,
+        "regret_const_vs_true": 1.1344973858777645,
+        "regret_dgrb_vs_true": 0.4344935893794246,
+        "utility_recovery_bu_pct": 70.19200287327729,
+        "utility_recovery_voi_pct": 99.4450848830461,
+        "utility_recovery_const_pct": 73.33720715586199
+      },
+      "flip_coverage_pct": {
+        "BU": 25.451895043731778,
+        "VOI_Const": 37.142857142857146,
+        "VOI_Learned": 39.650145772594755,
+        "DG_RB": 31.457725947521865,
+        "True_VOI_Star": 40.6997084548105
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 1.186842105263158,
+          "se": 0.2931754993595068,
+          "ci95_lo": 0.6122181265185246,
+          "ci95_hi": 1.7614660840077914
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 1.2263157894736842,
+          "se": 0.2995355359943183,
+          "ci95_lo": 0.6392261389248204,
+          "ci95_hi": 1.813405440022548
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 1.527368421052632,
+          "se": 0.22829350191204378,
+          "ci95_lo": 1.0799131573050262,
+          "ci95_hi": 1.9748236848002376
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.3657894736842106,
+          "se": 0.257686722979517,
+          "ci95_lo": -0.13927650335564273,
+          "ci95_hi": 0.870855450724064
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.186842105263158,
+          "se": 0.2813870671859464,
+          "ci95_lo": 0.6353234535787029,
+          "ci95_hi": 1.738360756947613
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.039473684210526265,
+          "se": 0.29001857842153866,
+          "ci95_lo": -0.607910097916742,
+          "ci95_hi": 0.5289627294956896
+        }
+      }
+    },
+    {
+      "label": "sens_miscalibrated_p1",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": true,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.385,
+      "obs_flip_rate_pct": 12.065,
+      "acq_to_flip_ratio_R": 0.8288437629506838,
+      "martingale_gap": 3.392529892425056e-05,
+      "nb_per_1000": {
+        "Screen_Only": 20.126315789473683,
+        "Full_Bayes": 30.923684210526314,
+        "Random": 21.277236842105264,
+        "Risk": 21.41315789473684,
+        "BU": 23.818421052631578,
+        "VOI_ConstSigma": 23.44736842105263,
+        "VOI_PermSigma": 23.097236842105264,
+        "VOI_Learned": 24.41842105263158,
+        "DirectGain_RB": 24.147368421052633,
+        "DirectGain_Raw": 23.826315789473686,
+        "True_VOI_Star": 25.16842105263158
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.1157505535137093,
+        "VOI_ConstSigma": 1.9261771728553192,
+        "VOI_Learned": 3.4475895612318945,
+        "DirectGain_RB": 3.22436730224479,
+        "True_VOI_Star": 3.8497879046069823,
+        "regret_bu_vs_true": 1.734037351093273,
+        "regret_voi_vs_true": 0.40219834337508775,
+        "regret_const_vs_true": 1.923610731751663,
+        "regret_dgrb_vs_true": 0.6254206023621922,
+        "utility_recovery_bu_pct": 54.957587429214556,
+        "utility_recovery_voi_pct": 89.55271424449687,
+        "utility_recovery_const_pct": 50.03333224020711
+      },
+      "flip_coverage_pct": {
+        "BU": 36.59345213427269,
+        "VOI_Const": 36.966431827600495,
+        "VOI_Learned": 35.930377123912145,
+        "DG_RB": 24.699544135930378,
+        "True_VOI_Star": 25.44550352258599
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.6000000000000001,
+          "se": 0.378128071944721,
+          "ci95_lo": -0.14113102101165298,
+          "ci95_hi": 1.3411310210116532
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.9710526315789473,
+          "se": 0.38214337848461694,
+          "ci95_lo": 0.2220516097490981,
+          "ci95_hi": 1.7200536534087965
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 1.321184210526316,
+          "se": 0.3165024631410593,
+          "ci95_lo": 0.7008393827698399,
+          "ci95_hi": 1.941529038282792
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.2710526315789474,
+          "se": 0.32596794609672575,
+          "ci95_lo": -0.3678445427706351,
+          "ci95_hi": 0.9099498059285298
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.35,
+          "se": 0.5055350607091559,
+          "ci95_lo": 0.35915128101005456,
+          "ci95_hi": 2.3408487189899456
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.37105263157894725,
+          "se": 0.2696377337378611,
+          "ci95_lo": -0.899542589705155,
+          "ci95_hi": 0.15743732654726045
+        }
+      }
+    },
+    {
+      "label": "sens_noisy_dispersion",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.05,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": true
+      },
+      "prevalence_pct": 4.275,
+      "obs_flip_rate_pct": 14.205000000000002,
+      "acq_to_flip_ratio_R": 0.703977472720873,
+      "martingale_gap": 0.00014297791691637862,
+      "nb_per_1000": {
+        "Screen_Only": 20.528947368421054,
+        "Full_Bayes": 29.3,
+        "Random": 21.37842105263158,
+        "Risk": 21.655263157894737,
+        "BU": 22.994736842105265,
+        "VOI_ConstSigma": 22.797368421052628,
+        "VOI_PermSigma": 22.676052631578944,
+        "VOI_Learned": 23.960526315789473,
+        "DirectGain_RB": 23.602631578947367,
+        "DirectGain_Raw": 23.86052631578947,
+        "True_VOI_Star": 24.360526315789475
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 2.358005995616193,
+        "VOI_ConstSigma": 2.3966244636323957,
+        "VOI_Learned": 3.5700546249092153,
+        "DirectGain_RB": 3.2130013788489094,
+        "True_VOI_Star": 3.794201269475312,
+        "regret_bu_vs_true": 1.436195273859119,
+        "regret_voi_vs_true": 0.22414664456609668,
+        "regret_const_vs_true": 1.3975768058429163,
+        "regret_dgrb_vs_true": 0.5811998906264026,
+        "utility_recovery_bu_pct": 62.14762549858811,
+        "utility_recovery_voi_pct": 94.09238918426979,
+        "utility_recovery_const_pct": 63.165454160628045
+      },
+      "flip_coverage_pct": {
+        "BU": 28.898275255191834,
+        "VOI_Const": 37.17001055966209,
+        "VOI_Learned": 39.845124956001406,
+        "DG_RB": 33.227736712425205,
+        "True_VOI_Star": 41.60506863780359
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.9657894736842105,
+          "se": 0.299964393036489,
+          "ci95_lo": 0.37785926333269215,
+          "ci95_hi": 1.553719684035729
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 1.163157894736842,
+          "se": 0.30308770026104775,
+          "ci95_lo": 0.5691060022251884,
+          "ci95_hi": 1.7572097872484955
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 1.2844736842105267,
+          "se": 0.24216391344180566,
+          "ci95_lo": 0.8098324138645876,
+          "ci95_hi": 1.7591149545564657
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.35789473684210527,
+          "se": 0.32948229130498774,
+          "ci95_lo": -0.28789055411567066,
+          "ci95_hi": 1.0036800277998812
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.3657894736842104,
+          "se": 0.30050953911138795,
+          "ci95_lo": 0.7767907770258901,
+          "ci95_hi": 1.954788170342531
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.19736842105263155,
+          "se": 0.26558392275051146,
+          "ci95_lo": -0.717912909643634,
+          "ci95_hi": 0.3231760675383709
+        }
+      }
+    },
+    {
+      "label": "sens_tau_0p02",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.02,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.335,
+      "obs_flip_rate_pct": 24.22,
+      "acq_to_flip_ratio_R": 0.4128819157720892,
+      "martingale_gap": 0.00039370834397688126,
+      "nb_per_1000": {
+        "Screen_Only": 29.294897959183675,
+        "Full_Bayes": 35.36224489795919,
+        "Random": 29.913265306122444,
+        "Risk": 29.748979591836733,
+        "BU": 30.152040816326526,
+        "VOI_ConstSigma": 30.23163265306122,
+        "VOI_PermSigma": 30.150765306122448,
+        "VOI_Learned": 30.83979591836735,
+        "DirectGain_RB": 30.717346938775513,
+        "DirectGain_Raw": 30.398979591836735,
+        "True_VOI_Star": 30.88367346938775
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 0.9548457386221192,
+        "VOI_ConstSigma": 0.9739831386251137,
+        "VOI_Learned": 1.6848931292092226,
+        "DirectGain_RB": 1.362135094994603,
+        "True_VOI_Star": 1.7024466591374043,
+        "regret_bu_vs_true": 0.7476009205152852,
+        "regret_voi_vs_true": 0.01755352992818171,
+        "regret_const_vs_true": 0.7284635205122907,
+        "regret_dgrb_vs_true": 0.3403115641428014,
+        "utility_recovery_bu_pct": 56.0866758143201,
+        "utility_recovery_voi_pct": 98.96892335310666,
+        "utility_recovery_const_pct": 57.21078739222359
+      },
+      "flip_coverage_pct": {
+        "BU": 17.464905037159372,
+        "VOI_Const": 24.318744838976052,
+        "VOI_Learned": 30.92485549132948,
+        "DG_RB": 19.03385631709331,
+        "True_VOI_Star": 31.77126341866226
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 0.6877551020408165,
+          "se": 0.14751280701907846,
+          "ci95_lo": 0.3986300002834227,
+          "ci95_hi": 0.9768802037982103
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 0.6081632653061225,
+          "se": 0.14721232991542052,
+          "ci95_lo": 0.3196270986718983,
+          "ci95_hi": 0.8966994319403467
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 0.6890306122448988,
+          "se": 0.10605828377142393,
+          "ci95_lo": 0.48115637605290795,
+          "ci95_hi": 0.8969048484368897
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 0.12244897959183686,
+          "se": 0.18311391565448373,
+          "ci95_lo": -0.23645429509095123,
+          "ci95_hi": 0.48135225427462497
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 0.7316326530612247,
+          "se": 0.14779492806376596,
+          "ci95_lo": 0.44195459405624343,
+          "ci95_hi": 1.021310712066206
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": 0.079591836734694,
+          "se": 0.15997619547200814,
+          "ci95_lo": -0.23396150639044194,
+          "ci95_hi": 0.39314517985982994
+        }
+      }
+    },
+    {
+      "label": "sens_tau_0p10",
+      "params": {
+        "mu_h": 0.8,
+        "s_h": 0.85,
+        "rho": 0.9,
+        "budget_frac": 0.1,
+        "tau": 0.1,
+        "miscalibrate_p1": false,
+        "noisy_dispersion": false
+      },
+      "prevalence_pct": 4.21,
+      "obs_flip_rate_pct": 8.025,
+      "acq_to_flip_ratio_R": 1.2461059190031154,
+      "martingale_gap": 0.00047355193878878543,
+      "nb_per_1000": {
+        "Screen_Only": 11.5,
+        "Full_Bayes": 24.27222222222222,
+        "Random": 12.785555555555556,
+        "Risk": 15.211111111111112,
+        "BU": 16.083333333333332,
+        "VOI_ConstSigma": 15.905555555555557,
+        "VOI_PermSigma": 15.381111111111112,
+        "VOI_Learned": 17.977777777777778,
+        "DirectGain_RB": 16.744444444444447,
+        "DirectGain_Raw": 17.38888888888889,
+        "True_VOI_Star": 17.81666666666667
+      },
+      "expected_true_voi_captured_x1000": {
+        "BU": 4.397257898282311,
+        "VOI_ConstSigma": 4.445403210701915,
+        "VOI_Learned": 6.346349851347465,
+        "DirectGain_RB": 5.737947972018695,
+        "True_VOI_Star": 6.3630945030886625,
+        "regret_bu_vs_true": 1.9658366048063511,
+        "regret_voi_vs_true": 0.016744651741197103,
+        "regret_const_vs_true": 1.9176912923867473,
+        "regret_dgrb_vs_true": 0.6251465310699675,
+        "utility_recovery_bu_pct": 69.10565128567352,
+        "utility_recovery_voi_pct": 99.73684735103228,
+        "utility_recovery_const_pct": 69.8622849078244
+      },
+      "flip_coverage_pct": {
+        "BU": 43.925233644859816,
+        "VOI_Const": 53.64485981308411,
+        "VOI_Learned": 50.716510903426794,
+        "DG_RB": 51.46417445482866,
+        "True_VOI_Star": 52.149532710280376
+      },
+      "paired_nb_contrasts": {
+        "VOI_Learned_vs_BU": {
+          "delta": 1.8944444444444446,
+          "se": 0.3689075639650787,
+          "ci95_lo": 1.1713856190728904,
+          "ci95_hi": 2.617503269815999
+        },
+        "VOI_Learned_vs_ConstSigma": {
+          "delta": 2.0722222222222224,
+          "se": 0.4130704049485898,
+          "ci95_lo": 1.2626042285229864,
+          "ci95_hi": 2.8818402159214584
+        },
+        "VOI_Learned_vs_PermSigma": {
+          "delta": 2.5966666666666662,
+          "se": 0.32460363091472133,
+          "ci95_lo": 1.9604435500738124,
+          "ci95_hi": 3.23288978325952
+        },
+        "VOI_Learned_vs_DirectGain_RB": {
+          "delta": 1.2333333333333332,
+          "se": 0.3547621219613634,
+          "ci95_lo": 0.5379995742890609,
+          "ci95_hi": 1.9286670923776055
+        },
+        "True_VOI_Star_vs_BU": {
+          "delta": 1.7333333333333336,
+          "se": 0.3629162645024078,
+          "ci95_lo": 1.0220174549086143,
+          "ci95_hi": 2.444649211758053
+        },
+        "VOI_ConstSigma_vs_BU": {
+          "delta": -0.17777777777777773,
+          "se": 0.29176383060594124,
+          "ci95_lo": -0.7496348857654225,
+          "ci95_hi": 0.3940793302098671
+        }
+      }
+    }
+  ]
+}

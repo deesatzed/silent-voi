@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Controlled conjugate Bayesian simulation sensitivity suite ($N_{\text{train}}=8{,}000$, $N_{\text{test}}=20{,}000$, exact $\epsilon$-marginalized posterior $q^*(X,Z)$).} All rows fix high heterogeneity ($s_H=0.85$) and high predictability ($\rho=0.9$) unless varied in Figure~\ref{fig:sim_map}A, varying budget, average signal strength $\mu_H$, baseline miscalibration, noisy dispersion ($\times \exp(\mathcal{N}(0, 0.55^2))$), and threshold $\tau$. Utility recovery expresses true expected pre-acquisition VOI captured as a percentage of the ideal feasible Bayes-optimal policy \texttt{True\_VOI}$^*$ (zero peeking at $Z$ or $Y$).}
+\label{tab:sim_sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Simulation Regime} & \textbf{Flip Rate} & \textbf{$R$} & \textbf{BU Util. Rec.} & \textbf{Const-$\sigma$ Rec.} & \textbf{VOI Util. Rec.} & \textbf{DG$_{\text{RB}}$ Rec.} & \textbf{VOI$-$BU ($\pm$SE)} & \textbf{VOI$-$Const ($\pm$SE)} \\
+\midrule
+Budget 5\% ($\mu_H=0.8$, $\tau=0.05$) & 14.5\% & 0.34$\times$ & 56.7\% & 57.1\% & \textbf{98.9\%} & 86.8\% & +0.90 ($\pm$0.23) & +0.91 ($\pm$0.22) \\
+Budget 10\% ($\mu_H=0.8$, $\tau=0.05$) & 14.6\% & 0.69$\times$ & 61.5\% & 63.0\% & \textbf{99.6\%} & 92.8\% & +1.97 ($\pm$0.28) & +1.75 ($\pm$0.32) \\
+Budget 25\% ($\mu_H=0.8$, $\tau=0.05$) & 14.2\% & 1.76$\times$ & 70.7\% & 75.3\% & \textbf{99.7\%} & 95.2\% & +1.47 ($\pm$0.32) & +1.05 ($\pm$0.36) \\
+Budget 50\% ($\mu_H=0.8$, $\tau=0.05$) & 14.0\% & 3.58$\times$ & 86.7\% & 90.4\% & \textbf{99.8\%} & 94.6\% & +1.44 ($\pm$0.27) & +0.95 ($\pm$0.28) \\
+Weak Avg.\ Signal ($\mu_H=0.4$, 10\%) & 11.0\% & 0.91$\times$ & 50.5\% & 50.7\% & \textbf{99.7\%} & 88.0\% & +1.81 ($\pm$0.35) & +1.69 ($\pm$0.34) \\
+Strong Avg.\ Signal ($\mu_H=1.2$, 10\%) & 17.2\% & 0.58$\times$ & 70.2\% & 73.3\% & \textbf{99.4\%} & 89.8\% & +1.19 ($\pm$0.29) & +1.23 ($\pm$0.30) \\
+Baseline Miscalibrated ($p_1$ distorted, 10\%) & 12.1\% & 0.83$\times$ & 55.0\% & 50.0\% & \textbf{89.6\%} & 83.8\% & +0.60 ($\pm$0.38) & +0.97 ($\pm$0.38) \\
+Noisy Dispersion ($+55\%$ log-normal noise, 10\%) & 14.2\% & 0.70$\times$ & 62.1\% & 63.2\% & \textbf{94.1\%} & 84.7\% & +0.97 ($\pm$0.30) & +1.16 ($\pm$0.30) \\
+Lower Threshold ($\tau=0.02$, 10\%) & 24.2\% & 0.41$\times$ & 56.1\% & 57.2\% & \textbf{99.0\%} & 80.0\% & +0.69 ($\pm$0.15) & +0.61 ($\pm$0.15) \\
+Higher Threshold ($\tau=0.10$, 10\%) & 8.0\% & 1.25$\times$ & 69.1\% & 69.9\% & \textbf{99.7\%} & 90.2\% & +1.89 ($\pm$0.37) & +2.07 ($\pm$0.41) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

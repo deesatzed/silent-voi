@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Stage-A budgeted pilot discovery across all nine regimes (200 stratified Neyman pilots per setting) with Monte Carlo standard errors and 95\% Clopper--Pearson null FWER intervals.} Breslow--Cain offsets (\texttt{bc\_offset}) cut gain-estimation RMSE by 52.5\%--95.4\% over uncorrected pilots (\texttt{no\_offset}) across every cohort, including live-inference intronic indels ($-57.2\%$ to $-71.8\%$). Point null FWER estimates across 20 injected same-estimator noise channels are $\le 3.5\%$ in all nine regimes (95\% Clopper--Pearson upper bounds 1.83\%--7.08\%, consistent with nominal $\alpha=5\%$ control).}
+\caption{\textbf{Stage-A budgeted pilot discovery across all nine regimes (200 stratified Neyman pilots per setting) with Monte Carlo SEs and 95\% Clopper--Pearson null FWER intervals.} Both design-corrected estimators---Breslow--Cain offsets (\texttt{bc\_offset}) and Inverse Probability Weighting (\texttt{ipw})---cut gain-estimation RMSE by 52.5\%--95.4\% over uncorrected pilots (\texttt{no\_offset}), with modest incremental differences between \texttt{bc\_offset} and \texttt{ipw} ($+0.7\%$ to $+10.5\%$ for \texttt{bc\_offset} at moderate prevalence; \texttt{ipw} lower variance at extreme $0.17\%$ rarity). Point null FWER across 20 same-estimator noise channels is $\le 3.5\%$ in all nine regimes (95\% Clopper--Pearson upper bounds 1.83\%--7.08\%, consistent with nominal $\alpha=5\%$ control).}
 \label{tab:stage_a}
 \scriptsize
 \setlength{\tabcolsep}{3.4pt}
@@ -15,7 +15,7 @@ P1B MFASS All ($n=400$, 27) & 12.15 ($\pm$0.20) & 12.46 & 60.96 & $-80.1\%$ & 64
 P1B MFASS All ($n=1{,}200$, 27) & 5.80 ($\pm$0.10) & 6.28 & 54.25 & $-89.3\%$ & 95.5 / 92.0\% & 0.00 & [0.00, 1.83] \\
 P2 Live Indels All ($n=400$, 10) & 9.34 ($\pm$0.27) & 9.89 & 22.93 & $-59.3\%$ & 87.5 / 84.0\% & 2.50 & [0.82, 5.74] \\
 P2 Live Indels All ($n=1{,}000$, 10) & 4.26 ($\pm$0.12) & 4.76 & 15.09 & $-71.8\%$ & 100.0 / 100.0\% & 0.50 & [0.01, 2.75] \\
-\textbf{P2 Catalogue-Absent Indels ($n=400$, 10)} & 11.75 ($\pm$0.31) & 11.83 & 27.45 & $-57.2\%$ & 57.0 / 63.5\% & 0.50 & [0.01, 2.75] \\
+\textbf{P2 gnomAD-Unmatched Indels ($n=400$, 10)} & 11.75 ($\pm$0.31) & 11.83 & 27.45 & $-57.2\%$ & 57.0 / 63.5\% & 0.50 & [0.01, 2.75] \\
 P3 ACMG SNVs ($n=600$, 20) & 1.12 ($\pm$0.02) & 0.90 & 2.38 & $-52.7\%$ & 76.5 / 74.0\% & 1.50 & [0.31, 4.32] \\
 P3 ACMG SNVs ($n=2{,}000$, 20) & 0.52 ($\pm$0.01) & 0.50 & 1.09 & $-52.5\%$ & 97.5 / 96.5\% & 3.50 & [1.42, 7.08] \\
 \bottomrule

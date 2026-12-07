@@ -1,46 +1,40 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Stage-B strictly inductive Compute-Constrained Pareto Frontier across unbiased assay (Pillar~1), live-inference intronic indels (Pillar~2; including gnomAD-absent catalogue-free indels and No-BA1/BS1), and ClinVar circularity-stratified ACMG synonymous SNVs (Pillar~3; including strictly un-rereviewed \texttt{LastEvaluated} $<$ 2019).} All metrics are out-of-fold by gene (\texttt{GroupKFold}) except Pillar~3B (\texttt{LastEvaluated} $\ge$ 2025-07-01 frozen policy, where actual spend overshot nominal caps to 6.5\% and 15.9\% due to era shift). Net Benefit (NB) is unpenalized per 1,000 variants; $p$-values are two-sided paired gene-cluster ratio bootstraps ($B=10{,}000$; $B=5{,}000$ on sensitivity strata). Enrichment-factor retention vs.\ universal AlphaGenome (EF Ret.) exceeds 100\% whenever combining local splicing models with selective 1~Mb AlphaGenome achieves higher positive enrichment than universal AlphaGenome alone.}
-\label{tab:stage_b_pareto}
+\caption{\textbf{Exact fold-local matched-budget routing ablations across the full prespecified budget grid (5\%, 10\%, 25\%, 50\%) using converged smooth half-line \texttt{GL-64} VOI.} All feasible cascade policies share identical nested outer folds, Stage-1/screen/heavy predictors, calibration, and exact integer heavy-call counts $K_f$ per fold (zero budget overshoot). \texttt{Scr}$_{100}$: universal local screen; \texttt{HF}$_{100}$: Stage-1 + AlphaGenome (no local screen); \texttt{FF}$_{100}$: fully informed reference (Stage-1 + screen + AlphaGenome, latency $c_{\text{scr}}+c_{\text{heavy}}$); \texttt{OrPG}: clairvoyant \texttt{Oracle\_PosteriorGain} (knows full posterior $q$, not $y$; non-deployable). \texttt{Rand} and \texttt{Perm-$\sigma$} report 20-seed means. Primary confirmatory family (3 disjoint top-level datasets at 10\% cap, Holm-adjusted): \texttt{Live Indels All} ($p_{\text{Holm}}=0.011$), \texttt{MFASS All} ($p_{\text{Holm}}=0.985$), \texttt{ACMG SNVs} ($p_{\text{Holm}}=0.985$). All other rows are secondary/exploratory.}
+\label{tab:matched_ablations}
 \scriptsize
-\setlength{\tabcolsep}{2.7pt}
+\setlength{\tabcolsep}{2.4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcrrrrrrrrrr@{}}
+\begin{tabular}{@{}lcrrrrrrrrrrrrr@{}}
 \toprule
-\textbf{Cohort} & \textbf{Cap} & \textbf{S1} & \textbf{CO$_{100}$} & \textbf{BU$_{\text{HF}}$} & \textbf{CascBU} & \textbf{CascSV} & \textbf{HF$_{100}$} & \textbf{Act.\%} & \textbf{EF Ret.} & \textbf{$\Delta$ vs BU$_{\text{HF}}$ ($p$)} & \textbf{$\Delta$ vs CO$_{100}$ ($p$)} \\
+\textbf{Cohort} & \textbf{Cap ($K/N$)} & \textbf{Scr} & \textbf{HF} & \textbf{FF} & \textbf{Rand} & \textbf{BU} & \textbf{Const-$\sigma$} & \textbf{Perm-$\sigma$} & \textbf{VOI} & \textbf{DG$_{\text{RB}}$} & \textbf{OrPG} & \textbf{VOI$-$BU [95\% CI] ($p$)} & \textbf{VOI$-$Const ($p$)} \\
 \midrule
-P1A MFASS Syn & 5\% & 7.64 & 19.10 & 8.72 & 19.55 & \textbf{19.93} & 14.12 & 5.1\% & 111.7\% & +11.210 (0.0002) & +0.827 (0.183) \\
-P1A MFASS Syn & 10\% & 7.64 & 19.10 & 10.01 & 20.14 & \textbf{20.28} & 14.12 & 9.9\% & 111.7\% & +10.273 (0.0002) & +1.179 (0.118) \\
+P2 Live Indels All (3.6k) & 5\% (4.4\%) & 15.21 & 18.23 & 19.63 & 15.33 & 16.28 & 16.24 & 16.13 & \textbf{16.19} & 16.34 & 18.90 & -0.09 [-0.76,+0.31] (0.822) & -0.04 (0.544) \\
+ & 10\%$^*$ (9.4\%) & 15.21 & 18.23 & 19.63 & 15.64 & 16.68 & 16.81 & 16.84 & \textbf{16.88} & 17.32 & 19.63 & +0.20 [+0.06,+0.38] (0.004) & +0.07 (0.314) \\
+ & 25\% (24.5\%) & 15.21 & 18.23 & 19.63 & 16.33 & 18.77 & 18.80 & 18.10 & \textbf{19.09} & 17.98 & 19.63 & +0.32 [-0.83,+1.66] (0.650) & +0.29 (0.672) \\
+ & 50\% (49.4\%) & 15.21 & 18.23 & 19.63 & 17.34 & 19.78 & 19.78 & 19.04 & \textbf{19.82} & 18.97 & 19.63 & +0.04 [+0.00,+0.11] (0.096) & +0.04 (0.104) \\
 \midrule
-P1B MFASS All & 5\% & 17.59 & 19.58 & 18.30 & 20.53 & \textbf{20.54} & 24.44 & 4.5\% & 89.1\% & +2.239 (0.0004) & +0.964 (0.0002) \\
-P1B MFASS All & 10\% & 17.59 & 19.58 & 18.96 & 21.54 & \textbf{21.58} & 24.44 & 10.0\% & 91.9\% & +2.615 (0.0002) & +1.998 (0.0002) \\
+\textbf{P2 gnomAD-Unmatched (1.9k)} & 5\% (4.2\%) & 32.09 & 35.44 & 36.84 & 32.29 & 33.01 & 32.62 & 32.72 & \textbf{33.62} & 32.84 & 35.72 & +0.61 [+0.29,+0.97] (0.0004) & +1.01 (0.001) \\
+ & 10\% (9.3\%) & 32.09 & 35.44 & 36.84 & 32.39 & 33.07 & 33.40 & 33.52 & \textbf{33.88} & 32.37 & 36.50 & +0.81 [+0.43,+1.17] (0.0004) & +0.48 (0.008) \\
+ & 25\% (24.4\%) & 32.09 & 35.44 & 36.84 & 33.15 & 35.86 & 36.14 & 35.62 & \textbf{35.61} & 34.77 & 36.84 & -0.25 [-1.65,+0.39] (0.745) & -0.53 (0.462) \\
+ & 50\% (49.4\%) & 32.09 & 35.44 & 36.84 & 34.32 & 37.03 & 37.03 & 36.47 & \textbf{37.03} & 35.44 & 36.84 & +0.00 [-0.08,+0.08] (1.000) & +0.00 (1.000) \\
 \midrule
-P2 Live Indels All (3.6k) & 10\% & 13.66 & 15.21 & 15.84 & 16.88 & \textbf{16.95} & 18.23 & 9.5\% & 89.0\% & +1.112 (0.136) & +1.741 (0.0002) \\
-P2 Live Indels All (3.6k) & 25\% & 13.66 & 15.21 & 16.90 & 18.74 & \textbf{19.07} & 18.23 & 24.8\% & 100.0\% & +2.180 (0.007) & +3.862 (0.0002) \\
+P1A MFASS Syn (4.8k) & 5\% (3.5\%) & 19.10 & 14.12 & 20.21 & 19.21 & 19.34 & 19.41 & 19.60 & \textbf{19.39} & 19.97 & 19.44 & +0.04 [-0.56,+0.66] (0.851) & -0.02 (0.941) \\
+ & 10\% (8.4\%) & 19.10 & 14.12 & 20.21 & 19.28 & 20.14 & 20.33 & 20.05 & \textbf{20.35} & 19.75 & 20.21 & +0.21 [+0.08,+0.35] (0.003) & +0.02 (0.751) \\
+ & 25\% (23.5\%) & 19.10 & 14.12 & 20.21 & 19.39 & 20.09 & 20.13 & 20.03 & \textbf{20.10} & 20.13 & 20.21 & +0.01 [-0.06,+0.08] (0.862) & -0.02 (0.642) \\
+ & 50\% (48.4\%) & 19.10 & 14.12 & 20.21 & 19.77 & 20.28 & 20.33 & 20.15 & \textbf{20.31} & 20.24 & 20.21 & +0.03 [-0.02,+0.09] (0.340) & -0.01 (0.851) \\
 \midrule
-\textbf{P2 Catalogue-Absent Indels (1.9k)} & 10\% & 29.07 & 32.09 & 33.18 & 32.93 & \textbf{34.38} & 35.44 & 11.1\% & 89.7\% & +1.202 (0.418) & +2.292 (0.0002) \\
-\textbf{P2 Catalogue-Absent Indels (1.9k)} & 25\% & 29.07 & 32.09 & 32.87 & 36.45 & \textbf{35.69} & 35.44 & 24.9\% & 89.7\% & +2.823 (0.046) & +3.606 (0.037) \\
+P1B MFASS All (18.3k) & 5\% (4.7\%) & 19.58 & 24.44 & 24.78 & 19.78 & 20.53 & 20.48 & 20.40 & \textbf{20.60} & 20.73 & 23.17 & +0.08 [-0.32,+0.44] (0.679) & +0.12 (0.621) \\
+ & 10\%$^*$ (9.7\%) & 19.58 & 24.44 & 24.78 & 20.09 & 21.35 & 21.40 & 21.17 & \textbf{21.51} & 21.50 & 24.40 & +0.16 [-0.37,+0.63] (0.492) & +0.11 (0.651) \\
+ & 25\% (24.7\%) & 19.58 & 24.44 & 24.78 & 20.88 & 23.52 & 23.67 & 23.05 & \textbf{23.59} & 23.54 & 24.78 & +0.08 [-0.38,+0.46] (0.669) & -0.07 (0.591) \\
+ & 50\% (49.7\%) & 19.58 & 24.44 & 24.78 & 22.22 & 24.88 & 24.89 & 24.58 & \textbf{24.82} & 24.84 & 24.78 & -0.06 [-0.30,+0.13] (0.656) & -0.06 (0.386) \\
 \midrule
-P2 Indels No BA1/BS1 (3.5k) & 25\% & 13.12 & 15.99 & 18.48 & 19.34 & \textbf{19.58} & 19.45 & 24.9\% & 97.3\% & +1.107 (0.033) & +3.591 (0.0002) \\
-\midrule
-P2 Indels No In-Silico (3.2k) & 10\% & 5.63 & 10.08 & 8.42 & 11.67 & \textbf{11.97} & 12.84 & 11.2\% & 93.3\% & +3.542 (0.0002) & +1.887 (0.0002) \\
-P2 Indels No In-Silico (3.2k) & 25\% & 5.63 & 10.08 & 11.49 & 13.04 & \textbf{13.24} & 12.84 & 27.2\% & 104.4\% & +1.754 (0.012) & +3.161 (0.0002) \\
-\midrule
-P3A ACMG 1*+ (62.8k) & 5\% & 1.27 & 1.43 & 1.45 & 1.56 & \textbf{1.52} & 1.61 & 4.4\% & 95.1\% & +0.074 (0.0002) & +0.092 (0.0002) \\
-P3A ACMG 1*+ (62.8k) & 10\% & 1.27 & 1.43 & 1.47 & 1.57 & \textbf{1.55} & 1.61 & 8.4\% & 97.1\% & +0.083 (0.0002) & +0.123 (0.0002) \\
-\midrule
-P3A No SpliceAI/BP7 (28.5k) & 5\% & 0.81 & 0.90 & 0.89 & 0.96 & \textbf{0.96} & 0.88 & 3.5\% & 107.7\% & +0.072 (0.051) & +0.063 (0.0002) \\
-P3A No SpliceAI/BP7 (28.5k) & 10\% & 0.81 & 0.90 & 0.89 & 0.96 & \textbf{0.96} & 0.88 & 5.0\% & 107.7\% & +0.071 (0.091) & +0.062 (0.0002) \\
-\midrule
-P3A First-Eval $<$2019 (12.5k) & 10\% & 3.20 & 3.66 & 3.51 & 3.85 & \textbf{3.89} & 4.12 & 8.4\% & 83.3\% & +0.377 (0.0002) & +0.234 (0.0002) \\
-\midrule
-P3A Strict LastEval $<$2019 (2.8k) & 10\% & -0.60 & 2.67 & 0.24 & 2.81 & \textbf{2.69} & 2.12 & 4.2\% & 100.0\% & +2.449 (0.182) & +0.018 (0.043) \\
-\midrule
-P3B \texttt{LastEval} $\ge$25-07 & 5\%$^*$ & 1.47 & 1.69 & 1.72 & 1.87 & \textbf{1.92} & 2.02 & 6.5\% & 95.1\% & +0.201 (0.002) & +0.235 (0.0002) \\
-P3B \texttt{LastEval} $\ge$25-07 & 10\%$^*$ & 1.47 & 1.69 & 1.93 & 1.97 & \textbf{1.97} & 2.02 & 15.9\% & 100.0\% & +0.045 (0.636) & +0.283 (0.0002) \\
+P3A ACMG SNVs (62.8k) & 5\% (4.4\%) & 1.43 & 1.61 & 1.61 & 1.43 & 1.53 & 1.53 & 1.53 & \textbf{1.52} & 1.55 & 1.61 & -0.01 [-0.05,+0.01] (0.738) & -0.01 (0.760) \\
+ & 10\%$^*$ (9.4\%) & 1.43 & 1.61 & 1.61 & 1.44 & 1.57 & 1.57 & 1.56 & \textbf{1.55} & 1.57 & 1.61 & -0.02 [-0.06,+0.00] (0.702) & -0.02 (0.315) \\
+ & 25\% (24.4\%) & 1.43 & 1.61 & 1.61 & 1.47 & 1.60 & 1.60 & 1.58 & \textbf{1.58} & 1.61 & 1.61 & -0.02 [-0.05,+0.00] (0.573) & -0.02 (0.585) \\
+ & 50\% (49.4\%) & 1.43 & 1.61 & 1.61 & 1.52 & 1.60 & 1.60 & 1.60 & \textbf{1.60} & 1.61 & 1.61 & +0.00 [-0.00,+0.00] (0.444) & +0.00 (0.437) \\
 \bottomrule
-\multicolumn{12}{@{}l@{}}{\scriptsize $^*$Frozen pre-July-2025 threshold applied to \texttt{LastEvaluated} $\ge$ 2025-07-01 without recalibration; actual spend was 6.5\% (vs.\ 5\% cap) and 15.9\% (vs.\ 10\% cap).} \\
-\multicolumn{12}{@{}l@{}}{\scriptsize $^\dagger$EF Ret.\ measures top-5\% enrichment relative to \texttt{HF}$_{100}$; on Catalogue-Absent Indels, both 10\% and 25\% caps capture exactly 61/68 (89.7\%) of frontier top-5\% P/LP while NB at $\tau=0.05$ rises from 34.38 to 35.69 (and \texttt{Cascade\_BU} reaches 36.45 at 25\%).}
+\multicolumn{14}{@{}l@{}}{\scriptsize $^*$Prespecified primary confirmatory family (3 disjoint datasets at 10\% cap); Holm-adjusted $p$: \texttt{P2 All} $=0.011$, \texttt{P1B MFASS All} $=0.985$, \texttt{P3A ACMG} $=0.985$.}
 \end{tabular}%
 }
 \end{table}
