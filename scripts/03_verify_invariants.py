@@ -215,7 +215,7 @@ def main() -> None:
     _chk(
         "C2_controlled_bayesian_simulation_invariants",
         sim_ok,
-        f"19 scenarios verified; max Bayes martingale gap={max_mg:.5f}; sH=0 BU recov={cell_00['expected_true_voi_captured_x1000']['utility_recovery_bu_pct']:.1f}%; High-Het/Pred VOI recov={cell_hh['expected_true_voi_captured_x1000']['utility_recovery_voi_pct']:.1f}%",
+        f"{len(all_sim)} scenarios verified (incl. asymmetric skewed); max Bayes martingale gap={max_mg:.5f}; sH=0 BU recov={cell_00['expected_true_voi_captured_x1000']['utility_recovery_bu_pct']:.1f}%; High-Het/Pred VOI recov={cell_hh['expected_true_voi_captured_x1000']['utility_recovery_voi_pct']:.1f}%",
     )
 
     n_fail = sum(1 for _, ok, _ in checks if not ok)

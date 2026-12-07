@@ -76,7 +76,7 @@
     {
       "name": "C2_controlled_bayesian_simulation_invariants",
       "passed": true,
-      "detail": "19 scenarios verified; max Bayes martingale gap=0.00107; sH=0 BU recov=98.4%; High-Het/Pred VOI recov=99.7%"
+      "detail": "21 scenarios verified (incl. asymmetric skewed); max Bayes martingale gap=0.00107; sH=0 BU recov=98.4%; High-Het/Pred VOI recov=99.7%"
     }
   ]
 }

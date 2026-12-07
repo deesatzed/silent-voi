@@ -150,24 +150,26 @@ def main() -> None:
     # -------------------------------------------------------------------------
     t3 = r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Exact fold-local matched-budget routing ablations across the full prespecified budget grid (5\%, 10\%, 25\%, 50\%) using converged smooth half-line \texttt{GL-64} VOI.} All feasible cascade policies share identical nested outer folds, Stage-1/screen/heavy predictors, calibration, and exact integer heavy-call counts $K_f$ per fold (zero budget overshoot). \texttt{Scr}$_{100}$: universal local screen; \texttt{HF}$_{100}$: Stage-1 + AlphaGenome (no local screen); \texttt{FF}$_{100}$: fully informed reference (Stage-1 + screen + AlphaGenome, latency $c_{\text{scr}}+c_{\text{heavy}}$); \texttt{OrPG}: clairvoyant \texttt{Oracle\_PosteriorGain} (knows full posterior $q$, not $y$; non-deployable). \texttt{Rand} and \texttt{Perm-$\sigma$} report 20-seed means. Primary confirmatory family (3 disjoint top-level datasets at 10\% cap, Holm-adjusted): \texttt{Live Indels All} ($p_{\text{Holm}}=0.011$), \texttt{MFASS All} ($p_{\text{Holm}}=0.985$), \texttt{ACMG SNVs} ($p_{\text{Holm}}=0.985$). All other rows are secondary/exploratory.}
+\caption{\textbf{Exact fold-local matched-budget routing ablations across the full budget grid (5\%, 10\%, 25\%, 50\%) using converged smooth half-line \texttt{GL-64} VOI.} All feasible cascade policies share identical nested outer folds, Stage-1/screen/heavy predictors, calibration, and exact integer heavy-call counts $K_f$ per fold (zero budget overshoot). \texttt{Scr}: universal local screen; \texttt{HF}: Stage-1 + AlphaGenome (no local screen); \texttt{FF}: universal fusion reference (Stage-1 + screen + AlphaGenome, latency $c_{\text{scr}}+c_{\text{heavy}}$; not a guaranteed empirical ceiling); \texttt{OrPG}: non-deployable \texttt{Oracle\_PosteriorGain} reference (ranks by $G_{\text{posterior}}$ knowing $q$, not $y$). \texttt{Rand} and \texttt{Perm-$\sigma$} report 20-seed means. Designated primary family (defined after exploratory versions \texttt{v1.0}--\texttt{v1.2}; 3 disjoint datasets at 10\% cap, Holm-adjusted): \texttt{P2 All} ($p_{\text{Holm}}=0.011$), \texttt{P1B MFASS All} ($p_{\text{Holm}}=0.985$), \texttt{P3A ACMG} ($p_{\text{Holm}}=0.985$). All other rows (including post hoc \texttt{gnomAD-Unmatched}) report raw $p$ and 20-test Benjamini--Hochberg $q_{\text{BH}}$.}
 \label{tab:matched_ablations}
 \scriptsize
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{2.1pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcrrrrrrrrrrrrr@{}}
 \toprule
-\textbf{Cohort} & \textbf{Cap ($K/N$)} & \textbf{Scr} & \textbf{HF} & \textbf{FF} & \textbf{Rand} & \textbf{BU} & \textbf{Const-$\sigma$} & \textbf{Perm-$\sigma$} & \textbf{VOI} & \textbf{DG$_{\text{RB}}$} & \textbf{OrPG} & \textbf{VOI$-$BU [95\% CI] ($p$)} & \textbf{VOI$-$Const ($p$)} \\
+\textbf{Cohort} & \textbf{Cap ($K/N$)} & \textbf{Scr} & \textbf{HF} & \textbf{FF} & \textbf{Rand} & \textbf{BU} & \textbf{Const-$\sigma$} & \textbf{Perm-$\sigma$} & \textbf{VOI} & \textbf{DG$_{\text{RB}}$} & \textbf{OrPG} & \textbf{VOI$-$BU [95\% CI] ($p$/$q_{\text{BH}}$)} & \textbf{VOI$-$Const ($p$/$q_{\text{BH}}$)} \\
 \midrule
 """
     c1b_specs = [
         ("live_indels_all", "P2 Live Indels All (3.6k)"),
-        ("live_indels_gnomad_absent", "\\textbf{P2 gnomAD-Unmatched (1.9k)}"),
+        ("live_indels_gnomad_absent", "\\textbf{P2 gnomAD-Unmatched$^\dagger$ (1.9k)}"),
         ("p1a_mfass_syn", "P1A MFASS Syn (4.8k)"),
         ("p1b_mfass_all", "P1B MFASS All (18.3k)"),
         ("p3a_acmg_1star", "P3A ACMG SNVs (62.8k)"),
     ]
     cohorts = c1b["cohorts"]
+    q_bu_map = {(r["cohort"], r["budget"]): r["q_bh"] for r in c1b["multiplicity"]["exploratory_20_bh_voi_vs_bu"]}
+    q_cs_map = {(r["cohort"], r["budget"]): r["q_bh"] for r in c1b["multiplicity"]["exploratory_20_bh_voi_vs_const_sigma"]}
     for idx_c, (ck, lbl) in enumerate(c1b_specs):
         cd = cohorts[ck]
         for bk, blbl in [("5pct", "5\\%"), ("10pct", "10\\%"), ("25pct", "25\\%"), ("50pct", "50\\%")]:
@@ -175,6 +177,8 @@ def main() -> None:
             m = b["methods"]
             c_bu = b["contrasts_nb"]["VOI_GL64_vs_Cascade_BU"]
             c_cs = b["contrasts_nb"]["VOI_GL64_vs_VOI_ConstSigma"]
+            q_bu = q_bu_map[(ck, bk)]
+            q_cs = q_cs_map[(ck, bk)]
             kn = b["acq_frac_K_over_N"] * 100.0
             row_lbl = lbl if bk == "5pct" else ""
             star = "$^*$" if (ck in ("live_indels_all", "p1b_mfass_all", "p3a_acmg_1star") and bk == "10pct") else ""
@@ -185,13 +189,13 @@ def main() -> None:
                 f"{m['Cascade_VOI_ConstSigma']['nb_per_1000']:.2f} & {m['Cascade_VOI_PermSigma_Mean20']['nb_per_1000']:.2f} & "
                 f"\\textbf{{{m['Cascade_VOI_Learned_GL64']['nb_per_1000']:.2f}}} & {m['Cascade_DirectGain_RB']['nb_per_1000']:.2f} & "
                 f"{m['Oracle_PosteriorGain']['nb_per_1000']:.2f} & "
-                f"{c_bu['delta']:+.2f} [{c_bu['ci95'][0]:+.2f},{c_bu['ci95'][1]:+.2f}] ({fmt_p(c_bu['p_two_sided'])}) & "
-                f"{c_cs['delta']:+.2f} ({fmt_p(c_cs['p_two_sided'])}) \\\\\n"
+                f"{c_bu['delta']:+.2f} [{c_bu['ci95'][0]:+.2f},{c_bu['ci95'][1]:+.2f}] ({fmt_p(c_bu['p_two_sided'])}/{fmt_p(q_bu)}) & "
+                f"{c_cs['delta']:+.2f} ({fmt_p(c_cs['p_two_sided'])}/{fmt_p(q_cs)}) \\\\\n"
             )
         if idx_c < len(c1b_specs) - 1:
             t3 += "\\midrule\n"
     t3 += r"""\bottomrule
-\multicolumn{14}{@{}l@{}}{\scriptsize $^*$Prespecified primary confirmatory family (3 disjoint datasets at 10\% cap); Holm-adjusted $p$: \texttt{P2 All} $=0.011$, \texttt{P1B MFASS All} $=0.985$, \texttt{P3A ACMG} $=0.985$.}
+\multicolumn{14}{@{}l@{}}{\scriptsize $^*$Designated primary confirmatory family (defined after \texttt{v1.0}--\texttt{v1.2}; 3 disjoint datasets at 10\% cap); Holm-adjusted $p$: \texttt{P2 All} $=0.011$, \texttt{P1B MFASS All} $=0.985$, \texttt{P3A ACMG} $=0.985$. $^\dagger$Post hoc nested stratum ($\subset$ \texttt{P2 All}).}
 \end{tabular}%
 }
 \end{table}
@@ -269,6 +273,8 @@ def main() -> None:
         (c2["sensitivity_other"][3], "Noisy Dispersion ($+55\\%$ log-normal noise, 10\\%)"),
         (c2["sensitivity_other"][4], "Lower Threshold ($\\tau=0.02$, 10\\%)"),
         (c2["sensitivity_other"][5], "Higher Threshold ($\\tau=0.10$, 10\\%)"),
+        (c2["sensitivity_other"][6], "\\textbf{Asymmetric Skewed ($\\rho=0.9$, skew $+3.05$, dn/up $3.6\\times$)}"),
+        (c2["sensitivity_other"][7], "\\textbf{Asymmetric Skewed ($\\rho=0.5$, skew $+5.57$, dn/up $4.2\\times$)}"),
     ]
     for r, lbl in sim_rows:
         ev = r["expected_true_voi_captured_x1000"]
@@ -289,7 +295,7 @@ def main() -> None:
     with open(os.path.join(TAB_DIR, "tab5_simulation_sensitivity.tex"), "w", encoding="utf-8") as f:
         f.write(t5)
 
-    print("Generated all 5 v1.3.0 LaTeX tables in", TAB_DIR)
+    print("Generated all 5 v1.3.1 LaTeX tables in", TAB_DIR)
 
 
 if __name__ == "__main__":

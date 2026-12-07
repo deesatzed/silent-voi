@@ -37,6 +37,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from lightgbm import LGBMRegressor  # noqa: E402
 from scipy.special import expit, logit  # noqa: E402
+from scipy.stats import skew  # noqa: E402
 
 from silent_voi.voi_math import clip_prob, row_vickers_nb  # noqa: E402
 
@@ -61,8 +62,9 @@ GH15_N = np.sqrt(2.0) * _GH15_X
 GH15_W = _GH15_W / np.sqrt(np.pi)
 
 
-def _norm_pdf(u: np.ndarray) -> np.ndarray:
-    return np.exp(-0.5 * u * u) / np.sqrt(2.0 * np.pi)
+def _norm_pdf(u: np.ndarray, scale: float = 1.0) -> np.ndarray:
+    z = u / scale
+    return np.exp(-0.5 * z * z) / (np.sqrt(2.0 * np.pi) * scale)
 
 
 def exact_bayes_posterior_q(
@@ -72,14 +74,21 @@ def exact_bayes_posterior_q(
     mu_h: float,
     s_h: float,
     rho: float,
+    asymmetric: bool = False,
 ) -> np.ndarray:
     """Exact P(Y=1 | X, Z) integrating out unobserved eps ~ N(0, 1) via 25-node GH."""
-    if s_h <= 1e-12 or rho >= 1.0 - 1e-12:
-        h = np.maximum(0.05, mu_h + s_h * x2)
-        return clip_prob(expit(logit(clip_prob(p1)) + 2.0 * h * z))
-    h_grid = np.maximum(0.05, mu_h + s_h * (np.sqrt(rho) * x2[:, None] + np.sqrt(1.0 - rho) * GH25_N[None, :]))
-    l1 = np.sum(GH25_W[None, :] * _norm_pdf(z[:, None] - h_grid), axis=1)
-    l0 = np.sum(GH25_W[None, :] * _norm_pdf(z[:, None] + h_grid), axis=1)
+    if not asymmetric:
+        if s_h <= 1e-12 or rho >= 1.0 - 1e-12:
+            h = np.maximum(0.05, mu_h + s_h * x2)
+            return clip_prob(expit(logit(clip_prob(p1)) + 2.0 * h * z))
+        h_grid = np.maximum(0.05, mu_h + s_h * (np.sqrt(rho) * x2[:, None] + np.sqrt(1.0 - rho) * GH25_N[None, :]))
+        l1 = np.sum(GH25_W[None, :] * _norm_pdf(z[:, None] - h_grid), axis=1)
+        l0 = np.sum(GH25_W[None, :] * _norm_pdf(z[:, None] + h_grid), axis=1)
+    else:
+        # Asymmetric right-skewed signal: Z|Y=0 ~ N(0, 1), Z|Y=1,H ~ N(1.8*H, 1.75^2)
+        h_grid = np.maximum(0.05, mu_h + s_h * (np.sqrt(rho) * x2[:, None] + np.sqrt(1.0 - rho) * GH25_N[None, :]))
+        l1 = np.sum(GH25_W[None, :] * _norm_pdf(z[:, None] - 1.8 * h_grid, scale=1.75), axis=1)
+        l0 = _norm_pdf(z, scale=1.0)
     num = p1 * l1
     den = num + (1.0 - p1) * l0
     return clip_prob(num / np.maximum(den, 1e-300))
@@ -92,22 +101,20 @@ def exact_true_preacquisition_voi(
     s_h: float,
     rho: float,
     tau: float,
+    asymmetric: bool = False,
 ) -> np.ndarray:
     """Exact Bayes-optimal feasible pre-acquisition VOI*(X) integrating over (Y, eps, Z) | X."""
     n = len(p1)
     out = np.zeros(n, dtype=np.float64)
     ev_before = np.maximum(0.0, (p1 - tau) / (1.0 - tau))
-    # Process in chunks to keep memory tiny & vectorized
     chunk = 2000
     for s in range(0, n, chunk):
         e = min(n, s + chunk)
         p_c = p1[s:e]
         x2_c = x2[s:e]
-        # Grid over (eps_m, eta_k): 15x15 = 225 points
-        if s_h <= 1e-12 or rho >= 1.0 - 1e-12:
-            # 1D integration over eta only (15-node GH -> use 25-node for extra precision)
-            h_c = np.maximum(0.05, mu_h + s_h * x2_c)[:, None]  # (C, 1)
-            z_pos = h_c + GH25_N[None, :]  # (C, 25)
+        if (not asymmetric) and (s_h <= 1e-12 or rho >= 1.0 - 1e-12):
+            h_c = np.maximum(0.05, mu_h + s_h * x2_c)[:, None]
+            z_pos = h_c + GH25_N[None, :]
             z_neg = -h_c + GH25_N[None, :]
             l_p = logit(clip_prob(p_c))[:, None]
             q_pos = expit(l_p + 2.0 * h_c * z_pos)
@@ -117,21 +124,25 @@ def exact_true_preacquisition_voi(
             ev_after = p_c * ev_pos + (1.0 - p_c) * ev_neg
             out[s:e] = np.maximum(0.0, ev_after - ev_before[s:e])
         else:
-            # 2D tensor grid (eps_m, eta_k) -> shape (C, 15, 15)
             h_m = np.maximum(
                 0.05,
                 mu_h + s_h * (np.sqrt(rho) * x2_c[:, None] + np.sqrt(1.0 - rho) * GH15_N[None, :]),
             )  # (C, 15)
-            w_2d = GH15_W[None, :, None] * GH15_W[None, None, :]  # (1, 15, 15)
+            w_2d = GH15_W[None, :, None] * GH15_W[None, None, :]
             ev_after = np.zeros(e - s, dtype=np.float64)
-            # For y=1 and y=0
             for y_val, prob_y in ((1.0, p_c), (0.0, 1.0 - p_c)):
-                sign = 2.0 * y_val - 1.0
-                z_mk = sign * h_m[:, :, None] + GH15_N[None, None, :]  # (C, 15, 15)
-                # Marginalize over eps_j (15 nodes) to get q*(X, z_mk)
-                # z_mk[:, :, :, None] vs h_m[:, None, None, :]
-                l1 = np.sum(GH15_W[None, None, None, :] * _norm_pdf(z_mk[:, :, :, None] - h_m[:, None, None, :]), axis=-1)
-                l0 = np.sum(GH15_W[None, None, None, :] * _norm_pdf(z_mk[:, :, :, None] + h_m[:, None, None, :]), axis=-1)
+                if not asymmetric:
+                    sign = 2.0 * y_val - 1.0
+                    z_mk = sign * h_m[:, :, None] + GH15_N[None, None, :]
+                    l1 = np.sum(GH15_W[None, None, None, :] * _norm_pdf(z_mk[:, :, :, None] - h_m[:, None, None, :]), axis=-1)
+                    l0 = np.sum(GH15_W[None, None, None, :] * _norm_pdf(z_mk[:, :, :, None] + h_m[:, None, None, :]), axis=-1)
+                else:
+                    if y_val == 1.0:
+                        z_mk = 1.8 * h_m[:, :, None] + 1.75 * GH15_N[None, None, :]
+                    else:
+                        z_mk = np.broadcast_to(GH15_N[None, None, :], (e - s, 15, 15))
+                    l1 = np.sum(GH15_W[None, None, None, :] * _norm_pdf(z_mk[:, :, :, None] - 1.8 * h_m[:, None, None, :], scale=1.75), axis=-1)
+                    l0 = _norm_pdf(z_mk, scale=1.0)
                 p3 = p_c[:, None, None]
                 q_mk = (p3 * l1) / np.maximum(p3 * l1 + (1.0 - p3) * l0, 1e-300)
                 ev_y = np.sum(w_2d * np.maximum(0.0, (q_mk - tau) / (1.0 - tau)), axis=(1, 2))
@@ -151,6 +162,7 @@ def run_scenario(
     n_test: int = 20000,
     miscalibrate_p1: bool = False,
     noisy_dispersion: bool = False,
+    asymmetric: bool = False,
     seed: int = 20261207,
 ) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
@@ -162,8 +174,11 @@ def run_scenario(
         y = (rng.random(n) < p1_true).astype(np.int64)
         eps = rng.normal(0.0, 1.0, size=n)
         h_true = np.maximum(0.05, mu_h + s_h * (np.sqrt(rho) * X[:, 1] + np.sqrt(1.0 - rho) * eps))
-        z = rng.normal((2.0 * y - 1.0) * h_true, 1.0)
-        q_star = exact_bayes_posterior_q(p1_true, X[:, 1], z, mu_h=mu_h, s_h=s_h, rho=rho)
+        if not asymmetric:
+            z = rng.normal((2.0 * y - 1.0) * h_true, 1.0)
+        else:
+            z = np.where(y == 1, rng.normal(1.8 * h_true, 1.75), rng.normal(0.0, 1.0, size=n))
+        q_star = exact_bayes_posterior_q(p1_true, X[:, 1], z, mu_h=mu_h, s_h=s_h, rho=rho, asymmetric=asymmetric)
         return X, p1_true, y, z, q_star
 
     X_tr, p1_tr_true, y_tr, _, q_tr = _gen(n_train)
@@ -223,7 +238,7 @@ def run_scenario(
     # Scoring functions
     voi_learned_te, _, _ = coherent_exact_halfline_voi(p1_te, sig_te, tau=tau)
     voi_const_te, _, _ = coherent_exact_halfline_voi(p1_te, sig_const_te, tau=tau)
-    voi_true_te = exact_true_preacquisition_voi(p1_te_true, X_te[:, 1], mu_h=mu_h, s_h=s_h, rho=rho, tau=tau)
+    voi_true_te = exact_true_preacquisition_voi(p1_te_true, X_te[:, 1], mu_h=mu_h, s_h=s_h, rho=rho, tau=tau, asymmetric=asymmetric)
     bu_te = -np.abs(l1_te - float(logit(tau)))
 
     k = int(np.floor(budget_frac * n_test))
@@ -231,6 +246,10 @@ def run_scenario(
     nb_full = row_vickers_nb(y_te, q_te, tau)
     obs_flip = ((q_te >= tau) != (p1_te >= tau)).astype(np.float64)
     obs_flip_rate = float(np.mean(obs_flip))
+    dlogit_te = logit(q_te) - l1_te
+    flip_up_rate = float(np.mean((p1_te < tau) & (q_te >= tau)))
+    flip_dn_rate = float(np.mean((p1_te >= tau) & (q_te < tau)))
+    dlogit_skew = float(skew(dlogit_te))
 
     def _eval(score: np.ndarray) -> tuple[np.ndarray, float, float]:
         m = exact_topk_mask(score, k)
@@ -271,10 +290,12 @@ def run_scenario(
         "label": label,
         "params": {
             "mu_h": mu_h, "s_h": s_h, "rho": rho, "budget_frac": budget_frac, "tau": tau,
-            "miscalibrate_p1": miscalibrate_p1, "noisy_dispersion": noisy_dispersion,
+            "miscalibrate_p1": miscalibrate_p1, "noisy_dispersion": noisy_dispersion, "asymmetric": asymmetric,
         },
         "prevalence_pct": float(100.0 * np.mean(y_te)),
         "obs_flip_rate_pct": float(100.0 * obs_flip_rate),
+        "obs_flip_down_over_up": float(flip_dn_rate / max(flip_up_rate, 1e-9)),
+        "dlogit_skew": dlogit_skew,
         "acq_to_flip_ratio_R": float(budget_frac / max(obs_flip_rate, 1e-9)),
         "martingale_gap": martingale_gap,
         "nb_per_1000": {
@@ -412,22 +433,27 @@ def main() -> None:
 
     sens_other = []
     other_specs = [
-        ("sens_strength_weak", 0.4, 0.85, 0.9, 0.10, 0.05, False, False),
-        ("sens_strength_strong", 1.2, 0.85, 0.9, 0.10, 0.05, False, False),
-        ("sens_miscalibrated_p1", 0.8, 0.85, 0.9, 0.10, 0.05, True, False),
-        ("sens_noisy_dispersion", 0.8, 0.85, 0.9, 0.10, 0.05, False, True),
-        ("sens_tau_0p02", 0.8, 0.85, 0.9, 0.10, 0.02, False, False),
-        ("sens_tau_0p10", 0.8, 0.85, 0.9, 0.10, 0.10, False, False),
+        ("sens_strength_weak", 0.4, 0.85, 0.9, 0.10, 0.05, False, False, False),
+        ("sens_strength_strong", 1.2, 0.85, 0.9, 0.10, 0.05, False, False, False),
+        ("sens_miscalibrated_p1", 0.8, 0.85, 0.9, 0.10, 0.05, True, False, False),
+        ("sens_noisy_dispersion", 0.8, 0.85, 0.9, 0.10, 0.05, False, True, False),
+        ("sens_tau_0p02", 0.8, 0.85, 0.9, 0.10, 0.02, False, False, False),
+        ("sens_tau_0p10", 0.8, 0.85, 0.9, 0.10, 0.10, False, False, False),
+        ("sens_asymmetric_high", 0.8, 0.85, 0.9, 0.10, 0.05, False, False, True),
+        ("sens_asymmetric_part", 0.8, 0.85, 0.5, 0.10, 0.05, False, False, True),
     ]
-    for oi, (lbl, mh, sh, rh, bf, tv, misc, ndisp) in enumerate(other_specs):
-        r = run_scenario(lbl, mu_h=mh, s_h=sh, rho=rh, budget_frac=bf, tau=tv, miscalibrate_p1=misc, noisy_dispersion=ndisp, seed=70000 + oi * 101)
+    for oi, (lbl, mh, sh, rh, bf, tv, misc, ndisp, asym) in enumerate(other_specs):
+        r = run_scenario(lbl, mu_h=mh, s_h=sh, rho=rh, budget_frac=bf, tau=tv, miscalibrate_p1=misc, noisy_dispersion=ndisp, asymmetric=asym, seed=70000 + oi * 101)
         sens_other.append(r)
         c_bu = r["paired_nb_contrasts"]["VOI_Learned_vs_BU"]
         c_cs = r["paired_nb_contrasts"]["VOI_Learned_vs_ConstSigma"]
+        c_dg = r["paired_nb_contrasts"]["VOI_Learned_vs_DirectGain_RB"]
         ev = r["expected_true_voi_captured_x1000"]
+        dg_rec = 100.0 * ev["DirectGain_RB"] / max(ev["True_VOI_Star"], 1e-9)
         print(
-            f"  [{lbl:22s}] VOI-BU={c_bu['delta']:+.3f}(±{c_bu['se']:.2f}) | VOI-Const={c_cs['delta']:+.3f}(±{c_cs['se']:.2f}) | "
-            f"UtilRecov: BU={ev['utility_recovery_bu_pct']:.1f}% Const={ev['utility_recovery_const_pct']:.1f}% VOI={ev['utility_recovery_voi_pct']:.1f}%"
+            f"  [{lbl:22s}] skew={r['dlogit_skew']:+.2f} dn/up={r['obs_flip_down_over_up']:.1f}x | "
+            f"VOI-BU={c_bu['delta']:+.3f}(±{c_bu['se']:.2f}) | VOI-Const={c_cs['delta']:+.3f}(±{c_cs['se']:.2f}) | VOI-DGRB={c_dg['delta']:+.3f} | "
+            f"UtilRecov: BU={ev['utility_recovery_bu_pct']:.1f}% Const={ev['utility_recovery_const_pct']:.1f}% VOI={ev['utility_recovery_voi_pct']:.1f}% DGRB={dg_rec:.1f}%"
         )
 
     make_sim_figure(grid_res, sens_budget)

@@ -691,6 +691,7 @@ def run_cohort_audit(
             "VOI_GL64_vs_VOI_PermSigma": cluster_ratio_bootstrap(row_nbs["Cascade_VOI_Learned_GL64"], row_nbs["Cascade_VOI_PermSigma_Mean20"], groups, B=B_boot, seed=604),
             "VOI_GL64_vs_VOI_GH7": cluster_ratio_bootstrap(row_nbs["Cascade_VOI_Learned_GL64"], row_nbs["Cascade_VOI_Learned_GH7"], groups, B=B_boot, seed=605),
             "VOI_GL64_vs_DirectGain_RB": cluster_ratio_bootstrap(row_nbs["Cascade_VOI_Learned_GL64"], row_nbs["Cascade_DirectGain_RB"], groups, B=B_boot, seed=606),
+            "DirectGain_RB_vs_Cascade_BU": cluster_ratio_bootstrap(row_nbs["Cascade_DirectGain_RB"], row_nbs["Cascade_BU"], groups, B=B_boot, seed=611),
             "VOI_GL64_vs_Random": cluster_ratio_bootstrap(row_nbs["Cascade_VOI_Learned_GL64"], row_nbs["Cascade_Random_Mean20"], groups, B=B_boot, seed=607),
             "VOI_GL64_vs_FullFusion_100": cluster_ratio_bootstrap(row_nbs["Cascade_VOI_Learned_GL64"], row_nbs["FullFusion_100"], groups, B=B_boot, seed=608),
             "Cascade_BU_vs_FullFusion_100": cluster_ratio_bootstrap(row_nbs["Cascade_BU"], row_nbs["FullFusion_100"], groups, B=B_boot, seed=609),
