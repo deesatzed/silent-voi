@@ -10,3 +10,6 @@ data/processed/*.parquet
 *.fdb_latexmk
 *.xdv
 .DS_Store
+.preprint_gate/
+manuscript/.preprint_gate/
+.env
