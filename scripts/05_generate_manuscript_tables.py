@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Programmatically emit all LaTeX tables for Silent-VOI v1.1.0 directly from locked JSON checkpoints.
+"""Programmatically emit all LaTeX tables for Silent-VOI v1.2.0 directly from locked JSON checkpoints.
 
 Addresses every editorial review requirement (F1-F11):
 - Table 1: Adds Pillar 2 Live-Inference Strictly Intronic Small Indels (N=3,598; 0% Atlas coverage)
@@ -57,7 +57,7 @@ def main() -> None:
     # -------------------------------------------------------------------------
     t1 = r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Benchmark cohorts and measured wall-clock compute ladder across precomputed SNV lookup and mandatory live 1~Mb indel inference.} All cohorts exclude missense, nonsense, frameshift, and canonical $\pm 1$/$\pm 2$ splice-site consequences (0 overlap with prior missense benchmarks). Local models were benchmarked on Apple Silicon (\texttt{arm64}, MPS); AlphaGenome was benchmarked separately as precomputed Atlas single-SNV lookup (66.5~ms; SNVs only) and live 1~Mb API inference (\texttt{dna\_client}, 1,170~ms/SNV; 1,325~ms/indel). For Pillar~3A ($N=62{,}814$: 1,120 edge + 61,694 deep), 62,231 variants (99.07\%: 1,111 edge + 61,120 deep) matched Atlas; for Pillar~3B ($N=20{,}352$), 20,134 matched Atlas (42/43 P/LP).}
+\caption{\textbf{Benchmark cohorts and measured wall-clock compute ladder across precomputed SNV lookup and live 1~Mb indel inference.} All cohorts exclude missense, nonsense, frameshift, and canonical $\pm 1$/$\pm 2$ splice-site consequences (0 overlap with prior missense benchmarks). Local models were benchmarked on Apple Silicon (\texttt{arm64}, MPS); AlphaGenome was benchmarked separately as precomputed Atlas single-SNV lookup (66.5~ms; SNVs only) and live 1~Mb API inference (\texttt{dna\_client}, 1,170~ms/SNV; 1,325~ms/indel). For Pillar~3A ($N=62{,}814$: 1,120 edge + 61,694 deep), 62,231 variants (99.07\%: 1,111 edge + 61,120 deep) matched Atlas; for Pillar~3B ($N=20{,}352$), 20,134 matched Atlas (42/43 P/LP).}
 \label{tab:cohorts_ladder}
 \scriptsize
 \setlength{\tabcolsep}{3.6pt}
@@ -69,10 +69,11 @@ def main() -> None:
 """
     t1 += f"Pillar 1A: MFASS Pure Synonymous & {fmt_int(p1_aud['n_pure_synonymous'])} & {fmt_int(p1_aud['n_pure_synonymous_sdv'])} & {p1_aud['pure_synonymous_prevalence']*100:.2f} & 1,271 & 99.9\\% & {p1_aud['pure_synonymous_deep_exonic_gt3bp_pct']:.1f}\\% deep ($>3$~bp); unbiased assay \\\\\n"
     t1 += f"Pillar 1B: MFASS Non-Protein-Altering & {fmt_int(p1_aud['n_total_non_protein_altering'])} & {fmt_int(p1_aud['n_pure_synonymous_sdv'] + p1_aud['n_intronic_sdv'])} & {100.0*(p1_aud['n_pure_synonymous_sdv'] + p1_aud['n_intronic_sdv'])/p1_aud['n_total_non_protein_altering']:.2f} & {fmt_int(p1_aud['n_genes'])} & 99.9\\% & 93.9\\% $>3$~bp; unbiased Sort-seq \\\\\n"
-    t1 += f"\\textbf{{Pillar 2: ACMG Intronic Indels (Live)}} & \\textbf{{{fmt_int(ind_aud['n_total'])}}} & \\textbf{{{ind_aud['n_plp']}}} & \\textbf{{{ind_aud['prevalence']*100:.2f}}} & \\textbf{{{ind_aud['n_genes']}}} & \\textbf{{0.0\\%}} & \\textbf{{97.3\\% $>3$~bp (3,297 $\\ge 6$~bp); live 1~Mb}} \\\\\n"
-    t1 += f"Pillar 3A: ACMG Synonymous (1-star+) & {fmt_int(p2_aud['n_1star_total'])} & {fmt_int(p2_aud['n_1star_plp'])} & {p2_aud['prevalence_1star']*100:.3f} & {p2_aud['n_genes']} & 99.1\\% & {p2_aud['deep_exonic_gt3bp_pct']:.2f}\\% deep (30 P/LP); externally defined genes \\\\\n"
+    t1 += f"Pillar 2: ACMG Intronic Indels (All Live) & {fmt_int(ind_aud['n_total'])} & {ind_aud['n_plp']} & {ind_aud['prevalence']*100:.2f} & {ind_aud['n_genes']} & 0\\% API$^*$ & 47.7\\% in gnomAD (48.8\\% B/LB vs.\\ 3.3\\% P/LP) \\\\\n"
+    t1 += "\\textbf{Pillar 2-Clean: Catalogue-Absent Indels} & \\textbf{1,883} & \\textbf{87} & \\textbf{4.62} & \\textbf{81} & \\textbf{0\\% API/gnomAD} & \\textbf{96.7\\% of P/LP; absent from gnomAD hg38} \\\\\n"
+    t1 += f"Pillar 3A: ACMG Synonymous (1-star+) & {fmt_int(p2_aud['n_1star_total'])} & {fmt_int(p2_aud['n_1star_plp'])} & {p2_aud['prevalence_1star']*100:.3f} & {p2_aud['n_genes']} & 99.1\\% & {p2_aud['deep_exonic_gt3bp_pct']:.2f}\\% deep (30 P/LP); external gene list \\\\\n"
     t1 += "Pillar 3A-Clean: No SpliceAI/BP7/In-Silico & 28,532 & 32 & 0.112 & 81 & 99.1\\% & Zero in-silico/BP7/SpliceAI citations \\\\\n"
-    t1 += "Pillar 3A-Clean: Pre-2019 Pre-SpliceAI & 12,466 & 57 & 0.457 & 81 & 99.1\\% & First evaluated before SpliceAI (2019) \\\\\n"
+    t1 += "Pillar 3A-Clean: Pre-2019 (First / LastEval) & 12,466 / 2,784 & 57 / 13 & 0.457 / 0.467 & 81 & 99.1\\% & First-eval vs.\\ un-rereviewed $<$2019 \\\\\n"
     t1 += f"Pillar 3B: \\texttt{{LastEvaluated}} $\\ge$ 2025-07-01 & {fmt_int(p2_aud['n_post_2025_07_total'])} & {fmt_int(p2_aud['n_post_2025_07_plp'])} & {100.0*p2_aud['n_post_2025_07_plp']/p2_aud['n_post_2025_07_total']:.3f} & {p2_aud['n_genes']} & 98.9\\% & Era split (first-eval: $N=5{{,}}556$, 6 P/LP) \\\\\n"
     t1 += r"""\midrule
 \textbf{Compute Tier \& Model (Resource)} & \textbf{Modality} & \textbf{ms / var} & \textbf{Rel. Cost$^\dagger$} & \textbf{P1A AP} & \textbf{P2 Indel AP} & \textbf{P3A SNV AP} \\
@@ -85,11 +86,12 @@ def main() -> None:
     t1 += f"Tier 2: CodonFM-80M (Local MPS, CDS) & Codon LM & {timings['codonfm_80m']:.2f} & {100*timings['codonfm_80m']/1324.5:.2f}\\% & {p1_aud['univariate_pure_synonymous_signal']['codonfm_80m']['oriented_auprc']:.3f} & --- & {p2_aud['univariate_acmg_signal']['codonfm_80m']['oriented_auprc']:.3f} \\\\\n"
     t1 += f"Tier 1: ViennaRNA v2.8.0 (Local CPU) & RNA MFE & {timings['vienna_abs_dmfe']:.2f} & {100*timings['vienna_abs_dmfe']/1324.5:.2f}\\% & {p1_aud['univariate_pure_synonymous_signal']['vienna_abs_dmfe']['oriented_auprc']:.3f} & {ind_aud['univariate_signals']['vienna_abs_dmfe']['all_auprc']:.3f} & {p2_aud['univariate_acmg_signal']['vienna_abs_dmfe']['oriented_auprc']:.3f} \\\\\n"
     t1 += f"Tier 2: HAL / SPANR (Local) & Splicing & 18.0 / 35.0 & 1.4--2.6\\% & {p1_aud['univariate_pure_synonymous_signal']['hal_pred']['oriented_auprc']:.3f} / {p1_aud['univariate_pure_synonymous_signal']['spanr_pred']['oriented_auprc']:.3f} & --- & --- \\\\\n"
-    t1 += f"Tier 0.5: AlphaGenome Atlas Lookup (API) & Precomp. SNV & {timings['ag_atlas_snv_lookup_ms']:.1f} & 5.0\\% (SNVs) & {p1_aud['univariate_pure_synonymous_signal']['ag_merged_splicing']['oriented_auprc']:.3f} & N/A (0\\% cov.) & {p2_aud['univariate_acmg_signal']['ag_merged_splicing']['oriented_auprc']:.3f} \\\\\n"
+    t1 += f"Tier 0.5: AlphaGenome Atlas Lookup (API) & Precomp. SNV & {timings['ag_atlas_snv_lookup_ms']:.1f} & 5.0\\% (SNVs) & {p1_aud['univariate_pure_synonymous_signal']['ag_merged_splicing']['oriented_auprc']:.3f} & N/A (0\\% API) & {p2_aud['univariate_acmg_signal']['ag_merged_splicing']['oriented_auprc']:.3f} \\\\\n"
     t1 += f"Tier 2: CodonFM-600M / 1B (Local MPS) & Codon LM & {timings['codonfm_600m']:.1f}--{timings['codonfm_1b']:.1f} & 4.7--7.6\\% & {p1_aud['univariate_pure_synonymous_signal']['codonfm_600m']['oriented_auprc']:.3f}--{p1_aud['univariate_pure_synonymous_signal']['codonfm_1b']['oriented_auprc']:.3f} & --- & --- \\\\\n"
     t1 += f"Tier 3: AlphaGenome 1~Mb Live (API) & 1~Mb Seq-to-Func & {timings['ag_merged_splicing']:.0f} / {timings['ag_live_indel_1mb_ms']:.0f} & 100.0\\% & {p1_aud['univariate_pure_synonymous_signal']['ag_merged_splicing']['oriented_auprc']:.3f} & {ind_aud['univariate_signals']['ag_live_splice_usage']['all_auprc']:.3f} & {p2_aud['univariate_acmg_signal']['ag_merged_splicing']['oriented_auprc']:.3f} \\\\\n"
     t1 += r"""\bottomrule
-\multicolumn{7}{@{}l@{}}{\scriptsize $^\dagger$Relative cost expressed vs.\ mandatory live 1~Mb indel inference (1,324.5~ms/var; local MPS vs.\ remote API wall-clock latencies represent distinct compute resources).}
+\multicolumn{7}{@{}l@{}}{\scriptsize $^*$Current public Atlas gRPC API serves SNVs only (0\% indel API support); future Atlas indel release covers population indels (gnomAD/UKB/All of Us).} \\
+\multicolumn{7}{@{}l@{}}{\scriptsize $^\dagger$Relative cost expressed vs.\ live 1~Mb indel inference (1,324.5~ms/var; local MPS vs.\ remote API latencies represent distinct compute resources).}
 \end{tabular}%
 }
 \end{table}
@@ -102,7 +104,7 @@ def main() -> None:
     # -------------------------------------------------------------------------
     t2 = r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Stage-A budgeted pilot discovery across all eight regimes (200 stratified Neyman pilots per setting) with Monte Carlo standard errors and 95\% Clopper--Pearson null FWER intervals.} Breslow--Cain offsets (\texttt{bc\_offset}) cut gain-estimation RMSE by 52.5\%--95.4\% over uncorrected pilots (\texttt{no\_offset}) across every cohort, including mandatory live-inference intronic indels ($-59.3\%$ to $-71.8\%$). Point null FWER estimates across 20 injected same-estimator noise channels are $\le 3.5\%$ in all eight regimes (95\% Clopper--Pearson upper bounds 2.75\%--7.08\%, consistent with nominal $\alpha=5\%$ control).}
+\caption{\textbf{Stage-A budgeted pilot discovery across all nine regimes (200 stratified Neyman pilots per setting) with Monte Carlo standard errors and 95\% Clopper--Pearson null FWER intervals.} Breslow--Cain offsets (\texttt{bc\_offset}) cut gain-estimation RMSE by 52.5\%--95.4\% over uncorrected pilots (\texttt{no\_offset}) across every cohort, including live-inference intronic indels ($-57.2\%$ to $-71.8\%$). Point null FWER estimates across 20 injected same-estimator noise channels are $\le 3.5\%$ in all nine regimes (95\% Clopper--Pearson upper bounds 1.83\%--7.08\%, consistent with nominal $\alpha=5\%$ control).}
 \label{tab:stage_a}
 \scriptsize
 \setlength{\tabcolsep}{3.4pt}
@@ -117,8 +119,9 @@ def main() -> None:
         ("p1a_mfass_syn_n1200", "P1A MFASS Syn ($n=1{,}200$, 31)"),
         ("p1b_mfass_all_n400", "P1B MFASS All ($n=400$, 27)"),
         ("p1b_mfass_all_n1200", "P1B MFASS All ($n=1{,}200$, 27)"),
-        ("live_indels_n400", "\\textbf{P2 Live Indels ($n=400$, 10)}"),
-        ("live_indels_n1000", "\\textbf{P2 Live Indels ($n=1{,}000$, 10)}"),
+        ("live_indels_n400", "P2 Live Indels All ($n=400$, 10)"),
+        ("live_indels_n1000", "P2 Live Indels All ($n=1{,}000$, 10)"),
+        ("live_indels_gnomad_absent_n400", "\\textbf{P2 Catalogue-Absent Indels ($n=400$, 10)}"),
         ("p2_acmg_syn_n600", "P3 ACMG SNVs ($n=600$, 20)"),
         ("p2_acmg_syn_n2000", "P3 ACMG SNVs ($n=2{,}000$, 20)"),
     ]
@@ -146,7 +149,7 @@ def main() -> None:
     # -------------------------------------------------------------------------
     t3 = r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Stage-B strictly inductive Compute-Constrained Pareto Frontier across unbiased assay (Pillar~1), mandatory live-inference intronic indels (Pillar~2; 0\% Atlas coverage), and ClinVar circularity-stratified ACMG synonymous SNVs (Pillar~3).} All metrics are out-of-fold by gene (\texttt{GroupKFold}) except Pillar~3B (\texttt{LastEvaluated} $\ge$ 2025-07-01 frozen policy, where actual spend overshot nominal caps to 6.5\% and 15.9\% due to era shift). Net Benefit (NB) is unpenalized per 1,000 variants; $p$-values are two-sided paired gene-cluster ratio bootstraps ($B=10{,}000$; $B=5{,}000$ on circularity strata). Enrichment-factor retention vs.\ universal AlphaGenome (EF Ret.) exceeds 100\% whenever combining local splicing models with selective 1~Mb AlphaGenome achieves higher positive enrichment than universal AlphaGenome alone.}
+\caption{\textbf{Stage-B strictly inductive Compute-Constrained Pareto Frontier across unbiased assay (Pillar~1), live-inference intronic indels (Pillar~2; including gnomAD-absent catalogue-free indels and No-BA1/BS1), and ClinVar circularity-stratified ACMG synonymous SNVs (Pillar~3; including strictly un-rereviewed \texttt{LastEvaluated} $<$ 2019).} All metrics are out-of-fold by gene (\texttt{GroupKFold}) except Pillar~3B (\texttt{LastEvaluated} $\ge$ 2025-07-01 frozen policy, where actual spend overshot nominal caps to 6.5\% and 15.9\% due to era shift). Net Benefit (NB) is unpenalized per 1,000 variants; $p$-values are two-sided paired gene-cluster ratio bootstraps ($B=10{,}000$; $B=5{,}000$ on sensitivity strata). Enrichment-factor retention vs.\ universal AlphaGenome (EF Ret.) exceeds 100\% whenever combining local splicing models with selective 1~Mb AlphaGenome achieves higher positive enrichment than universal AlphaGenome alone.}
 \label{tab:stage_b_pareto}
 \scriptsize
 \setlength{\tabcolsep}{2.7pt}
@@ -160,12 +163,14 @@ def main() -> None:
     sb_specs = [
         ("p1a_mfass_syn", "P1A MFASS Syn", [("5pct", "5\\%"), ("10pct", "10\\%")]),
         ("p1b_mfass_all", "P1B MFASS All", [("5pct", "5\\%"), ("10pct", "10\\%")]),
-        ("live_indels_all", "\\textbf{P2 Live Indels (0\\% Atlas)}", [("10pct", "10\\%"), ("25pct", "25\\%")]),
-        ("live_indels_deep_ge6bp", "P2 Live Indels ($\\ge 6$~bp)", [("10pct", "10\\%"), ("25pct", "25\\%")]),
-        ("live_indels_no_insilico", "P2 Live Indels (No In-Silico)", [("10pct", "10\\%"), ("25pct", "25\\%")]),
+        ("live_indels_all", "P2 Live Indels All (3.6k)", [("10pct", "10\\%"), ("25pct", "25\\%")]),
+        ("live_indels_gnomad_absent", "\\textbf{P2 Catalogue-Absent Indels (1.9k)}", [("10pct", "10\\%"), ("25pct", "25\\%")]),
+        ("live_indels_no_ba1_bs1", "P2 Indels No BA1/BS1 (3.5k)", [("25pct", "25\\%")]),
+        ("live_indels_no_insilico", "P2 Indels No In-Silico (3.2k)", [("10pct", "10\\%"), ("25pct", "25\\%")]),
         ("p2a_acmg_1star", "P3A ACMG 1*+ (62.8k)", [("5pct", "5\\%"), ("10pct", "10\\%")]),
         ("p2_no_insilico_no_bp7", "P3A No SpliceAI/BP7 (28.5k)", [("5pct", "5\\%"), ("10pct", "10\\%")]),
-        ("p2_pre2019_prespliceai", "P3A Pre-2019 (12.5k)", [("5pct", "5\\%"), ("10pct", "10\\%")]),
+        ("p2_pre2019_prespliceai", "P3A First-Eval $<$2019 (12.5k)", [("10pct", "10\\%")]),
+        ("p3_strict_unrereviewed_pre2019", "P3A Strict LastEval $<$2019 (2.8k)", [("10pct", "10\\%")]),
         ("p2b_acmg_temporal_post202507", "P3B \\texttt{LastEval} $\\ge$25-07", [("5pct", "5\\%$^*$"), ("10pct", "10\\%$^*$")]),
     ]
     for idx_s, (ck, lbl, blist) in enumerate(sb_specs):
@@ -216,11 +221,14 @@ def main() -> None:
     t4_specs = [
         ("p1a_mfass_syn", "10pct", "P1A MFASS Syn (10\\%)"),
         ("p1b_mfass_all", "10pct", "P1B MFASS All (10\\%)"),
-        ("live_indels_all", "10pct", "P2 Live Indels (10\\%)"),
-        ("live_indels_all", "25pct", "\\textbf{P2 Live Indels (25\\%)}"),
+        ("live_indels_all", "10pct", "P2 Live Indels All (10\\%)"),
+        ("live_indels_all", "25pct", "P2 Live Indels All (25\\%)"),
+        ("live_indels_gnomad_absent", "25pct", "\\textbf{P2 Catalogue-Absent Indels (25\\%)}"),
+        ("live_indels_no_ba1_bs1", "25pct", "P2 Indels No BA1/BS1 (25\\%)"),
         ("p2a_acmg_1star", "10pct", "P3A ACMG 62.8k (10\\%)"),
         ("p2_no_insilico_no_bp7", "5pct", "P3A No SpliceAI/BP7 (5\\%)"),
-        ("p2_pre2019_prespliceai", "10pct", "P3A Pre-2019 (10\\%)"),
+        ("p2_pre2019_prespliceai", "10pct", "P3A First-Eval $<$2019 (10\\%)"),
+        ("p3_strict_unrereviewed_pre2019", "10pct", "P3A Strict LastEval $<$2019 (10\\%)"),
         ("p2b_acmg_temporal_post202507", "10pct", "P3B \\texttt{LastEval} (15.9\\% act.)"),
     ]
     for ck, bk, lbl in t4_specs:

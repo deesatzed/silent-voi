@@ -1,0 +1,152 @@
+{
+  "f14_strict_pre2019": {
+    "2019-01-01": {
+      "n_total": 2784,
+      "n_plp": 13,
+      "prev_pct": 0.467,
+      "ag_auprc": 0.6111,
+      "ag_auroc": 0.9425,
+      "os400_auprc": 0.61,
+      "os400_auroc": 0.9365
+    },
+    "2018-01-01": {
+      "n_total": 2039,
+      "n_plp": 10,
+      "prev_pct": 0.49,
+      "ag_auprc": 0.4987,
+      "ag_auroc": 0.9292,
+      "os400_auprc": 0.5238,
+      "os400_auroc": 0.9183
+    }
+  },
+  "f16_first_eval_ci": {
+    "n_total_matched": 5556,
+    "n_plp": 6,
+    "ag_auprc": 0.7044,
+    "ag_auprc_ci95": [
+      0.3833,
+      1.0
+    ],
+    "ag_auroc": 0.9987,
+    "ag_auroc_ci95": [
+      0.9968,
+      1.0
+    ],
+    "os400_auprc": 0.4818,
+    "os400_auprc_ci95": [
+      0.1759,
+      0.8423
+    ],
+    "os400_auroc": 0.9836,
+    "os400_auroc_ci95": [
+      0.9511,
+      0.9998
+    ]
+  },
+  "f18_ba1_bs1": {
+    "all": {
+      "n": 3598,
+      "cites_ba1_bs1_n": 80,
+      "cites_ba1_bs1_pct": 2.22,
+      "cites_freq_any_n": 572,
+      "cites_freq_any_pct": 15.9
+    },
+    "plp": {
+      "n": 90,
+      "cites_ba1_bs1_n": 0,
+      "cites_ba1_bs1_pct": 0.0,
+      "cites_freq_any_n": 36,
+      "cites_freq_any_pct": 40.0
+    },
+    "blb": {
+      "n": 3508,
+      "cites_ba1_bs1_n": 80,
+      "cites_ba1_bs1_pct": 2.28,
+      "cites_freq_any_n": 536,
+      "cites_freq_any_pct": 15.28
+    }
+  },
+  "f12_gnomad_indel_audit": {
+    "all": {
+      "n": 3598,
+      "in_gnomad_any_n": 1715,
+      "in_gnomad_any_pct": 47.67,
+      "absent_from_gnomad_n": 1883,
+      "absent_from_gnomad_pct": 52.33,
+      "gnomad_af_ge_0p1pct_n": 694,
+      "in_dbsnp_n": 581,
+      "in_dbsnp_pct": 16.15
+    },
+    "plp": {
+      "n": 90,
+      "in_gnomad_any_n": 3,
+      "in_gnomad_any_pct": 3.33,
+      "absent_from_gnomad_n": 87,
+      "absent_from_gnomad_pct": 96.67,
+      "gnomad_af_ge_0p1pct_n": 0,
+      "in_dbsnp_n": 14,
+      "in_dbsnp_pct": 15.56
+    },
+    "blb": {
+      "n": 3508,
+      "in_gnomad_any_n": 1712,
+      "in_gnomad_any_pct": 48.8,
+      "absent_from_gnomad_n": 1796,
+      "absent_from_gnomad_pct": 51.2,
+      "gnomad_af_ge_0p1pct_n": 694,
+      "in_dbsnp_n": 567,
+      "in_dbsnp_pct": 16.16
+    },
+    "subset_gnomad_absent": {
+      "n": 1883,
+      "n_plp": 87,
+      "prev_pct": 4.62,
+      "os400_auprc": 0.6444,
+      "ag_usage_auprc": 0.7293,
+      "ag_sites_auprc": 0.7486
+    },
+    "subset_no_ba1_bs1": {
+      "n": 3518,
+      "n_plp": 90,
+      "prev_pct": 2.56,
+      "os400_auprc": 0.6186,
+      "ag_usage_auprc": 0.7127,
+      "ag_sites_auprc": 0.7096
+    },
+    "subset_no_ba1_bs1_and_gnomad_absent": {
+      "n": 1881,
+      "n_plp": 87,
+      "prev_pct": 4.63,
+      "os400_auprc": 0.6444,
+      "ag_usage_auprc": 0.7293,
+      "ag_sites_auprc": 0.7487
+    }
+  },
+  "f15_vep_hgvs_depths": [
+    {
+      "gene": "MSH6",
+      "hgvsc": "ENST00000234420.11:c.4002-11_4002-10insAATTTTAAGT",
+      "hgvs_intronic_depth": "10--11 bp"
+    },
+    {
+      "gene": "BRCA1",
+      "hgvsc": "ENST00000357654.9:c.442-22_442-13del",
+      "hgvs_intronic_depth": "13--22 bp"
+    },
+    {
+      "gene": "TSC2",
+      "hgvsc": "ENST00000219476.9:c.5161-37_5161-16del",
+      "hgvs_intronic_depth": "16--37 bp"
+    },
+    {
+      "gene": "MLH1",
+      "hgvsc": "ENST00000231790.8:c.678-14_678-3del",
+      "hgvs_intronic_depth": "3--14 bp"
+    },
+    {
+      "gene": "BTD",
+      "hgvsc": "ENST00000643237.3:c.250-15del",
+      "hgvs_intronic_depth": "15 bp"
+    }
+  ]
+}

@@ -67,7 +67,8 @@
       "ag_live_splice_usage": 0.8632,
       "openspliceai_400nt": 0.0154,
       "cites_rna_assay": true,
-      "min_eval_date": "2026-09-22"
+      "min_eval_date": "2026-09-22",
+      "hgvs_intronic_depth": "10--11 bp"
     },
     {
       "gene": "BRCA1",
@@ -84,7 +85,8 @@
       "ag_live_splice_usage": 0.7849,
       "openspliceai_400nt": 0.037,
       "cites_rna_assay": true,
-      "min_eval_date": "2018-10-31"
+      "min_eval_date": "2018-10-31",
+      "hgvs_intronic_depth": "13--22 bp"
     },
     {
       "gene": "TSC2",
@@ -100,7 +102,8 @@
       "ag_live_splice_usage": 0.9121,
       "openspliceai_400nt": 0.1956,
       "cites_rna_assay": true,
-      "min_eval_date": "2024-11-22"
+      "min_eval_date": "2024-11-22",
+      "hgvs_intronic_depth": "16--37 bp"
     },
     {
       "gene": "MLH1",
@@ -118,7 +121,8 @@
       "ag_live_splice_usage": 0.9414,
       "openspliceai_400nt": 0.5658,
       "cites_rna_assay": true,
-      "min_eval_date": "2025-10-03"
+      "min_eval_date": "2025-10-03",
+      "hgvs_intronic_depth": "3--14 bp"
     },
     {
       "gene": "BTD",
@@ -135,7 +139,8 @@
       "ag_live_splice_usage": 0.8027,
       "openspliceai_400nt": 0.4604,
       "cites_rna_assay": true,
-      "min_eval_date": "2018-05-29"
+      "min_eval_date": "2018-05-29",
+      "hgvs_intronic_depth": "15 bp"
     }
   ]
 }

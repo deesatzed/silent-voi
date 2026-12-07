@@ -129,7 +129,7 @@ def make_fig1(timings: dict, ind_aud: dict) -> None:
         (0.2, _ap(p1_syn, "y_sdv", "cactus_241"), "Cactus-241", (5, 7)),
         (timings["openspliceai_400nt"], ind_aud["univariate_signals"]["openspliceai_400nt"]["all_auprc"], "OpenSpliceAI-400nt\n(Indels: 0.618; 6.7 ms)", (-92, -32)),
         (timings["ag_atlas_snv_lookup_ms"], ap_p3_ag, "Atlas SNV Lookup\n(66.5 ms; SNVs only)", (14, 14)),
-        (timings["ag_live_indel_1mb_ms"], ind_aud["univariate_signals"]["ag_live_splice_usage"]["all_auprc"], "Live 1 Mb AlphaGenome\nIndels: 0.712 (1,325 ms;\n0% Atlas coverage)", (-145, -82)),
+        (timings["ag_live_indel_1mb_ms"], ind_aud["univariate_signals"]["ag_live_splice_usage"]["all_auprc"], "Live 1 Mb AlphaGenome\nIndels: 0.712 (1,325 ms;\n0% public Atlas API)", (-148, -82)),
         (timings["ag_merged_splicing"], _ap(p1_syn, "y_sdv", "ag_merged_splicing"), "AlphaGenome\n(MFASS: 0.226)", (-96, 10)),
         (timings["codonfm_600m"], _ap(p1_syn, "y_sdv", "codonfm_600m"), "CodonFM 80M–1B\n(near chance: 0.002–0.042)", (-54, 24)),
     ]
@@ -155,7 +155,7 @@ def make_fig1(timings: dict, ind_aud: dict) -> None:
 
     handles = [
         mpl.lines.Line2D([], [], color="none", marker="o", markerfacecolor=COLORS["blue"], markersize=6.8, label="Pillar 1A: MFASS Synonymous (N=4,775)"),
-        mpl.lines.Line2D([], [], color="none", marker="^", markerfacecolor=COLORS["purple"], markersize=7.4, label="Pillar 2: Live Intronic Indels (N=3,598; 0% Atlas)"),
+        mpl.lines.Line2D([], [], color="none", marker="^", markerfacecolor=COLORS["purple"], markersize=7.4, label="Pillar 2: Live Intronic Indels (N=3,598; 0% public API)"),
         mpl.lines.Line2D([], [], color="none", marker="s", markerfacecolor=COLORS["green"], markersize=6.5, label="Pillar 3: ACMG Synonymous SNVs (N=62,814)"),
         mpl.lines.Line2D([], [], color="none", marker="D", markerfacecolor="none", markeredgecolor=COLORS["green"], markeredgewidth=1.6, markersize=6.5, label="AlphaGenome Atlas SNV Lookup (66.5 ms; SNVs only)"),
         mpl.lines.Line2D([], [], color="none", marker="X", markerfacecolor=COLORS["vermilion"], markersize=7.5, label="CodonFM (CDS-Only; 80M/600M/1B)"),
@@ -295,8 +295,8 @@ def make_fig3(sb: dict) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(12.4, 8.9))
     panels = [
         ("p1b_mfass_all", "A. Pillar 1B: MFASS Unbiased Assay (N=18,337; Zero ClinVar Circularity)"),
-        ("live_indels_all", "B. Pillar 2: Live Intronic Indels (N=3,598; 0% Atlas; 1,325 ms/var)"),
-        ("p2_pre2019_prespliceai", "C. Pillar 3A-Clean: Pre-2019 Pre-SpliceAI ACMG (N=12,466; 57 P/LP)"),
+        ("live_indels_gnomad_absent", "B. Pillar 2-Clean: Catalogue-Absent Indels (N=1,883; 0% API & gnomAD)"),
+        ("p2_pre2019_prespliceai", "C. Pillar 3A-Clean: Pre-2019 First-Eval ACMG (N=12,466; 57 P/LP)"),
         ("p2a_acmg_1star", "D. Pillar 3A: Full ACMG SF v3.2 Synonymous (N=62,814; 81 Genes)"),
     ]
     bkeys = ["5pct", "10pct", "25pct", "50pct"]
@@ -343,7 +343,7 @@ def make_fig4(sb: dict) -> None:
     cohorts = [
         ("p1a_mfass_syn", "P1A: MFASS\nSyn (>3bp)"),
         ("p1b_mfass_all", "P1B: MFASS\nAll (>3bp)"),
-        ("live_indels_all", "P2: Live Indels\n(>3bp; 0% Atlas)"),
+        ("live_indels_gnomad_absent", "P2-Clean: Private\nIndels (>3bp)"),
         ("p2a_acmg_1star", "P3A: ACMG\n62.8k (>3bp)"),
     ]
     x = np.arange(len(cohorts))
@@ -392,7 +392,7 @@ def make_fig4(sb: dict) -> None:
     )
     ax2.set_xlabel("Relative Compute-Price Multiplier (1.0x = Half-Breakeven vs. Stage-1)")
     ax2.set_ylabel("Cost-Adjusted Net Benefit / 1,000 Indels")
-    ax2.set_title("B. Cost-Multiplier Sweep on Live-Inference Indels (0% Atlas)")
+    ax2.set_title("B. Cost-Multiplier Sweep on Live-Inference Indels (0% Public API)")
     ax2.set_xlim(-0.12, 3.12)
     ax2.set_ylim(10.8, 19.3)
     ax2.grid(True, alpha=0.22, linestyle="--")

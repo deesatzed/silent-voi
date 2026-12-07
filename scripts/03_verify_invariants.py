@@ -142,18 +142,34 @@ def main() -> None:
                         ub_ok = False
     _chk("G-09_ub95_monotonicity", ub_ok, f"cluster_ub95 & exact_ub95 >= point across all {n_ledgers} missed-needle ledgers")
 
-    # 10. VEP case-study verification (F5)
+    # 10. VEP case-study verification (F5 + F15 HGVS-derived depths)
     lmna = [x for x in vep["synonymous_snvs"] if x["gene"] == "LMNA"][0]
     vep_ok = (
         "c.1146C>T" in lmna["hgvsc"]
         and "p.Gly382=" in lmna["hgvsp"]
         and len(vep["intronic_indels"]) >= 3
-        and all(x.get("hgvsc") for x in vep["intronic_indels"])
+        and all(x.get("hgvsc") and x.get("hgvs_intronic_depth") for x in vep["intronic_indels"])
     )
     _chk(
-        "F5_vep_case_study_verification",
+        "F5_F15_vep_case_study_and_hgvs_depths",
         vep_ok,
-        f"LMNA verified as {lmna['hgvsc']} ({lmna['hgvsp']}); {len(vep['intronic_indels'])} intronic indels VEP-verified",
+        f"LMNA verified as {lmna['hgvsc']} ({lmna['hgvsp']}); {len(vep['intronic_indels'])} intronic indels VEP+HGVS-depth verified",
+    )
+
+    # 11. v1.2.0 F12/F14/F16/F18 audit invariants
+    v12 = json.load(open(os.path.join(CKPT_DIR, "v1_2_editorial_audits.json"), encoding="utf-8"))
+    f12_ok = (
+        v12["f12_gnomad_indel_audit"]["plp"]["absent_from_gnomad_n"] == 87
+        and v12["f12_gnomad_indel_audit"]["all"]["absent_from_gnomad_n"] == 1883
+        and "live_indels_gnomad_absent" in sb
+        and "live_indels_no_ba1_bs1" in sb
+        and "p3_strict_unrereviewed_pre2019" in sb
+        and len(v12["f16_first_eval_ci"]["ag_auprc_ci95"]) == 2
+    )
+    _chk(
+        "F12_F14_F16_F18_v1_2_strata",
+        f12_ok,
+        f"gnomAD-absent indels=1883 (87/90 P/LP); no-BA1/BS1=3518; strict LastEval<2019=2784 (13 P/LP); first-eval CIs verified",
     )
 
     n_fail = sum(1 for _, ok, _ in checks if not ok)

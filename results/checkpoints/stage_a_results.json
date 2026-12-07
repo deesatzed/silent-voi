@@ -1942,5 +1942,152 @@
         2.754189845720562
       ]
     }
+  },
+  "live_indels_gnomad_absent_n400": {
+    "n_cohort": 1883,
+    "n_positives_cohort": 87,
+    "prevalence": 0.046202867764206054,
+    "n_pilot": 400,
+    "pilot_frac": 0.21242697822623474,
+    "n_pilots": 200,
+    "tau": 0.05,
+    "kappa": 20.0,
+    "n_channels_audited": 10,
+    "oracle_ranking": [
+      {
+        "channel": "ag_live_splice_usage",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1324.5,
+        "oracle_beta_gain": 0.0060503822071421316
+      },
+      {
+        "channel": "ag_live_splice_junctions",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1324.5,
+        "oracle_beta_gain": 0.005447410683212101
+      },
+      {
+        "channel": "ag_merged_splicing",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1170.0,
+        "oracle_beta_gain": 0.005447104764753009
+      },
+      {
+        "channel": "ag_live_splice_sites",
+        "family": "AlphaGenome_Splicing",
+        "modality": "AG_1Mb_Splicing",
+        "tier": 3,
+        "ms_per_variant": 1324.5,
+        "oracle_beta_gain": 0.004632650579261359
+      },
+      {
+        "channel": "openspliceai_400nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 6.74,
+        "oracle_beta_gain": 0.002625437106864538
+      },
+      {
+        "channel": "ag_live_rna_seq",
+        "family": "AlphaGenome_RNA",
+        "modality": "AG_1Mb_RNA",
+        "tier": 3,
+        "ms_per_variant": 1324.5,
+        "oracle_beta_gain": 0.0003081789730529547
+      },
+      {
+        "channel": "vienna_signed_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.332,
+        "oracle_beta_gain": 0.0002772728482658151
+      },
+      {
+        "channel": "vienna_abs_dmfe",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.332,
+        "oracle_beta_gain": -0.00011276497233410977
+      },
+      {
+        "channel": "vienna_bp_diff",
+        "family": "ViennaRNA",
+        "modality": "RNA_Structure",
+        "tier": 1,
+        "ms_per_variant": 12.332,
+        "oracle_beta_gain": -0.0001372691310730605
+      },
+      {
+        "channel": "openspliceai_80nt",
+        "family": "OpenSpliceAI",
+        "modality": "Splicing_CNN",
+        "tier": 2,
+        "ms_per_variant": 3.805,
+        "oracle_beta_gain": -0.0005602102433847207
+      }
+    ],
+    "bc_offset": {
+      "rmse_mean": 0.0011750870822464813,
+      "rmse_sd": 0.000442896185789296,
+      "rel_reduction_vs_naive_pct": 57.197998349592396,
+      "top1_conc_pct": 56.99999999999999,
+      "top3_overlap2_pct": 100.0,
+      "kendall_tau_mean": 0.7751262903631323,
+      "rmse_mc_se": 3.131748963332682e-05
+    },
+    "ipw": {
+      "rmse_mean": 0.0011833640407819433,
+      "rmse_sd": 0.000448966843097817,
+      "rel_reduction_vs_naive_pct": 56.896513976010546,
+      "top1_conc_pct": 63.5,
+      "top3_overlap2_pct": 97.5,
+      "kendall_tau_mean": 0.7656950254844435,
+      "rmse_mc_se": 3.174674992823831e-05
+    },
+    "no_offset": {
+      "rmse_mean": 0.002745402170310161,
+      "rmse_sd": 0.000555607926788,
+      "rel_reduction_vs_naive_pct": 0.0,
+      "top1_conc_pct": 75.5,
+      "top3_overlap2_pct": 100.0,
+      "kendall_tau_mean": 0.7541796469731363,
+      "rmse_mc_se": 3.9287413271279366e-05
+    },
+    "wilcoxon_two_sided_bc_vs_naive": 1.436146412761353e-34,
+    "wilcoxon_two_sided_bc_vs_ipw": 0.9484375298736283,
+    "bc_beats_ipw_rmse_frac": 0.505,
+    "twin_audit": {
+      "n_portfolio_pilots": 100,
+      "B3": {
+        "oneshot_twin_waste_pct": 66.66666666666669,
+        "seq_corr_twin_waste_pct": 54.0,
+        "oneshot_unique_families_mean": 1.0,
+        "seq_corr_unique_families_mean": 1.38
+      },
+      "B5": {
+        "oneshot_twin_waste_pct": 59.8,
+        "seq_corr_twin_waste_pct": 59.399999999999984,
+        "oneshot_unique_families_mean": 2.01,
+        "seq_corr_unique_families_mean": 2.03
+      }
+    },
+    "null_fwer": {
+      "n_null_channels": 20,
+      "same_estimator_cv4_hits": 1,
+      "same_estimator_cv4_rate_pct": 0.5,
+      "same_estimator_cv4_cp95_pct": [
+        0.012658102786701824,
+        2.754189845720562
+      ]
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
-  "n_checks": 11,
-  "n_passed": 11,
+  "n_checks": 12,
+  "n_passed": 12,
   "n_failed": 0,
   "checks": [
     {
@@ -26,37 +26,42 @@
     {
       "name": "G-06_stage_a_same_estimator_null_fwer",
       "passed": true,
-      "detail": "max FWER across 8 runs = 3.50% <= 5.0%, MC SE & CP95 verified"
+      "detail": "max FWER across 9 runs = 3.50% <= 5.0%, MC SE & CP95 verified"
     },
     {
       "name": "G-06_stage_a_bc_vs_naive_rmse",
       "passed": true,
-      "detail": "min RMSE reduction across 8 runs = 52.5%"
+      "detail": "min RMSE reduction across 9 runs = 52.5%"
     },
     {
       "name": "G-08_exact_edge_deep_reconciliation",
       "passed": true,
-      "detail": "max 1-step err=3.55e-15, max cascade err=3.55e-15 across 11 cohorts"
+      "detail": "max 1-step err=7.11e-15, max cascade err=7.11e-15 across 14 cohorts"
     },
     {
       "name": "G-07_cascade_budget_feasibility_cv",
       "passed": true,
-      "detail": "max overshoot=+2.21pp across 10 CV cohorts (live_indels_no_insilico/25pct: actual=27.21% vs target=25.0%)"
+      "detail": "max overshoot=+2.21pp across 13 CV cohorts (live_indels_no_insilico/25pct: actual=27.21% vs target=25.0%)"
     },
     {
       "name": "G-08_zero_cost_reversal",
       "passed": true,
-      "detail": "HeavyFrontier_100 > Stage1_Only at 0.0x compute cost across all 11 cohorts"
+      "detail": "HeavyFrontier_100 > Stage1_Only at 0.0x compute cost across all 14 cohorts"
     },
     {
       "name": "G-09_ub95_monotonicity",
       "passed": true,
-      "detail": "cluster_ub95 & exact_ub95 >= point across all 164 missed-needle ledgers"
+      "detail": "cluster_ub95 & exact_ub95 >= point across all 200 missed-needle ledgers"
     },
     {
-      "name": "F5_vep_case_study_verification",
+      "name": "F5_F15_vep_case_study_and_hgvs_depths",
       "passed": true,
-      "detail": "LMNA verified as ENST00000368300.9:c.1146C>T (ENSP00000357283.4:p.Gly382=); 5 intronic indels VEP-verified"
+      "detail": "LMNA verified as ENST00000368300.9:c.1146C>T (ENSP00000357283.4:p.Gly382=); 5 intronic indels VEP+HGVS-depth verified"
+    },
+    {
+      "name": "F12_F14_F16_F18_v1_2_strata",
+      "passed": true,
+      "detail": "gnomAD-absent indels=1883 (87/90 P/LP); no-BA1/BS1=3518; strict LastEval<2019=2784 (13 P/LP); first-eval CIs verified"
     }
   ]
 }

@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Stage-B strictly inductive Compute-Constrained Pareto Frontier across unbiased assay (Pillar~1), mandatory live-inference intronic indels (Pillar~2; 0\% Atlas coverage), and ClinVar circularity-stratified ACMG synonymous SNVs (Pillar~3).} All metrics are out-of-fold by gene (\texttt{GroupKFold}) except Pillar~3B (\texttt{LastEvaluated} $\ge$ 2025-07-01 frozen policy, where actual spend overshot nominal caps to 6.5\% and 15.9\% due to era shift). Net Benefit (NB) is unpenalized per 1,000 variants; $p$-values are two-sided paired gene-cluster ratio bootstraps ($B=10{,}000$; $B=5{,}000$ on circularity strata). Enrichment-factor retention vs.\ universal AlphaGenome (EF Ret.) exceeds 100\% whenever combining local splicing models with selective 1~Mb AlphaGenome achieves higher positive enrichment than universal AlphaGenome alone.}
+\caption{\textbf{Stage-B strictly inductive Compute-Constrained Pareto Frontier across unbiased assay (Pillar~1), live-inference intronic indels (Pillar~2; including gnomAD-absent catalogue-free indels and No-BA1/BS1), and ClinVar circularity-stratified ACMG synonymous SNVs (Pillar~3; including strictly un-rereviewed \texttt{LastEvaluated} $<$ 2019).} All metrics are out-of-fold by gene (\texttt{GroupKFold}) except Pillar~3B (\texttt{LastEvaluated} $\ge$ 2025-07-01 frozen policy, where actual spend overshot nominal caps to 6.5\% and 15.9\% due to era shift). Net Benefit (NB) is unpenalized per 1,000 variants; $p$-values are two-sided paired gene-cluster ratio bootstraps ($B=10{,}000$; $B=5{,}000$ on sensitivity strata). Enrichment-factor retention vs.\ universal AlphaGenome (EF Ret.) exceeds 100\% whenever combining local splicing models with selective 1~Mb AlphaGenome achieves higher positive enrichment than universal AlphaGenome alone.}
 \label{tab:stage_b_pareto}
 \scriptsize
 \setlength{\tabcolsep}{2.7pt}
@@ -15,14 +15,16 @@ P1A MFASS Syn & 10\% & 7.64 & 19.10 & 10.01 & 20.14 & \textbf{20.28} & 14.12 & 9
 P1B MFASS All & 5\% & 17.59 & 19.58 & 18.30 & 20.53 & \textbf{20.54} & 24.44 & 4.5\% & 89.1\% & +2.239 (0.0004) & +0.964 (0.0002) \\
 P1B MFASS All & 10\% & 17.59 & 19.58 & 18.96 & 21.54 & \textbf{21.58} & 24.44 & 10.0\% & 91.9\% & +2.615 (0.0002) & +1.998 (0.0002) \\
 \midrule
-\textbf{P2 Live Indels (0\% Atlas)} & 10\% & 13.66 & 15.21 & 15.84 & 16.88 & \textbf{16.95} & 18.23 & 9.5\% & 89.0\% & +1.112 (0.136) & +1.741 (0.0002) \\
-\textbf{P2 Live Indels (0\% Atlas)} & 25\% & 13.66 & 15.21 & 16.90 & 18.74 & \textbf{19.07} & 18.23 & 24.8\% & 100.0\% & +2.180 (0.007) & +3.862 (0.0002) \\
+P2 Live Indels All (3.6k) & 10\% & 13.66 & 15.21 & 15.84 & 16.88 & \textbf{16.95} & 18.23 & 9.5\% & 89.0\% & +1.112 (0.136) & +1.741 (0.0002) \\
+P2 Live Indels All (3.6k) & 25\% & 13.66 & 15.21 & 16.90 & 18.74 & \textbf{19.07} & 18.23 & 24.8\% & 100.0\% & +2.180 (0.007) & +3.862 (0.0002) \\
 \midrule
-P2 Live Indels ($\ge 6$~bp) & 10\% & 1.87 & 3.10 & 3.48 & 5.73 & \textbf{5.51} & 5.70 & 10.7\% & 84.0\% & +2.027 (0.016) & +2.410 (0.0002) \\
-P2 Live Indels ($\ge 6$~bp) & 25\% & 1.87 & 3.10 & 4.47 & 5.92 & \textbf{5.92} & 5.70 & 27.1\% & 88.0\% & +1.453 (0.056) & +2.826 (0.0004) \\
+\textbf{P2 Catalogue-Absent Indels (1.9k)} & 10\% & 29.07 & 32.09 & 33.18 & 32.93 & \textbf{34.38} & 35.44 & 11.1\% & 89.7\% & +1.202 (0.418) & +2.292 (0.0002) \\
+\textbf{P2 Catalogue-Absent Indels (1.9k)} & 25\% & 29.07 & 32.09 & 32.87 & 36.45 & \textbf{35.69} & 35.44 & 24.9\% & 89.7\% & +2.823 (0.046) & +3.606 (0.037) \\
 \midrule
-P2 Live Indels (No In-Silico) & 10\% & 5.63 & 10.08 & 8.42 & 11.67 & \textbf{11.97} & 12.84 & 11.2\% & 93.3\% & +3.542 (0.0002) & +1.887 (0.0002) \\
-P2 Live Indels (No In-Silico) & 25\% & 5.63 & 10.08 & 11.49 & 13.04 & \textbf{13.24} & 12.84 & 27.2\% & 104.4\% & +1.754 (0.012) & +3.161 (0.0002) \\
+P2 Indels No BA1/BS1 (3.5k) & 25\% & 13.12 & 15.99 & 18.48 & 19.34 & \textbf{19.58} & 19.45 & 24.9\% & 97.3\% & +1.107 (0.033) & +3.591 (0.0002) \\
+\midrule
+P2 Indels No In-Silico (3.2k) & 10\% & 5.63 & 10.08 & 8.42 & 11.67 & \textbf{11.97} & 12.84 & 11.2\% & 93.3\% & +3.542 (0.0002) & +1.887 (0.0002) \\
+P2 Indels No In-Silico (3.2k) & 25\% & 5.63 & 10.08 & 11.49 & 13.04 & \textbf{13.24} & 12.84 & 27.2\% & 104.4\% & +1.754 (0.012) & +3.161 (0.0002) \\
 \midrule
 P3A ACMG 1*+ (62.8k) & 5\% & 1.27 & 1.43 & 1.45 & 1.56 & \textbf{1.52} & 1.61 & 4.4\% & 95.1\% & +0.074 (0.0002) & +0.092 (0.0002) \\
 P3A ACMG 1*+ (62.8k) & 10\% & 1.27 & 1.43 & 1.47 & 1.57 & \textbf{1.55} & 1.61 & 8.4\% & 97.1\% & +0.083 (0.0002) & +0.123 (0.0002) \\
@@ -30,8 +32,9 @@ P3A ACMG 1*+ (62.8k) & 10\% & 1.27 & 1.43 & 1.47 & 1.57 & \textbf{1.55} & 1.61 &
 P3A No SpliceAI/BP7 (28.5k) & 5\% & 0.81 & 0.90 & 0.89 & 0.96 & \textbf{0.96} & 0.88 & 3.5\% & 107.7\% & +0.072 (0.051) & +0.063 (0.0002) \\
 P3A No SpliceAI/BP7 (28.5k) & 10\% & 0.81 & 0.90 & 0.89 & 0.96 & \textbf{0.96} & 0.88 & 5.0\% & 107.7\% & +0.071 (0.091) & +0.062 (0.0002) \\
 \midrule
-P3A Pre-2019 (12.5k) & 5\% & 3.20 & 3.66 & 3.38 & 3.80 & \textbf{3.74} & 4.12 & 3.8\% & 83.3\% & +0.357 (0.0002) & +0.080 (0.0002) \\
-P3A Pre-2019 (12.5k) & 10\% & 3.20 & 3.66 & 3.51 & 3.85 & \textbf{3.89} & 4.12 & 8.4\% & 83.3\% & +0.377 (0.0002) & +0.234 (0.0002) \\
+P3A First-Eval $<$2019 (12.5k) & 10\% & 3.20 & 3.66 & 3.51 & 3.85 & \textbf{3.89} & 4.12 & 8.4\% & 83.3\% & +0.377 (0.0002) & +0.234 (0.0002) \\
+\midrule
+P3A Strict LastEval $<$2019 (2.8k) & 10\% & -0.60 & 2.67 & 0.24 & 2.81 & \textbf{2.69} & 2.12 & 4.2\% & 100.0\% & +2.449 (0.182) & +0.018 (0.043) \\
 \midrule
 P3B \texttt{LastEval} $\ge$25-07 & 5\%$^*$ & 1.47 & 1.69 & 1.72 & 1.87 & \textbf{1.92} & 2.02 & 6.5\% & 95.1\% & +0.201 (0.002) & +0.235 (0.0002) \\
 P3B \texttt{LastEval} $\ge$25-07 & 10\%$^*$ & 1.47 & 1.69 & 1.93 & 1.97 & \textbf{1.97} & 2.02 & 15.9\% & 100.0\% & +0.045 (0.636) & +0.283 (0.0002) \\
