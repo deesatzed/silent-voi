@@ -206,7 +206,7 @@ def make_fig2(sa: dict) -> None:
         ("p1b_mfass_all_n1200", "P1B\n1.2k"),
         ("live_indels_n400", "P2 All\n400"),
         ("live_indels_n1000", "P2 All\n1.0k"),
-        ("live_indels_gnomad_absent_n400", "P2 Cat\n400"),
+        ("live_indels_gnomad_absent_n400", "P2 Unm\n400"),
         ("p2_acmg_syn_n600", "P3 SNV\n600"),
         ("p2_acmg_syn_n2000", "P3 SNV\n2.0k"),
     ]
@@ -291,45 +291,46 @@ def make_fig2(sa: dict) -> None:
     plt.close(fig)
 
 
-def make_fig3(sb: dict) -> None:
-    """Fig 3: 2x2 Strictly Inductive Pareto Frontiers across Unbiased Assay, Live Non-Atlas Indels, Non-Circular Pre-2019, and Full ACMG."""
-    fig, axes = plt.subplots(2, 2, figsize=(12.4, 8.9))
+def make_fig3(c1b: dict) -> None:
+    """Fig 3: 2x2 Exact Fold-Local Matched-K Pareto Frontiers (GL-64) directly matching Table 3."""
+    fig, axes = plt.subplots(2, 2, figsize=(12.6, 9.0))
     panels = [
-        ("p1b_mfass_all", "A. Pillar 1B: MFASS Unbiased Assay (N=18,337; Zero ClinVar Circularity)"),
-        ("live_indels_gnomad_absent", "B. Pillar 2-Clean: Catalogue-Absent Indels (N=1,883; 0% API & gnomAD)"),
-        ("p2_pre2019_prespliceai", "C. Pillar 3A-Clean: Pre-2019 First-Eval ACMG (N=12,466; 57 P/LP)"),
-        ("p2a_acmg_1star", "D. Pillar 3A: Full ACMG SF v3.2 Synonymous (N=62,814; 81 Genes)"),
+        ("p1b_mfass_all", "A. Pillar 1B: MFASS Non-Protein-Altering (N=18,337; Predictor-Independent)"),
+        ("live_indels_gnomad_absent", "B. Pillar 2 (Post Hoc): gnomAD-Unmatched Indels (N=1,883; 87 P/LP)"),
+        ("live_indels_all", "C. Pillar 2 (Primary): All Live Intronic Indels (N=3,598; 90 P/LP)"),
+        ("p3a_acmg_1star", "D. Pillar 3A: ACMG SF v3.2 Synonymous SNVs (N=62,814; 81 Genes)"),
     ]
     bkeys = ["5pct", "10pct", "25pct", "50pct"]
+    cohorts = c1b["cohorts"]
 
     for ax, (ck, title) in zip(axes.flat, panels):
-        res = sb[ck]["pareto_by_budget"]
-        avail_b = [b for b in bkeys if b in res]
-        s1_nb = res[avail_b[0]]["methods"]["Stage1_Only"]["nb_per_1000"]
-        hf_nb = res[avail_b[0]]["methods"]["HeavyFrontier_100"]["nb_per_1000"]
-        co_x = res[avail_b[0]]["methods"]["CostOptimal_Single_100"]["compute_pct_of_frontier"]
-        co_nb = res[avail_b[0]]["methods"]["CostOptimal_Single_100"]["nb_per_1000"]
+        res = cohorts[ck]["by_budget"]
+        scr_nb = res["5pct"]["methods"]["Screen_100"]["nb_per_1000"]
+        scr_x = res["5pct"]["methods"]["Screen_100"]["compute_pct_vs_hf"]
+        hf_nb = res["5pct"]["methods"]["HeavyFrontier_100"]["nb_per_1000"]
+        ff_nb = res["5pct"]["methods"]["FullFusion_100"]["nb_per_1000"]
 
-        ax.axhline(hf_nb, color=COLORS["dark"], linestyle="--", linewidth=1.1, alpha=0.78, label=f"HeavyFrontier_100 (100% AG 1Mb: {hf_nb:.2f})")
-        ax.axhline(s1_nb, color="#999999", linestyle=":", linewidth=1.1, label=f"Stage1_Only (0% Stage-2: {s1_nb:.2f})")
-        ax.scatter([co_x], [co_nb], color=COLORS["purple"], marker="D", s=64, zorder=6, edgecolor="white", linewidth=0.7, label=f"CostOptimal_Single_100 ({co_x:.1f}%: {co_nb:.2f})")
+        ax.axhline(ff_nb, color=COLORS["dark"], linestyle="-", linewidth=1.2, alpha=0.82, label=f"FullFusion_100 Ref. ({ff_nb:.2f})")
+        ax.axhline(hf_nb, color=COLORS["gray"], linestyle="--", linewidth=1.1, alpha=0.80, label=f"HeavyFrontier_100 ({hf_nb:.2f})")
+        ax.scatter([scr_x], [scr_nb], color=COLORS["purple"], marker="D", s=64, zorder=6, edgecolor="white", linewidth=0.7, label=f"Screen_100 ({scr_x:.1f}%: {scr_nb:.2f})")
 
-        for mkey, lbl, col, mk, lw in [
-            ("BU_Frontier", "BU_Frontier (1-Step)", COLORS["gray"], "v", 1.5),
-            ("SilentVOI", "SilentVOI (1-Step Menu)", COLORS["sky"], "^", 1.7),
-            ("Cascade_BU", "Cascade_BU (2-Stage)", COLORS["orange"], "s", 1.7),
-            ("Cascade_SilentVOI", "Cascade_SilentVOI (2-Stage VOI)", COLORS["blue"], "o", 2.3),
+        xs = [res[b]["methods"]["Cascade_VOI_Learned_GL64"]["compute_pct_vs_hf"] for b in bkeys]
+        for mkey, lbl, col, mk, lw, ls in [
+            ("Cascade_Random_Mean20", "Random (20-seed mean)", "#999999", "x", 1.3, ":"),
+            ("Cascade_BU", "Cascade_BU", COLORS["orange"], "s", 1.8, "-."),
+            ("Cascade_VOI_ConstSigma", "Const-$\\sigma$ VOI (GL-64)", COLORS["sky"], "^", 1.6, "--"),
+            ("Cascade_DirectGain_RB", "DirectGain_RB", COLORS["green"], "d", 1.6, ":"),
+            ("Cascade_VOI_Learned_GL64", "Learned VOI (GL-64)", COLORS["blue"], "o", 2.3, "-"),
         ]:
-            xs = [res[b]["methods"][mkey]["compute_pct_of_frontier"] for b in avail_b]
-            ys = [res[b]["methods"][mkey]["nb_per_1000"] for b in avail_b]
-            ax.plot(xs, ys, color=col, marker=mk, linewidth=lw, markersize=6.0, label=lbl, zorder=5 if "Cascade_SilentVOI" in mkey else 4)
+            ys = [res[b]["methods"][mkey]["nb_per_1000"] for b in bkeys]
+            ax.plot(xs, ys, color=col, marker=mk, linewidth=lw, linestyle=ls, markersize=5.8, label=lbl, zorder=5 if "Learned" in mkey else 4)
 
-        ax.set_xlabel("Actual Compute (% of Universal AlphaGenome 1 Mb)")
+        ax.set_xlabel("Matched Latency-Weighted Expenditure (% of HeavyFrontier_100)")
         ax.set_ylabel("Unpenalized Net Benefit / 1,000 Variants")
         ax.set_title(title)
-        ax.set_xlim(-2.0, 56.0)
+        ax.set_xlim(-1.5, 54.0)
         ax.grid(True, alpha=0.22, linestyle="--")
-        ax.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=7.1)
+        ax.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=6.9)
 
     fig.tight_layout(h_pad=2.2, w_pad=2.0)
     fig.savefig(os.path.join(FIG_DIR, "fig3_pareto_frontiers.png"), bbox_inches="tight")
@@ -337,14 +338,14 @@ def make_fig3(sb: dict) -> None:
 
 
 def make_fig4(sb: dict) -> None:
-    """Fig 4: Deep-Stratum (>3bp) AUPRC Recovery & Live-Inference Cost-Multiplier Sweep (0.0x Reversal -> 3.0x)."""
+    """Fig 4: Deep-Stratum (>3bp) AUPRC Recovery & Streaming Cost-Multiplier Sweep (v1.2)."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.4, 4.8), gridspec_kw={"width_ratios": [1.08, 1.15]})
 
-    # Panel A: Deep (>3bp) AUPRC comparison at 10% budget across P1A, P1B, Live Indels, and P3A ACMG
+    # Panel A: Deep (>3bp) AUPRC comparison at 10% budget across P1A, P1B, gnomAD-Unmatched Indels, and P3A ACMG
     cohorts = [
         ("p1a_mfass_syn", "P1A: MFASS\nSyn (>3bp)"),
         ("p1b_mfass_all", "P1B: MFASS\nAll (>3bp)"),
-        ("live_indels_gnomad_absent", "P2-Clean: Private\nIndels (>3bp)"),
+        ("live_indels_gnomad_absent", "P2: gnomAD-Unm.\nIndels (>3bp)"),
         ("p2a_acmg_1star", "P3A: ACMG\n62.8k (>3bp)"),
     ]
     x = np.arange(len(cohorts))
@@ -393,7 +394,7 @@ def make_fig4(sb: dict) -> None:
     )
     ax2.set_xlabel("Relative Compute-Price Multiplier (1.0x = Half-Breakeven vs. Stage-1)")
     ax2.set_ylabel("Cost-Adjusted Net Benefit / 1,000 Indels")
-    ax2.set_title("B. Cost-Multiplier Sweep on Live-Inference Indels (0% Public API)")
+    ax2.set_title("B. Streaming Cost-Multiplier Sweep on Live Indels (v1.2, N=3,598)")
     ax2.set_xlim(-0.12, 3.12)
     ax2.set_ylim(10.8, 19.3)
     ax2.grid(True, alpha=0.22, linestyle="--")
@@ -409,12 +410,13 @@ def main() -> None:
     ind_aud = json.load(open(os.path.join(CKPT_DIR, "pillar_live_indels_audit.json"), encoding="utf-8"))
     sa = json.load(open(os.path.join(CKPT_DIR, "stage_a_results.json"), encoding="utf-8"))
     sb = json.load(open(os.path.join(CKPT_DIR, "stage_b_results.json"), encoding="utf-8"))
+    c1b = json.load(open(os.path.join(CKPT_DIR, "checkpoint1b_methodological_audit.json"), encoding="utf-8"))
 
     make_fig1(timings, ind_aud)
     make_fig2(sa)
-    make_fig3(sb)
+    make_fig3(c1b)
     make_fig4(sb)
-    print(f"Successfully generated all 4 300-DPI v1.1.0 publication figures in {FIG_DIR}/")
+    print(f"Successfully generated all 4 300-DPI v1.3.3 publication figures in {FIG_DIR}/")
 
 
 if __name__ == "__main__":

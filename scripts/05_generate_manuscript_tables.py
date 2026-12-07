@@ -162,7 +162,7 @@ def main() -> None:
 """
     c1b_specs = [
         ("live_indels_all", "P2 Live Indels All (3.6k)"),
-        ("live_indels_gnomad_absent", "\\textbf{P2 gnomAD-Unmatched$^\dagger$ (1.9k)}"),
+        ("live_indels_gnomad_absent", "\\textbf{P2 gnomAD-Unmatched$^\\dagger$ (1.9k)}"),
         ("p1a_mfass_syn", "P1A MFASS Syn (4.8k)"),
         ("p1b_mfass_all", "P1B MFASS All (18.3k)"),
         ("p3a_acmg_1star", "P3A ACMG SNVs (62.8k)"),

@@ -12,4 +12,5 @@ data/processed/*.parquet
 .DS_Store
 .preprint_gate/
 manuscript/.preprint_gate/
+dist/*.tar.gz
 .env

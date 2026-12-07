@@ -1,7 +1,7 @@
 # Silent-VOI: Evaluating the Applicability and Limits of Value-of-Information Routing for Compute-Constrained Genomic Prediction
 
 **Author:** Wayne A. Satz, MD (`satzwa@temple.edu`; ORCID: [0000-0003-3090-3852](https://orcid.org/0000-0003-3090-3852))  
-**Release:** `v1.3.2` (December 7, 2026)  
+**Release:** `v1.3.3` (December 7, 2026)  
 **Manuscript:** [`manuscript/main.pdf`](manuscript/main.pdf) ([`manuscript/main.tex`](manuscript/main.tex))
 
 ## Overview

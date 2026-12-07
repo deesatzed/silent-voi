@@ -418,10 +418,16 @@ def main() -> None:
             )
 
     # 2. Sensitivity Suite (at High Het s_H=0.85, High Pred rho=0.9)
+    # Reuse the exact 10% cell from grid_3x3 so Figure 5A, Figure 5B, and Table 5 are 100% identical!
     print("\n--- Sensitivity Suite (s_H=0.85, rho=0.9) ---")
+    grid_hh_10 = [r for r in grid_res if r["params"]["s_h"] == 0.85 and r["params"]["rho"] == 0.9][0]
     sens_budget = []
     for bi, bf in enumerate((0.05, 0.10, 0.25, 0.50)):
-        r = run_scenario(f"sens_budget_{int(bf*100)}pct", mu_h=0.8, s_h=0.85, rho=0.9, budget_frac=bf, tau=0.05, seed=60000 + bi * 101)
+        if abs(bf - 0.10) < 1e-9:
+            r = dict(grid_hh_10)
+            r["label"] = "sens_budget_10pct"
+        else:
+            r = run_scenario(f"sens_budget_{int(bf*100)}pct", mu_h=0.8, s_h=0.85, rho=0.9, budget_frac=bf, tau=0.05, seed=60000 + bi * 101)
         sens_budget.append(r)
         c_bu = r["paired_nb_contrasts"]["VOI_Learned_vs_BU"]
         ev = r["expected_true_voi_captured_x1000"]
