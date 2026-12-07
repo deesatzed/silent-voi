@@ -196,16 +196,17 @@ def make_fig1(timings: dict, ind_aud: dict) -> None:
 
 
 def make_fig2(sa: dict) -> None:
-    """Fig 2: Stage-A Budgeted Pilot Discovery across all 8 settings (incl. Live Indels), Null FWER w/ 95% CP CIs, & Oracle Gains."""
-    fig, axes = plt.subplots(1, 3, figsize=(14.8, 4.6), gridspec_kw={"width_ratios": [1.28, 1.05, 1.12]})
+    """Fig 2: Stage-A Budgeted Pilot Discovery across all 9 settings (incl. Live & Catalogue-Absent Indels), Null FWER w/ 95% CP CIs, & Oracle Gains."""
+    fig, axes = plt.subplots(1, 3, figsize=(15.4, 4.7), gridspec_kw={"width_ratios": [1.34, 1.10, 1.08]})
 
     keys = [
         ("p1a_mfass_syn_n400", "P1A\n400"),
         ("p1a_mfass_syn_n1200", "P1A\n1.2k"),
         ("p1b_mfass_all_n400", "P1B\n400"),
         ("p1b_mfass_all_n1200", "P1B\n1.2k"),
-        ("live_indels_n400", "P2 Ind\n400"),
-        ("live_indels_n1000", "P2 Ind\n1.0k"),
+        ("live_indels_n400", "P2 All\n400"),
+        ("live_indels_n1000", "P2 All\n1.0k"),
+        ("live_indels_gnomad_absent_n400", "P2 Cat\n400"),
         ("p2_acmg_syn_n600", "P3 SNV\n600"),
         ("p2_acmg_syn_n2000", "P3 SNV\n2.0k"),
     ]
@@ -227,7 +228,7 @@ def make_fig2(sa: dict) -> None:
     ax.set_xticklabels([lbl for _, lbl in keys], fontsize=7.3)
     ax.set_ylim(0, 130)
     ax.set_ylabel("Pilot Gain RMSE (% of Naive Baseline)")
-    ax.set_title("A. Pilot RMSE Across All 8 Regimes (incl. Live Indels)")
+    ax.set_title("A. Pilot RMSE Across All 9 Regimes (incl. Live Indels)")
     ax.grid(True, axis="y", alpha=0.22, linestyle="--")
     ax.legend(loc="upper center", ncol=3, frameon=True, framealpha=0.95, fontsize=6.8)
 

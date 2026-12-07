@@ -9,8 +9,8 @@
 \toprule
 \textbf{Cohort / Evaluation Regime} & \textbf{Variants ($N$)} & \textbf{Positives} & \textbf{Prev. (\%)} & \textbf{Genes} & \textbf{Atlas Cov.} & \textbf{Non-Edge / Circularity Note} \\
 \midrule
-Pillar 1A: MFASS Pure Synonymous & 4,775 & 178 & 3.73 & 1,271 & 99.9\% & 93.2\% deep ($>3$~bp); unbiased assay \\
-Pillar 1B: MFASS Non-Protein-Altering & 18,337 & 735 & 4.01 & 1,591 & 99.9\% & 93.9\% $>3$~bp; unbiased Sort-seq \\
+Pillar 1A: MFASS Pure Synonymous & 4,775 & 178 & 3.73 & 1,271 & 99.6\% & 93.2\% deep ($>3$~bp); unbiased assay \\
+Pillar 1B: MFASS Non-Protein-Altering & 18,337 & 735 & 4.01 & 1,591 & 99.7\% & 93.9\% $>3$~bp; unbiased Sort-seq \\
 Pillar 2: ACMG Intronic Indels (All Live) & 3,598 & 90 & 2.50 & 81 & 0\% API$^*$ & 47.7\% in gnomAD (48.8\% B/LB vs.\ 3.3\% P/LP) \\
 \textbf{Pillar 2-Clean: Catalogue-Absent Indels} & \textbf{1,883} & \textbf{87} & \textbf{4.62} & \textbf{81} & \textbf{0\% API/gnomAD} & \textbf{96.7\% of P/LP; absent from gnomAD hg38} \\
 Pillar 3A: ACMG Synonymous (1-star+) & 62,814 & 107 & 0.170 & 81 & 99.1\% & 98.22\% deep (30 P/LP); external gene list \\
@@ -31,7 +31,7 @@ Tier 0.5: AlphaGenome Atlas Lookup (API) & Precomp. SNV & 66.5 & 5.0\% (SNVs) & 
 Tier 2: CodonFM-600M / 1B (Local MPS) & Codon LM & 62.5--100.5 & 4.7--7.6\% & 0.042--0.042 & --- & --- \\
 Tier 3: AlphaGenome 1~Mb Live (API) & 1~Mb Seq-to-Func & 1170 / 1324 & 100.0\% & 0.226 & 0.712 & 0.736 \\
 \bottomrule
-\multicolumn{7}{@{}l@{}}{\scriptsize $^*$Current public Atlas gRPC API serves SNVs only (0\% indel API support); future Atlas indel release covers population indels (gnomAD/UKB/All of Us).} \\
+\multicolumn{7}{@{}l@{}}{\scriptsize $^*$Public Atlas gRPC API (\texttt{AtlasService}, inspected December 7, 2026) serves SNVs only (0\% API indel support); \citet{cheng2026atlas} describe $>100\text{M}$ population indels from gnomAD, UK Biobank, and All of Us.} \\
 \multicolumn{7}{@{}l@{}}{\scriptsize $^\dagger$Relative cost expressed vs.\ live 1~Mb indel inference (1,324.5~ms/var; local MPS vs.\ remote API latencies represent distinct compute resources).}
 \end{tabular}%
 }

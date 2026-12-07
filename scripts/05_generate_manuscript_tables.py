@@ -67,8 +67,12 @@ def main() -> None:
 \textbf{Cohort / Evaluation Regime} & \textbf{Variants ($N$)} & \textbf{Positives} & \textbf{Prev. (\%)} & \textbf{Genes} & \textbf{Atlas Cov.} & \textbf{Non-Edge / Circularity Note} \\
 \midrule
 """
-    t1 += f"Pillar 1A: MFASS Pure Synonymous & {fmt_int(p1_aud['n_pure_synonymous'])} & {fmt_int(p1_aud['n_pure_synonymous_sdv'])} & {p1_aud['pure_synonymous_prevalence']*100:.2f} & 1,271 & 99.9\\% & {p1_aud['pure_synonymous_deep_exonic_gt3bp_pct']:.1f}\\% deep ($>3$~bp); unbiased assay \\\\\n"
-    t1 += f"Pillar 1B: MFASS Non-Protein-Altering & {fmt_int(p1_aud['n_total_non_protein_altering'])} & {fmt_int(p1_aud['n_pure_synonymous_sdv'] + p1_aud['n_intronic_sdv'])} & {100.0*(p1_aud['n_pure_synonymous_sdv'] + p1_aud['n_intronic_sdv'])/p1_aud['n_total_non_protein_altering']:.2f} & {fmt_int(p1_aud['n_genes'])} & 99.9\\% & 93.9\\% $>3$~bp; unbiased Sort-seq \\\\\n"
+    p1_df = pd.read_parquet(os.path.join(PROC_DIR, "pillar1_mfass_silent.parquet"))
+    p1a_cov = float(p1_df[p1_df["is_pure_synonymous"]]["ag_merged_splicing"].notna().mean() * 100.0)
+    p1b_cov = float(p1_df["ag_merged_splicing"].notna().mean() * 100.0)
+
+    t1 += f"Pillar 1A: MFASS Pure Synonymous & {fmt_int(p1_aud['n_pure_synonymous'])} & {fmt_int(p1_aud['n_pure_synonymous_sdv'])} & {p1_aud['pure_synonymous_prevalence']*100:.2f} & 1,271 & {p1a_cov:.1f}\\% & {p1_aud['pure_synonymous_deep_exonic_gt3bp_pct']:.1f}\\% deep ($>3$~bp); unbiased assay \\\\\n"
+    t1 += f"Pillar 1B: MFASS Non-Protein-Altering & {fmt_int(p1_aud['n_total_non_protein_altering'])} & {fmt_int(p1_aud['n_pure_synonymous_sdv'] + p1_aud['n_intronic_sdv'])} & {100.0*(p1_aud['n_pure_synonymous_sdv'] + p1_aud['n_intronic_sdv'])/p1_aud['n_total_non_protein_altering']:.2f} & {fmt_int(p1_aud['n_genes'])} & {p1b_cov:.1f}\\% & 93.9\\% $>3$~bp; unbiased Sort-seq \\\\\n"
     t1 += f"Pillar 2: ACMG Intronic Indels (All Live) & {fmt_int(ind_aud['n_total'])} & {ind_aud['n_plp']} & {ind_aud['prevalence']*100:.2f} & {ind_aud['n_genes']} & 0\\% API$^*$ & 47.7\\% in gnomAD (48.8\\% B/LB vs.\\ 3.3\\% P/LP) \\\\\n"
     t1 += "\\textbf{Pillar 2-Clean: Catalogue-Absent Indels} & \\textbf{1,883} & \\textbf{87} & \\textbf{4.62} & \\textbf{81} & \\textbf{0\\% API/gnomAD} & \\textbf{96.7\\% of P/LP; absent from gnomAD hg38} \\\\\n"
     t1 += f"Pillar 3A: ACMG Synonymous (1-star+) & {fmt_int(p2_aud['n_1star_total'])} & {fmt_int(p2_aud['n_1star_plp'])} & {p2_aud['prevalence_1star']*100:.3f} & {p2_aud['n_genes']} & 99.1\\% & {p2_aud['deep_exonic_gt3bp_pct']:.2f}\\% deep (30 P/LP); external gene list \\\\\n"
@@ -90,7 +94,7 @@ def main() -> None:
     t1 += f"Tier 2: CodonFM-600M / 1B (Local MPS) & Codon LM & {timings['codonfm_600m']:.1f}--{timings['codonfm_1b']:.1f} & 4.7--7.6\\% & {p1_aud['univariate_pure_synonymous_signal']['codonfm_600m']['oriented_auprc']:.3f}--{p1_aud['univariate_pure_synonymous_signal']['codonfm_1b']['oriented_auprc']:.3f} & --- & --- \\\\\n"
     t1 += f"Tier 3: AlphaGenome 1~Mb Live (API) & 1~Mb Seq-to-Func & {timings['ag_merged_splicing']:.0f} / {timings['ag_live_indel_1mb_ms']:.0f} & 100.0\\% & {p1_aud['univariate_pure_synonymous_signal']['ag_merged_splicing']['oriented_auprc']:.3f} & {ind_aud['univariate_signals']['ag_live_splice_usage']['all_auprc']:.3f} & {p2_aud['univariate_acmg_signal']['ag_merged_splicing']['oriented_auprc']:.3f} \\\\\n"
     t1 += r"""\bottomrule
-\multicolumn{7}{@{}l@{}}{\scriptsize $^*$Current public Atlas gRPC API serves SNVs only (0\% indel API support); future Atlas indel release covers population indels (gnomAD/UKB/All of Us).} \\
+\multicolumn{7}{@{}l@{}}{\scriptsize $^*$Public Atlas gRPC API (\texttt{AtlasService}, inspected December 7, 2026) serves SNVs only (0\% API indel support); \citet{cheng2026atlas} describe $>100\text{M}$ population indels from gnomAD, UK Biobank, and All of Us.} \\
 \multicolumn{7}{@{}l@{}}{\scriptsize $^\dagger$Relative cost expressed vs.\ live 1~Mb indel inference (1,324.5~ms/var; local MPS vs.\ remote API latencies represent distinct compute resources).}
 \end{tabular}%
 }
@@ -195,7 +199,8 @@ def main() -> None:
         if idx_s < len(sb_specs) - 1:
             t3 += "\\midrule\n"
     t3 += r"""\bottomrule
-\multicolumn{12}{@{}l@{}}{\scriptsize $^*$Frozen pre-July-2025 threshold applied to \texttt{LastEvaluated} $\ge$ 2025-07-01 without recalibration; actual spend was 6.5\% (vs.\ 5\% cap) and 15.9\% (vs.\ 10\% cap).}
+\multicolumn{12}{@{}l@{}}{\scriptsize $^*$Frozen pre-July-2025 threshold applied to \texttt{LastEvaluated} $\ge$ 2025-07-01 without recalibration; actual spend was 6.5\% (vs.\ 5\% cap) and 15.9\% (vs.\ 10\% cap).} \\
+\multicolumn{12}{@{}l@{}}{\scriptsize $^\dagger$EF Ret.\ measures top-5\% enrichment relative to \texttt{HF}$_{100}$; on Catalogue-Absent Indels, both 10\% and 25\% caps capture exactly 61/68 (89.7\%) of frontier top-5\% P/LP while NB at $\tau=0.05$ rises from 34.38 to 35.69 (and \texttt{Cascade\_BU} reaches 36.45 at 25\%).}
 \end{tabular}%
 }
 \end{table}
@@ -256,7 +261,7 @@ def main() -> None:
     with open(os.path.join(TAB_DIR, "tab4_reconciliation_and_safety.tex"), "w", encoding="utf-8") as f:
         f.write(t4)
 
-    print("Generated all 4 v1.1.0 LaTeX tables in", TAB_DIR)
+    print("Generated all 4 v1.2.1 LaTeX tables in", TAB_DIR)
 
 
 if __name__ == "__main__":
